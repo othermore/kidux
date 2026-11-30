@@ -4,8 +4,10 @@ And a start after a cut (D131): with a kernel before the newest, a second
 entry, Kidux (the version before), unrestricted as Kidux is, every other
 entry still asking for the password; the newest kernel's file emptied, the
 computer starts all the same, from the second entry, by GRUB's fallback,
-and the daemon says so in the audit; and a package dpkg left unpacked is
-configured when the daemon starts, a child waiting meanwhile.
+and the daemon says so in the audit; a package dpkg left unpacked is
+configured when the daemon starts, a child waiting meanwhile; and a package
+whose installation was cut while it unpacked, which dpkg leaves to be
+reinstalled, is reinstalled when the daemon starts.
 """
 
 import time
@@ -35,6 +37,33 @@ printf '#!/bin/sh\n[ "$1" != configure ] || sleep 20\n' > "$t/DEBIAN/postinst"
 chmod 755 "$t/DEBIAN/postinst"
 dpkg-deb --root-owner-group --build "$t" /var/tmp/kidux-test-half.deb >/dev/null
 dpkg --unpack /var/tmp/kidux-test-half.deb >/dev/null
+"""
+#: A package cut while it unpacks: 1.0 installed, 1.1 in a repository of
+#: the machine's own, whose preinst leaves a mark and waits.
+CUT_UNIT = "kidux-test-cut"
+CUT_MARK = "/var/tmp/cut.mark"
+CUT = r"""set -e
+base=/var/tmp/cut
+dpkg --purge kidux-test-cut >/dev/null 2>&1 || true
+rm -rf "$base" /var/tmp/cut.mark; mkdir -p "$base/repo"
+for v in 1.0 1.1; do
+  t="$base/$v"; mkdir -p "$t/DEBIAN"
+  printf 'Package: kidux-test-cut\nVersion: %s\nArchitecture: all\nMaintainer: Kidux tests <tests@kidux.invalid>\nDescription: a package cut while it unpacks\n' "$v" > "$t/DEBIAN/control"
+  if [ "$v" = 1.1 ]; then
+    printf '#!/bin/sh\necho start >> /var/tmp/cut.mark\nsleep 20\n' > "$t/DEBIAN/preinst"
+    chmod 755 "$t/DEBIAN/preinst"
+  fi
+  dpkg-deb --root-owner-group --build "$t" "$base/kidux-test-cut_${v}_all.deb" >/dev/null
+done
+DEBIAN_FRONTEND=noninteractive apt-get install -y -o DPkg::Lock::Timeout=600 "$base/kidux-test-cut_1.0_all.deb" >/dev/null
+cp "$base/kidux-test-cut_1.1_all.deb" "$base/repo/"
+cd "$base/repo"
+deb=kidux-test-cut_1.1_all.deb
+{ dpkg-deb -f "$deb"; printf 'Filename: ./%s\nSize: %s\nSHA256: %s\n\n' "$deb" "$(stat -c %s "$deb")" "$(sha256sum "$deb" | cut -d' ' -f1)"; } > Packages
+printf 'Origin: cut\nLabel: cut\nSuite: cut\nCodename: cut\nDate: %s\nSHA256:\n %s %s Packages\n' "$(date -u '+%a, %d %b %Y %H:%M:%S UTC')" "$(sha256sum Packages | cut -d' ' -f1)" "$(stat -c %s Packages)" > Release
+list=/etc/apt/sources.list.d/kidux-test-cut.list
+echo "deb [trusted=yes] file:$base/repo ./" > "$list"
+apt-get update -o Dir::Etc::sourcelist="$list" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 >/dev/null
 """
 
 #: GRUB's text screen.
@@ -96,6 +125,7 @@ def run(machine: Machine) -> None:
 
     second_entry(machine)
     mended()
+    cut_unpacking()
 
 
 def entries() -> dict:
@@ -175,3 +205,32 @@ def mended() -> None:
            and '"outcome": "ok"' in root(f"grep 'mend finished' {AUDIT} | tail -1").stdout,
            root(f"grep mend {AUDIT} | tail -3").stdout)
     root("dpkg --purge kidux-test-half >/dev/null; rm -rf /var/tmp/half /var/tmp/kidux-test-half.deb")
+
+
+def cut_unpacking() -> None:
+    """What a cut leaves while a package unpacks (turning-off-plan.md,
+    section 1): dpkg's "to be reinstalled", which the mend reinstalls."""
+    root(f"sh -c {shlex_quote(CUT)}", timeout=300)
+    state = lambda: root("dpkg-query -W -f='${db:Status-Abbrev} ${Version}' kidux-test-cut"
+                         ).stdout.strip()
+    root(f"systemd-run --unit={CUT_UNIT} --setenv=DEBIAN_FRONTEND=noninteractive "
+         "apt-get install -y kidux-test-cut")
+    unpacking = wait(lambda: "start" in root(f"cat {CUT_MARK} 2>/dev/null").stdout, 120, 0.5)
+    root(f"systemctl kill -s KILL {CUT_UNIT}")
+    wait(lambda: root(f"systemctl is-active {CUT_UNIT}").stdout.strip()
+         not in ("active", "activating", "deactivating"), 20, 0.5)
+    report("a package whose installation is cut while it unpacks is left to be reinstalled",
+           unpacking and state().split()[:1] == ["iHR"],
+           state() + "\n" + root("dpkg --audit").stdout)
+
+    ended = lambda: root(f"grep -c 'mend finished' {AUDIT}").stdout.strip()
+    before = ended()
+    root("systemctl restart kidux-daemon")
+    report("and the daemon's mend reinstalls it when the daemon starts, and says it ended well",
+           wait(lambda: state() == "ii  1.1", 120, 2)
+           and wait(lambda: ended() != before, 30, 1)
+           and '"outcome": "ok"' in root(f"grep 'mend finished' {AUDIT} | tail -1").stdout,
+           state() + "\n" + root(f"grep mend {AUDIT} | tail -3").stdout)
+    root(f"dpkg --purge kidux-test-cut >/dev/null; systemctl reset-failed {CUT_UNIT}; "
+         f"rm -rf /var/tmp/cut {CUT_MARK} /etc/apt/sources.list.d/kidux-test-cut.list "
+         "/var/lib/apt/lists/*_var_tmp_cut_repo_*")

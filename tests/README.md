@@ -129,14 +129,19 @@ it out with nothing asked of the machine first; `45-drives.py` makes its
 images with this machine's own `mkfs.vfat`, `mkfs.ext4` and mtools, which
 need no root (dosfstools, e2fsprogs and mtools).
 
-Two packages of the tests' own install from repositories made in the
+Three packages of the tests' own install from repositories made in the
 machine, never from the archive: `kidux-as canary` makes
-`kidux-test-canary`, whose update re-executes systemd half-way, and
+`kidux-test-canary`, whose update re-executes systemd half-way;
 `12-updates.py` makes the slow update, `kidux-test-slow`, whose postinst
 writes `start` and `end` in `/var/tmp/slow.mark` around a wait of a
 minute, so that the computer can be asked to turn off while dpkg runs
-(D130). `14-grub-and-splash.py` installs a Debian kernel before the
-machine's own, for the second boot entry, and purges it at the end.
+(D130); and `14-grub-and-splash.py` makes `kidux-test-cut`, whose
+preinst writes `start` in `/var/tmp/cut.mark` and waits twenty seconds,
+so that apt can be killed while it unpacks (D131).
+`14-grub-and-splash.py` installs a Debian kernel before the machine's
+own, for the second boot entry, and purges it at the end. `12-updates.py`
+leaves `kidux-test-canary` at 1.1, which it cannot install again over:
+it runs on a machine it has not run on.
 
 A session test waits for what it stands for, never for a number of
 seconds: `machine.shown(name, mark)` for a trusted screen, which logs
