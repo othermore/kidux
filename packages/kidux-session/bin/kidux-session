@@ -35,6 +35,10 @@ export SDL_VIDEODRIVER=wayland
 # /media, as the launcher's bubble names it (D126), and not as udisks,
 # whatever gvfs is installed, names a volume, by its label or its size.
 export GIO_USE_VOLUME_MONITOR=unix
+# The eject button beside a drive in those windows runs `umount`, found on
+# the PATH: Kidux's own comes first, and asks the daemon to take the drive
+# out, as the bar's button does (D129).
+export PATH="/usr/lib/kidux/path:$PATH"
 # A web page or a link a program asks the desktop to open goes to
 # kidux-closed, which says in a bubble that the internet is closed here and
 # opens nothing (D107): its mimeapps.list and desktop file come first in

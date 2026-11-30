@@ -7,7 +7,7 @@ DEST = debian/kidux-session
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	pyflakes3 bin/kidux-closed bin/kidux-drive bin/kidux-idle bin/kidux-lid-watch lib/compositor lib/greeter-session lib/labwc-rc tests
+	pyflakes3 bin/kidux-closed bin/kidux-drive bin/kidux-idle bin/kidux-umount bin/kidux-lid-watch lib/compositor lib/greeter-session lib/labwc-rc tests
 	sh -n bin/kidux-session
 	sh -n bin/kidux-console-keys
 	sh -n lib/session-inner
@@ -52,6 +52,7 @@ override_dh_auto_install:
 	install -D -m 0755 bin/kidux-lid-watch $(DEST)/usr/lib/kidux/kidux-lid-watch
 	install -D -m 0755 bin/kidux-idle $(DEST)/usr/lib/kidux/kidux-idle
 	install -D -m 0755 bin/kidux-drive $(DEST)/usr/lib/kidux/kidux-drive
+	install -D -m 0755 bin/kidux-umount $(DEST)/usr/lib/kidux/path/umount
 	install -D -m 0755 bin/kidux-console-keys $(DEST)/usr/lib/kidux/kidux-console-keys
 	install -D -m 0644 plymouth/kidux.plymouth $(DEST)/usr/share/plymouth/themes/kidux/kidux.plymouth
 	install -D -m 0644 plymouth/kidux.script $(DEST)/usr/share/plymouth/themes/kidux/kidux.script

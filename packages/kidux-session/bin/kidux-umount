@@ -1,0 +1,54 @@
+#!/usr/bin/python3
+"""umount, as a child's session finds it first on its PATH (D129;
+docs/dev/session.md, section 7, Drives).
+
+The eject button GTK draws beside a drive in a module's Open and Save
+windows, Chromium's and Electron's, has GIO's own volume monitor run
+`umount /media/<name>` for it, which a child may not do. For a drive Kidux
+mounted this asks the daemon to take it out instead, as the bar's button
+does, and on the way back says why not on its standard error, which GTK
+shows under its own *Unable to unmount*; the launcher says that the drive
+may go, as it does for the bar. Anything else goes to the real umount,
+as it was asked.
+"""
+
+import os
+import sys
+
+REAL = "/usr/bin/umount"
+MEDIA = "/media/"
+#: umount's own status for a failure, which GIO reads as one.
+FAILED = 32
+
+
+def drive_named(args: list[str]) -> str | None:
+    """The drive's name when `args` are GIO's, one directory directly
+    under /media; None otherwise."""
+    if len(args) != 1 or not args[0].startswith(MEDIA):
+        return None
+    name = args[0][len(MEDIA):].rstrip("/")
+    return name if name and "/" not in name and name not in (".", "..") else None
+
+
+def main(args: list[str]) -> int:
+    name = drive_named(args)
+    if name is not None:
+        from kidux import client, drives, i18n
+
+        if name in drives.connected():
+            try:
+                client.Client().take_out_drive(name)
+                return 0
+            except client.BusyError:
+                said = drives.IN_USE
+            except client.DaemonError:
+                said = drives.NOT_TAKEN_OUT
+            words = i18n.translations(os.environ.get("LANG", ""))
+            print(words.gettext(said).format(name=name), file=sys.stderr)
+            return FAILED
+    os.execv(REAL, [REAL, *args])
+    return FAILED
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

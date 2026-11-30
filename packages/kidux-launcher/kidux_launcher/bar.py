@@ -239,7 +239,15 @@ class Bar:
         if not names:
             self._drives_popover.popdown()
         self._drives_there = bool(names)
-        self._drives_button.set_visible(self._drives_there and not self._asking)
+        self._show_drives_button()
+
+    def _show_drives_button(self) -> None:
+        """The drives' button, there while a drive is and the bar asks
+        nothing; logged when that changes."""
+        shown = self._drives_there and not self._asking
+        if shown != self._drives_button.get_visible():
+            log.info("drives: the button %s", "shows" if shown else "is hidden")
+        self._drives_button.set_visible(shown)
 
     def _take_out(self, name: str) -> None:
         # The list goes at once, so that the bubble with the answer, which
@@ -476,7 +484,7 @@ class Bar:
         self._close.set_visible(question is None)
         # The drives' button steps aside too, and comes back with the answer.
         self._asking = question is not None
-        self._drives_button.set_visible(not self._asking and self._drives_there)
+        self._show_drives_button()
         if self._strip.get_visible() != (question is None):
             self._strip.set_visible(question is None)
             if question is not None:

@@ -39,7 +39,9 @@ and D24, D25, D28 in `architecture.md`. The daemon it works with is in
 /usr/lib/udev/rules.d/91-kidux-keyboard-light.rules   the keyboard's light, section 5
 /usr/lib/udev/rules.d/72-kidux-drives.rules       a drive plugged in, section 7
 /usr/lib/systemd/system/kidux-drive@.service
+/usr/lib/systemd/system/kidux-drive-out@.service  a drive taken out, section 7
 /usr/lib/kidux/kidux-drive
+/usr/lib/kidux/path/umount                       first on a child's PATH, section 7
 /etc/default/grub.d/90-kidux.cfg                 section 8
 /etc/grub.d/09_kidux
 /usr/share/plymouth/themes/kidux/                the boot splash, section 8
@@ -589,13 +591,23 @@ it is pulled out and plugged in again.
 
 A drive is one more place in a module's own *Open* and *Save* windows:
 GTK's, which Chromium and Electron use, lists every mount under `/media`
-by itself, by its name, with an eject button that cannot work, since a
-user may not unmount what the system mounted. The child's session sets
+by itself, by its name, with an eject button. The child's session sets
 `GIO_USE_VOLUME_MONITOR=unix`, GIO's own monitor of the mount table, so
 that the name is the folder's, as the launcher's bubble says it, even
 where gvfs and udisks are installed, as Thunar's recommendations bring
 them, which would name a volume by its label or its size (`KIDUX` twice,
-`17 MB Volume`). A page is never opened
+`17 MB Volume`). To that monitor a mount under `/media` is a mount
+without a volume or a drive, which can be unmounted and not ejected, so
+the eject button has GIO run `umount /media/<name>`, found on the `PATH`
+(files-plan.md, F8). The child's session puts `/usr/lib/kidux/path` first
+on its `PATH`, and in it `umount` is Kidux's own (`kidux-umount`): for a
+drive Kidux mounted, with no other argument, it asks the daemon to take
+it out (`Drives1.TakeOut`), as the bar's button does, and ends with 0;
+when the drive is in use, or the daemon cannot, it says so on its
+standard error in the session's language, which GTK shows under its own
+*Unable to unmount*, and ends with 32. Anything else it hands, as it
+was asked, to `/usr/bin/umount`. The launcher's bubble says the drive
+may go, as for the bar. A page is never opened
 from a drive: Chromium's policy blocks a `file:` address with every
 other (D36). `40-kidux-children.rules` still answers udisks's
 `filesystem-mount` with yes for a child: on a machine that has udisks,

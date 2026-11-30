@@ -20,7 +20,11 @@ stick, the drives' button's *Take out* says it is in use and the stick
 stays; let go, it is written out and unmounted, a bubble says it may go,
 the button goes with the last drive, nothing mounts the stick again while
 it stays plugged in, it is clean when it is pulled out, and plugged in
-again it is mounted again.
+again it is mounted again. The eject button of a module's file window has
+GIO unmount the drive, which in Leo's session runs Kidux's own `umount`:
+with a file of the second stick held open, GIO's answer is that it is in
+use, in the session's language, and the stick stays; let go, it is taken
+out, and the bubble says it may go.
 """
 
 import subprocess
@@ -30,15 +34,18 @@ from pathlib import Path
 from sessionlib import (
     CHILD,
     CHILD_PASSWORD,
+    REPO,
     VM,
     RUN,
     Machine,
     active_terminal,
     as_child,
     child_session,
+    copy,
     greeter_log,
     journal_count,
     launcher_log,
+    launcher_pid,
     launcher_shown,
     pointer,
     report,
@@ -61,6 +68,30 @@ TAKE_OUT = "0.95,0.857"
 ASIDE = "0.5,0.5"
 #: A program of Leo's that holds a file of the stick open.
 HOLDER = "kidux-tests-holder"
+#: What the eject button of GTK's file window asks of GIO, for a drive by
+#: its directory: prints "unmounted", or GIO's error, which GTK shows.
+GIO_UNMOUNT = """#!/usr/bin/python3
+import sys
+from gi.repository import Gio, GLib
+loop = GLib.MainLoop()
+def done(mount, result):
+    try:
+        mount.unmount_with_operation_finish(result)
+        print("unmounted")
+    except GLib.Error as error:
+        print(error.message)
+    loop.quit()
+for mount in Gio.VolumeMonitor.get().get_mounts():
+    if mount.get_root().get_path() == sys.argv[1]:
+        mount.unmount_with_operation(Gio.MountUnmountFlags.NONE, None, None, done)
+        loop.run()
+        break
+else:
+    print("no such mount")
+"""
+GIO_UNMOUNT_PATH = "/usr/local/lib/kidux-tests/gio-unmount.py"
+#: Leo's session's environment as far as GIO's eject button needs it.
+SESSION_GIO = "env PATH=/usr/lib/kidux/path:/usr/bin:/bin GIO_USE_VOLUME_MONITOR=unix"
 
 
 def image(name: str) -> Path:
@@ -319,6 +350,33 @@ def run(machine: Machine) -> None:
     machine.key("esc")
     wait(lambda: dialog() == {}, 10)
     machine.key("alt-f4")
+
+    # The eject button of the file window: GIO's unmount, in Leo's session.
+    script = REPO / "build" / "vm" / "gio-unmount.py"
+    script.write_text(GIO_UNMOUNT)
+    copy(script, GIO_UNMOUNT_PATH)
+    script.unlink()
+    language = root(f"tr '\\0' '\\n' < /proc/{launcher_pid()}/environ | sed -n 's/^LANG=//p'"
+                    ).stdout.strip()
+    as_child("sh -c 'echo x > \"/media/KIDUX 2/x.txt\"'")
+    root(f"systemctl stop {HOLDER} 2>/dev/null; systemctl reset-failed {HOLDER} 2>/dev/null")
+    root(f"systemd-run --quiet --unit={HOLDER} --uid={CHILD} "
+         "sh -c 'exec sleep 300 < \"/media/KIDUX 2/x.txt\"'")
+    said = as_child(f"{SESSION_GIO} LANG={language} python3 {GIO_UNMOUNT_PATH} "
+                    "'/media/KIDUX 2'").stdout.strip()
+    report("the eject button of a module's file window, on a stick in use, says why in "
+           "the session's words, and the stick stays",
+           "«KIDUX 2»" in said and said != "unmounted" and options("/media/KIDUX 2") != set(),
+           said + drive_log())
+    root(f"systemctl stop {HOLDER}")
+    taken = journal_count("kidux-launcher", "drives: KIDUX 2 was taken out")
+    said = as_child(f"{SESSION_GIO} LANG={language} python3 {GIO_UNMOUNT_PATH} "
+                    "'/media/KIDUX 2'").stdout.strip()
+    report("let go, it takes the stick out, and the bubble says it may go",
+           said == "unmounted" and gone("/media/KIDUX 2")
+           and wait(lambda: journal_count("kidux-launcher", "drives: KIDUX 2 was taken out")
+                    > taken, 15),
+           said + drive_log() + launcher_log())
     report("Leo logs out", log_out(machine))
 
     time.sleep(1)

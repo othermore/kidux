@@ -7,7 +7,8 @@ kidux-session (0.5.22) trixie; urgency=medium
     offered.
   * A drive can be taken out on purpose: what is waiting is written to it
     and it is left clean, ready to be pulled out; a drive a program still
-    uses stays as it was.
+    uses stays as it was. The eject button beside a stick in a module's
+    Open and Save windows takes it out the same way.
   * The file manager the adult panel opens over the children's files,
     which no child's session can start.
   * A text login for the administrator, opened from the adult panel on a
