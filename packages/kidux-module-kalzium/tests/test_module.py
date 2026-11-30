@@ -46,6 +46,33 @@ def test_the_starter_gives_the_program_the_modules_restrictions_first(tmp_path):
     assert started(tmp_path, XDG_CONFIG_DIRS="/x:/y") == f"{KDE}:/x:/y"
 
 
+def test_the_starter_adds_the_drives_to_qts_file_windows_once(tmp_path):
+    config = tmp_path / "config"
+    config.mkdir()
+    settings = config / "QtProject.conf"
+    home = tmp_path / "home"
+
+    started(tmp_path, XDG_CONFIG_HOME=str(config))
+    assert settings.read_text() == f"[FileDialog]\nshortcuts=file:, file://{home}, file:///media\n"
+    started(tmp_path, XDG_CONFIG_HOME=str(config))
+    assert settings.read_text().count("file:///media") == 1
+
+    settings.write_text("[FileDialog]\nhistory=file:///x\nshortcuts=file:, file:///home/leo\n")
+    started(tmp_path, XDG_CONFIG_HOME=str(config))
+    assert "shortcuts=file:, file:///home/leo, file:///media\n" in settings.read_text()
+    assert "history=file:///x\n" in settings.read_text()
+
+    settings.write_text("[FileDialog]\nviewMode=Detail\n")
+    started(tmp_path, XDG_CONFIG_HOME=str(config))
+    assert settings.read_text().splitlines()[:2] == [
+        "[FileDialog]", f"shortcuts=file:, file://{home}, file:///media"]
+
+
+def test_without_the_launchers_settings_folder_the_starter_writes_nothing(tmp_path):
+    started(tmp_path)
+    assert not (tmp_path / "home").exists()
+
+
 def test_the_restrictions_switch_off_what_a_child_has_no_business_in():
     lines = (PACKAGE / "kde" / "kdeglobals").read_text().splitlines()
 

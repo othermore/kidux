@@ -11,7 +11,8 @@
 # Help menu's switch of language, which the session has set; and the whole
 # screen, which a module never asks for (modules.md, section 2). The file
 # is the package's, read-only and always the package's own, and nothing is
-# written into the child's configuration for it. Nothing else is set: the
+# written into the child's configuration for it. Besides a place for the
+# drives in Qt's file windows (below), nothing else is set: the
 # language is the session's, and Step's own settings are its own, under
 # the XDG_CONFIG_HOME the launcher gives it.
 #
@@ -22,5 +23,22 @@ set -eu
 
 XDG_CONFIG_DIRS="/usr/share/kidux/modules/step/kde:${XDG_CONFIG_DIRS:-/etc/xdg}"
 export XDG_CONFIG_DIRS
+
+# Qt's own Open and Save windows, which KDE's programs show here, list
+# Computer and the child's home; a drive the child plugs in is under
+# /media (D126, docs/dev/modules.md, section 2), which is added to the
+# places they list, in the module's own settings under the XDG_CONFIG_HOME
+# the launcher gives it, where Qt keeps the rest of the window's.
+qt="${XDG_CONFIG_HOME:-}/QtProject.conf"
+if [ -n "${XDG_CONFIG_HOME:-}" ] && [ -d "$XDG_CONFIG_HOME" ] \
+        && ! grep -q '^shortcuts=.*file:///media' "$qt" 2>/dev/null; then
+    if grep -q '^shortcuts=' "$qt" 2>/dev/null; then
+        sed -i 's#^shortcuts=.*#&, file:///media#' "$qt"
+    elif grep -q '^\[FileDialog\]' "$qt" 2>/dev/null; then
+        sed -i "/^\[FileDialog\]/a shortcuts=file:, file://$HOME, file:///media" "$qt"
+    else
+        printf '[FileDialog]\nshortcuts=file:, file://%s, file:///media\n' "$HOME" >> "$qt"
+    fi
+fi
 
 exec /usr/bin/step "$@"

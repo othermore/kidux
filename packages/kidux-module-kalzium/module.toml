@@ -3,7 +3,7 @@
 # starts Kalzium with KDE's actions a child has no business in switched off
 # (modules.md, section 5; phase-4f-plan.md, 4.28).
 id = "kalzium"
-version = "0.2.1"
+version = "0.2.2"
 name = "Kalzium"
 description = "Interactive periodic table of the elements with atomic models, chemical properties, changes of state across temperatures, and guided lessons."
 min_age = 10

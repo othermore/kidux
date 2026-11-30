@@ -1,3 +1,10 @@
+kidux-module-kalzium (0.2.2) trixie; urgency=medium
+
+  * Kalzium's Open and Save windows list the USB sticks and cards
+    plugged in, under media.
+
+ -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
+
 kidux-module-kalzium (0.2.1) trixie; urgency=medium
 
   * The description an adult reads on the Modules page, written at more length.

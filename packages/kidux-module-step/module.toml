@@ -3,7 +3,7 @@
 # starts Step with KDE's actions a child has no business in switched off
 # (modules.md, section 5; phase-4f-plan.md, 4.29).
 id = "step"
-version = "0.2.1"
+version = "0.2.2"
 name = "Step"
 description = "An interactive two-dimensional physics laboratory: experiment with bodies, springs, gravity, forces, and collisions, with guided lessons beside it."
 min_age = 10

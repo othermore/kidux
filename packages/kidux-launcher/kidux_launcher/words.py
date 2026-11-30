@@ -36,3 +36,8 @@ MISSION = N_("Mission")
 OPEN_MISSION_FROM = N_("Open it from {name}: File, Open, Documents, {folder}, {file}.")
 #: The folder in the child's Documents a module's missions are copied to.
 MISSIONS_OF = N_("Missions of {name}")
+
+#: A drive plugged in (drives.py, D126): its name, and where its files are.
+DRIVE_CONNECTED = N_("«{name}» is connected.")
+DRIVE_HOW = N_("To open one of its files, or to save one there, use Open or Save in a module "
+               "and choose «{name}».")

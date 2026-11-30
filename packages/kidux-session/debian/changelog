@@ -1,10 +1,10 @@
 kidux-session (0.5.22) trixie; urgency=medium
 
   * A USB stick, a USB disk or a memory card is ready in a few seconds
-    after it is plugged in, for every child and for the adult, in every
-    module's Open and Save windows, under its own name; a file saved there
-    is on it as soon as the module has finished saving. The computer's own
-    disk is never offered.
+    after it is plugged in, for every child and for the adult, in the
+    modules' Open and Save windows; a file saved there is on it as soon as
+    the module has finished saving. The computer's own disk is never
+    offered.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:12:51 +0100
 

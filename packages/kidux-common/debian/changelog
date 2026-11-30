@@ -1,3 +1,10 @@
+kidux-common (0.1.62) trixie; urgency=medium
+
+  * The words of the bubble that says a USB stick or a card is
+    connected.
+
+ -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
+
 kidux-common (0.1.61) trixie; urgency=medium
 
   * The words of the panel's Suspending the computer page, and when a

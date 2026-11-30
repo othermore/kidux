@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-11-29 12:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1109,4 +1109,16 @@ msgstr ""
 #: packages/kidux-launcher/kidux_launcher/words.py:38
 #, python-brace-format
 msgid "Missions of {name}"
+msgstr ""
+
+#: packages/kidux-launcher/kidux_launcher/words.py:41
+#, python-brace-format
+msgid "«{name}» is connected."
+msgstr ""
+
+#: packages/kidux-launcher/kidux_launcher/words.py:42
+#, python-brace-format
+msgid ""
+"To open one of its files, or to save one there, use Open or Save in a module "
+"and choose «{name}»."
 msgstr ""

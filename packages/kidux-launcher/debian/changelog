@@ -1,3 +1,11 @@
+kidux-launcher (0.3.26) trixie; urgency=medium
+
+  * A USB stick or a memory card plugged in, or there when a child signs
+    in, is said in a bubble: its name, and that its files are in every
+    module's Open and Save windows.
+
+ -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
+
 kidux-launcher (0.3.25) trixie; urgency=medium
 
   * The lid's notes say that the computer may now sleep when it closes.

@@ -242,6 +242,11 @@ class Bubbles:
         hints = {"urgency": notices.CRITICAL}
         return self.notices.notify("", KIDUX, replaces, summary, body, [], hints, -1).id
 
+    def pass_by(self, summary: str, body: str = "") -> int:
+        """A notice of the launcher's own, from Kidux, which goes as a
+        module's does: its number."""
+        return self.notices.notify("", KIDUX, 0, summary, body, [], {}, -1).id
+
     def _show(self, notice) -> None:
         log.info("notice %d from %s%s", notice.id, notice.module or notice.app_name or "?",
                  ", staying" if notice.stays else "")

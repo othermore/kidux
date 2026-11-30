@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-11-29 12:22+0100\n"
 "PO-Revision-Date: 2026-10-03 18:28+0200\n"
 "Last-Translator: Antonio Morales Garcia <info@kidux.org>\n"
 "Language-Team: Spanish\n"
@@ -607,7 +607,9 @@ msgstr ""
 msgid ""
 "Warning: this computer cannot suspend. Whatever you choose, closing the lid "
 "or leaving it idle only locks it and turns the screen off."
-msgstr "Aviso: este ordenador no puede suspenderse. Elija lo que elija, cerrar la tapa o dejarlo sin usar solo lo bloquea y apaga la pantalla."
+msgstr ""
+"Aviso: este ordenador no puede suspenderse. Elija lo que elija, cerrar la "
+"tapa o dejarlo sin usar solo lo bloquea y apaga la pantalla."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:145
 msgid "Chromium's options"
@@ -1160,6 +1162,20 @@ msgstr "Ábrela desde {name}: Archivo, Abrir, Documentos, {folder}, {file}."
 #, python-brace-format
 msgid "Missions of {name}"
 msgstr "Misiones de {name}"
+
+#: packages/kidux-launcher/kidux_launcher/words.py:41
+#, python-brace-format
+msgid "«{name}» is connected."
+msgstr "«{name}» está conectado."
+
+#: packages/kidux-launcher/kidux_launcher/words.py:42
+#, python-brace-format
+msgid ""
+"To open one of its files, or to save one there, use Open or Save in a module "
+"and choose «{name}»."
+msgstr ""
+"Para abrir uno de sus archivos, o guardar uno ahí, usa Abrir o Guardar en un "
+"módulo y elige «{name}»."
 
 #, python-brace-format
 #~ msgid "First: {modules}"

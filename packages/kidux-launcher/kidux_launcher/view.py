@@ -32,6 +32,7 @@ from .guide import CSS as GUIDE_CSS, GuidePane, width_for  # noqa: E402
 from .bubbles import CSS as BUBBLES_CSS, Bubbles  # noqa: E402
 from .desk import CLOSE_SECONDS, HOME  # noqa: E402
 from .daemon import DaemonError, DaemonUnavailableError  # noqa: E402
+from .drives import Drives  # noqa: E402
 from .lid import Lid  # noqa: E402
 from .model import Model  # noqa: E402
 from .timeleft import TimeLeft  # noqa: E402
@@ -173,6 +174,7 @@ class Launcher:
         GLib.timeout_add_seconds(ASK_SECONDS, self._ask)
         GLib.timeout_add_seconds(TICK_SECONDS, self._tick)
         self._lid = None
+        self._drives = None
         log.info("keys: home=%s close=%s next=%s", KEYS["home"], KEYS["close"], KEYS["next"])
 
     def present(self, application: Gtk.Application, shell) -> None:
@@ -199,6 +201,10 @@ class Launcher:
                                     width=width_for(width), on_fold=self._guide_fold,
                                     on_lesson=self._guide_lesson, on_pick=self._guide_pick,
                                     on_pin=self._guide_pin, language=self._language)
+            # A drive plugged in, or there when the session starts, said in
+            # a bubble (drives.py, D126).
+            self._drives = Drives(self._drive_connected)
+            self._drives.start()
             # The lid, under labwc, which powers the panel off and on, and
             # locks the session when it closes (lid.py, D67).
             devices = hardware.lid_devices()
@@ -583,6 +589,10 @@ class Launcher:
             self._daemon.lock()
         except DaemonError as error:
             log.warning("could not lock: %s", error)
+
+    def _drive_connected(self, name: str) -> None:
+        self._bubbles.pass_by(self._(words.DRIVE_CONNECTED).format(name=name),
+                              self._(words.DRIVE_HOW).format(name=name))
 
     def _lid_closed(self) -> None:
         try:

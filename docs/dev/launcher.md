@@ -26,6 +26,7 @@ kidux_launcher/
   desk.py       whose each window is, and what is on screen; no GTK
   view.py       GTK 4 + libadwaita: the launcher's page
   bar.py        GTK 4: the bar along the bottom
+  drives.py     a drive plugged in, said in a bubble (section 2)
   words.py      the sentences only the launcher says
   main.py       wiring
 ```
@@ -107,6 +108,17 @@ reaches the desktop's notifications through libnotify, which some load
 only when it is there, as Thunderbird does: the module that runs one
 depends on `libnotify4`. A website never notifies: Chromium's policy
 blocks it (D36).
+
+**A drive plugged in** (`drives.py`, D126). kidux-session mounts a USB
+stick, a USB disk or a card at `/media/<its name>` for everyone
+(session.md section 7). The launcher reads the mount table when GIO's own
+monitor says it changed (`Gio.UnixMountMonitor`, which needs neither gvfs
+nor udisks), and for each mount directly under `/media` that appears, and
+once at the start of a session for each one already there, shows a notice
+of Kidux's own that passes as a module's does (`Bubbles.pass_by`): *«KIDUX»
+is connected.* and *To open one of its files, or to save one there, use
+Open or Save in a module and choose «KIDUX».* Nothing is shown when a
+drive goes. The journal says `drives: KIDUX is connected`.
 
 **Lock** calls `Access1.Lock()`. The daemon puts the trusted lock screen up
 and freezes the session; the launcher does nothing else and has nothing to
