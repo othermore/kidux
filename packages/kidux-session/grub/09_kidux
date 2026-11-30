@@ -68,15 +68,16 @@ version_of() {
 }
 
 # A kernel is whole as far as this can tell: not empty, its modules there,
-# and its initrd when any kernel here has one. An installation cut half-way
-# leaves one that is not, and the entries are for whole ones (D131).
+# and its initrd, not empty either, when any kernel here has one. An
+# installation cut half-way leaves one that is not, and the entries are for
+# whole ones (D131).
 any_initrd=""
 for initrd in "$boot"/initrd.img-*; do
     [ -e "$initrd" ] && any_initrd=yes
 done
 whole() {
     [ -s "$boot/vmlinuz-$1" ] && [ -d "$ROOT/lib/modules/$1" ] \
-        && { [ -z "$any_initrd" ] || [ -e "$boot/initrd.img-$1" ]; }
+        && { [ -z "$any_initrd" ] || [ -s "$boot/initrd.img-$1" ]; }
 }
 newest_first="$(for kernel in $kernels; do version_of "$kernel"; done | version_sort -r)"
 whole_ones=""

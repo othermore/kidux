@@ -2,7 +2,8 @@
 D25, D131): Kidux on the newest whole kernel, Kidux (the version before) on
 the one before it with GRUB going on to it by itself, and a kernel an
 installation cut left broken passed over: one of dpkg's leftovers, an empty
-file, one without its initrd or its modules."""
+file, one without its initrd, or with an empty one, or without its
+modules."""
 
 import os
 import subprocess
@@ -35,10 +36,12 @@ def root(tmp_path):
     return tmp_path
 
 
-def kernel(root: Path, version: str, *, initrd=True, modules=True, empty=False) -> None:
+def kernel(root: Path, version: str, *, initrd=True, modules=True, empty=False,
+           empty_initrd=False) -> None:
     (root / "boot" / f"vmlinuz-{version}").write_bytes(b"" if empty else b"MZ kernel")
     if initrd:
-        (root / "boot" / f"initrd.img-{version}").write_bytes(b"initrd")
+        (root / "boot" / f"initrd.img-{version}").write_bytes(b"" if empty_initrd
+                                                              else b"initrd")
     if modules:
         (root / "lib" / "modules" / version).mkdir(parents=True)
 
@@ -87,7 +90,8 @@ def test_two_kernels_give_the_version_before_unrestricted_and_gone_on_to(root):
     assert text.index("--id kidux {") < text.index("--id kidux-previous {")
 
 
-@pytest.mark.parametrize("broken", [dict(initrd=False), dict(empty=True), dict(modules=False)])
+@pytest.mark.parametrize("broken", [dict(initrd=False), dict(empty_initrd=True), dict(empty=True),
+                                    dict(modules=False)])
 def test_a_newest_kernel_left_broken_is_passed_over(root, broken):
     kernel(root, "6.12.107+deb13-amd64")
     kernel(root, "6.12.118+deb13-amd64")
