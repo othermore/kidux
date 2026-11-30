@@ -226,6 +226,8 @@ can. Each phase assumes what it builds on is reasonably stable.
       manager opened from the panel (files-plan.md, D127).
 - [x] A text console for the administrator, opened from the panel
       (files-plan.md, D128).
+- [x] A drive taken out from the bar, the panel's Files page or a
+      module's file window, and left clean (files-plan.md, D129).
 - [ ] Tests on 3+ machines with different hardware (UEFI, BIOS, low RAM).
 - [ ] The user guide complete in both languages, with final screenshots.
 - [x] Public name and visual identity (`branding/`).

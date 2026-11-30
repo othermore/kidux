@@ -815,12 +815,17 @@ and `kidux-launcher`, reboot, and then —
     the machine's USB controller, mounted by themselves, a bubble for each,
     nothing on them run, a page refused a `file:` address on them, a file
     written by Leo on a stick pulled out with nothing unmounted, and no
-    file manager for a folder asked for in his session;
+    file manager for a folder asked for in his session; a stick taken out
+    from the bar's button (D129), in use and then free, clean when it is
+    pulled out and mounted again when plugged in again, and the eject
+    button of a module's file window, GIO's unmount, doing the same;
 20. the adult's files (D127, `46-adult-files.py`): opened from the panel's
     Files page, as the trusted screens' user with no capability over a view
-    where a file put in a child's folder is the child's, a saved game copied
-    from a stick to a child with the keyboard, closed back to the page, and
-    closed with the panel when left alone;
+    named *Children* where a file put in a child's folder is the child's,
+    its runtime directory holding the display's socket alone, a saved game
+    copied from a stick to a child with the keyboard, closed back to the
+    page, closed with the panel when left alone, and a stick taken out from
+    the page, in use and then free;
 21. the administrator's text console (D128, `47-console.py`): opened from
     the Advanced page on terminal 9, no key leading away from it, a login
     and `exit` back to the sign-in screen, the prompt gone after two

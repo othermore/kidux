@@ -2227,6 +2227,8 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   own owners; an encrypted drive is left alone. The alternative, udisks
   with a mounter in each session, mounts a drive for one user and
   unmounts it when they leave, which is the opposite of what was asked.
+  *Nothing is pressed: refined by D129, which offers a button that takes
+  a drive out; nothing has to be pressed still.*
 
 - **D127 — The adult's files are a file manager of Debian's, run as the
   trusted screens' user over a view of the children's folders.** Decided
@@ -2265,3 +2267,16 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   boot menu's `kidux.console` stays, for a computer whose panel cannot be
   reached. A terminal that was root's with the adult password alone was
   declined by the owner.
+
+- **D129 — A drive is taken out from the bar, and nothing makes it
+  necessary.** Decided 2026-11-29 by the owner, on trying the build of
+  files-plan.md. Refines D126. While a drive is mounted the child's bar
+  has a button for it, whose popover takes each drive out: its writing
+  flushed, the drive unmounted and left clean, and a bubble that says it
+  can go. The adult has the same on the panel's Files page, and the eject
+  button beside a drive in a module's own file window does the same. A
+  drive in use is not taken out, and the child is told. Writing at once
+  stays (`flush`, `sync`), so that a stick pulled out without the button,
+  as children will, keeps its files. Any child takes out any drive: the
+  drives are everyone's (D126). The daemon does it, for a drive Kidux
+  mounted and no other, through a unit in the system's own namespace.

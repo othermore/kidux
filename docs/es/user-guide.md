@@ -573,14 +573,24 @@ dice al niño su nombre. Sus archivos están en las ventanas **Abrir** y
 **Guardar** de todos los módulos, con el nombre de la memoria, para todos
 los niños: una partida guardada en otro ordenador se abre desde ahí, y un
 dibujo guardado ahí se va a casa en la memoria. En Kig, Kalzium y Step
-está en **media** y luego el nombre de la memoria. No hay que pulsar nada
-antes de sacarla: cuando el módulo ha terminado de guardar, la memoria se
-puede quitar sin más. Nada de lo que hay en una memoria se ejecuta como
-un programa en el ordenador.
+está en **media** y luego el nombre de la memoria. No hace falta pulsar
+nada antes de sacarla: cuando el módulo ha terminado de guardar, la
+memoria se puede quitar sin más. Aun así, mientras hay una memoria
+conectada, en la barra, junto a la campana, hay un botón con una
+memoria. Enumera las memorias, y **Sacar** junto a una la deja lista para
+quitarla, como en cualquier ordenador: un aviso dice cuándo se puede
+quitar. Si un módulo todavía tiene abierto uno de sus archivos, el aviso
+lo dice y la memoria se queda: cierra el archivo en el módulo y prueba
+otra vez. El botón de expulsar junto a una memoria en las ventanas
+**Abrir** y **Guardar** de un módulo hace lo mismo. Una memoria sacada
+vuelve a estar lista en cuanto se conecta otra vez. Nada de lo que hay
+en una memoria se ejecuta como un programa en el ordenador.
 
 ![Una memoria conectada: el aviso que lo dice](../images/es/drive-connected.png)
 
 ![La ventana Guardar de un módulo, con las memorias en su lateral](../images/es/drive-save-window.png)
+
+![Sacar una memoria desde la barra](../images/es/drive-take-out.png)
 
 ### Cuando el tiempo está a punto de acabarse
 
@@ -803,10 +813,12 @@ de su sesión, para que nada de lo que esté usando cambie mientras tanto.
 La página **Archivos** es para los archivos de cada niño y las memorias
 USB y tarjetas conectadas: copiar una partida guardada, un dibujo o un
 proyecto de una memoria a un niño, de un niño a una memoria o de un niño
-a otro, y borrar lo que ya no haga falta. Dice qué memorias hay
-conectadas ahora. **Abrir los archivos** abre un explorador de archivos
-encima del panel, con la carpeta de cada niño por su nombre y las
-memorias. Un archivo copiado en la carpeta de un niño es de ese niño,
+a otro, y borrar lo que ya no haga falta. Enumera las memorias
+conectadas ahora, cada una con **Sacar**, que la deja lista para
+quitarla, como el botón de la barra de un niño. **Abrir los archivos**
+abre un explorador de archivos encima del panel, con la carpeta de cada
+niño por su nombre, en **Niños**, y las memorias, en **Memorias USB y
+tarjetas**. Un archivo copiado en la carpeta de un niño es de ese niño,
 como si lo hubiera hecho él. Cierra su ventana para volver a la página.
 
 Lo que se borra ahí no se puede recuperar: no hay papelera. El explorador

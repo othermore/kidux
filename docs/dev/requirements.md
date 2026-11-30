@@ -44,8 +44,9 @@ and built so that any further language is a translation, not a development task.
 - The child can power the machine off and on without help.
 - A USB stick, a USB disk or a memory card plugged in is there in every module's
   *Open* and *Save* windows, for every child, within seconds, with nothing to press
-  before taking it out; nothing on it runs, and the computer's own disk is never
-  offered (D126).
+  before taking it out, and a button on the bar that takes it out all the same and
+  says when it can go (D129); nothing on it runs, and the computer's own disk is
+  never offered (D126).
 
 ### 3.3 Access control and time limits
 - Each child is in one of three modes, chosen by an adult: **unlimited**, a **daily

@@ -208,7 +208,7 @@ drive in Qt's window.
 F1 decides the details of the others and is done first; nothing is
 committed before it but this plan. F2 and F3 stand on their own: once
 they are built, the owner's case, a saved game carried on a stick, works.
-F1 to F7 are built; F8 is to be built.
+F1 to F8 are built.
 
 ### F1 — Found on the machine first
 

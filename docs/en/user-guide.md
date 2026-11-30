@@ -554,14 +554,23 @@ few seconds, whoever is using it. A bubble tells the child its name. Its
 files are in the **Open** and **Save** windows of every module, under the
 stick's name, for every child: a saved game from another computer opens
 from there, and a drawing saved there goes home on the stick. In Kig,
-Kalzium and Step it is under **media**, then the stick's name. There is
-nothing to press before taking it out: once the module has finished
-saving, the stick can simply be pulled out. Nothing on a stick runs as a
-program on the computer.
+Kalzium and Step it is under **media**, then the stick's name. Nothing
+has to be pressed before taking it out: once the module has finished
+saving, the stick can simply be pulled out. All the same, while a stick
+is plugged in, a button with a stick on it sits on the bar, beside the
+bell. It lists the sticks, and **Take out** beside one gets it ready to
+go, as on any computer: a bubble says when it can be pulled out. If a
+module still has one of its files open, the bubble says so and the stick
+stays: close the file in the module and try again. The eject button
+beside a stick in a module's **Open** and **Save** windows does the
+same. A stick taken out is ready again once it is plugged in again.
+Nothing on a stick runs as a program on the computer.
 
 ![A stick plugged in: the bubble that says so](../images/en/drive-connected.png)
 
 ![A module's Save window, with the sticks in its side pane](../images/en/drive-save-window.png)
+
+![Taking a stick out from the bar](../images/en/drive-take-out.png)
 
 ### When time is about to run out
 
@@ -776,9 +785,11 @@ that nothing a child is using changes under them.
 The **Files** page is for each child's files and the USB sticks and cards
 plugged in: copying a saved game, a drawing or a project from a stick to
 a child, from a child to a stick or from one child to another, and
-deleting what is no longer wanted. It says which sticks are connected
-now. **Open the files** opens a file manager over the panel, with each
-child's folder by name and the sticks. A file copied into a child's
+deleting what is no longer wanted. It lists the sticks connected now,
+each with **Take out**, which gets it ready to be pulled out, as the
+button on a child's bar does. **Open the files** opens a file manager
+over the panel, with each child's folder by name, in **Children**, and
+the sticks, under **USB sticks and cards**. A file copied into a child's
 folder is that child's, as if they had made it. Close its window to come
 back to the page.
 
