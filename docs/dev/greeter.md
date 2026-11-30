@@ -161,9 +161,14 @@ asks `System1.PowerState` after the call and, when it is held, shows
 update. It will turn off by itself when it is done. Please leave it
 plugged in.* (*restart* for a restart), a spinner and *Cancel*
 (`System1.CancelPower`, back to *Choose*); it asks again once a second,
-never goes for being left alone, and goes on to the turning off when the
-daemon lets the action go. The lock screen's *Turn off* does the same,
-*Cancel* going back to the lock screen.
+never goes for being left alone, and goes on to the turning off only when
+the daemon answers that nothing is held: while the daemon cannot be
+asked, as while an update of Kidux's own restarts it, the screen stays,
+and so does a *Cancel* the daemon could not take. A screen that starts
+while an action is held shows `power_held` first: the sign-in screen's
+start, which a final screen still up after thirty seconds comes back to,
+and the lock screen's first screen. The lock screen's *Turn off* does the
+same, *Cancel* going back to the lock screen.
 
 **Adult.** The adult password, then the panel (panel.md). Leaving the panel
 locks it at once (`Parental1.Lock`) rather than leaving the token to expire

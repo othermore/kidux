@@ -114,9 +114,11 @@ class FakeDaemon:
         self.held = "reboot" if self.holds else ""
 
     def power_state(self):
+        self._check()
         return self.held, bool(self.held)
 
     def cancel_power(self):
+        self._check()
         self.calls.append(("cancel_power",))
         self.held = ""
 
@@ -397,6 +399,48 @@ def test_cancel_on_the_held_screen_keeps_the_computer_on(signin, daemon):
     assert ("cancel_power",) in daemon.calls and daemon.held == ""
 
 
+def test_the_held_screen_stays_while_the_daemon_restarts(signin, daemon):
+    daemon.holds = True
+    signin.attention()
+    signin.power("restart")
+
+    daemon.available = False             # an update restarts the daemon
+    screen = signin.poll_power()
+    assert (screen.name, screen.data["action"]) == ("power_held", "reboot")
+    assert signin.poll_power().name == "power_held"
+
+    daemon.available = True              # back, still holding it
+    assert signin.poll_power().name == "power_held"
+    daemon.held = ""                     # only its own "not held" lets it go
+    assert signin.poll_power().name == "turning_off"
+
+
+def test_cancel_the_daemon_does_not_take_keeps_saying_it_is_held(signin, daemon):
+    daemon.holds = True
+    signin.attention()
+    signin.power("off")
+
+    daemon.available = False
+    screen = signin.cancel_power()
+    assert (screen.name, screen.data["action"]) == ("power_held", "shutdown")
+    daemon.available = True
+    assert signin.cancel_power().name == "choose"
+    assert daemon.held == ""
+
+
+def test_a_sign_in_screen_that_starts_while_a_turning_off_is_held_says_so(daemon, greetd):
+    daemon.holds, daemon.held = True, "reboot"
+    flow = SignIn(daemon, greetd)
+    screen = flow.start()
+    assert (screen.name, screen.data["action"], screen.data["poll"]) == (
+        "power_held", "reboot", "poll_power")
+    assert flow.poll_power().name == "power_held"
+    # A final screen still up after STUCK_SECONDS comes back to start().
+    assert flow.start().name == "power_held"
+    assert flow.cancel_power().name == "choose"
+    assert flow.start().name == "choose"
+
+
 # --- the lock screen --------------------------------------------------------------
 
 
@@ -411,6 +455,30 @@ def test_turning_off_from_the_lock_screen_waits_for_an_update_too(lock, daemon):
     screen = lock.power("off")
     assert (screen.name, screen.data["action"]) == ("power_held", "shutdown")
     assert LOCK_ACTIONS["power_held"] == ("cancel_power", "poll_power")
+    assert lock.cancel_power().name == "locked"
+
+
+def test_the_lock_screens_held_screen_stays_while_the_daemon_restarts(lock, daemon):
+    daemon.holds = True
+    lock.start()
+    lock.power("off")
+
+    daemon.available = False
+    assert lock.poll_power().name == "power_held"
+    daemon.available = True
+    assert lock.poll_power().name == "power_held"
+    daemon.held = ""
+    assert lock.poll_power().name == "turning_off"
+
+
+def test_a_lock_screen_that_starts_while_a_turning_off_is_held_says_so(lock, daemon):
+    daemon.holds, daemon.held = True, "shutdown"
+    screen = lock.start()
+    assert (screen.name, screen.data["action"], screen.data["child"]["username"]) == (
+        "power_held", "shutdown", "ana")
+    daemon.available = False
+    assert lock.cancel_power().name == "power_held"
+    daemon.available = True
     assert lock.cancel_power().name == "locked"
 
 

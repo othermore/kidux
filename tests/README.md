@@ -133,8 +133,8 @@ Two packages of the tests' own install from repositories made in the
 machine, never from the archive: `kidux-as canary` makes
 `kidux-test-canary`, whose update re-executes systemd half-way, and
 `12-updates.py` makes the slow update, `kidux-test-slow`, whose postinst
-writes `start` and `end` in `/var/tmp/slow.mark` around a wait of forty
-seconds, so that the computer can be asked to turn off while dpkg runs
+writes `start` and `end` in `/var/tmp/slow.mark` around a wait of a
+minute, so that the computer can be asked to turn off while dpkg runs
 (D130). `14-grub-and-splash.py` installs a Debian kernel before the
 machine's own, for the second boot entry, and purges it at the end.
 

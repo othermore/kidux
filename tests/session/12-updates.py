@@ -16,8 +16,10 @@ sign-in screen and gets in once it has finished.
 Last, the computer is not turned off in the middle of an installation
 (D130), with a slow update of the tests' own whose postinst waits:
 Restart asked on the sign-in screen while it installs says that the
-computer will restart by itself and offers Cancel; the computer restarts
-when the update ends, and the package is whole after the start. Installed
+computer will restart by itself and offers Cancel, and says so still once
+the daemon has restarted, as an update of Kidux's own restarts it; the
+computer restarts when the update ends, and the package is whole after the
+start. Installed
 again, a child's own PowerOff is refused while dpkg runs, and a restart
 asked of systemd itself, which stops the job's unit, waits for the step it
 is on: the package is whole after the start.
@@ -40,6 +42,7 @@ from sessionlib import (
     open_panel,
     report,
     root,
+    screens_counted,
     shlex_quote,
     up,
     wait,
@@ -59,7 +62,7 @@ STAND_IN_SECONDS = 45
 
 #: The tests' slow update (D130): kidux-test-slow, its postinst writing a
 #: mark and waiting, from a repository of the machine's own.
-SLOW_SECONDS = 40
+SLOW_SECONDS = 60
 SLOW_MARK = "/var/tmp/slow.mark"
 SLOW = r"""set -e
 old="$1"; new="$2"; seconds="$3"
@@ -120,6 +123,12 @@ def slow_installed(version: str) -> bool:
             and "end" in root(f"cat {SLOW_MARK}").stdout)
 
 
+def power_state() -> str:
+    """The daemon's System1.PowerState, as busctl says it: `sb "reboot" true`."""
+    return root("busctl call org.kidux.Daemon1 /org/kidux/Daemon1 org.kidux.Daemon1.System1 "
+                "PowerState 2>&1").stdout.strip()
+
+
 def restarted(before: str, seconds: int = 300) -> bool:
     return wait(lambda: up() and boot_id() not in ("", before), seconds, 3)
 
@@ -142,6 +151,16 @@ def held_restart(machine: Machine) -> None:
            "restart by itself, and offers Cancel",
            shown and audit_line("reboot held", "ok") and boot_id() == before,
            greeter_log() + root(f"tail -3 {AUDIT}").stdout)
+    gone = ("turning_off", "choose", "waiting")
+    kept = screens_counted(gone)
+    root("systemctl restart kidux-daemon")
+    back = wait(lambda: "true" in power_state(), 30, 0.5)
+    time.sleep(5)                                # the screen asks once a second
+    state = power_state()
+    report("the daemon restarted meanwhile, as an update of Kidux's own restarts it: the "
+           "screen still says so, and the restart is still held",
+           back and screens_counted(gone) == kept and state == 'sb "reboot" true'
+           and boot_id() == before, state + "\n" + greeter_log())
     report("and the computer restarts by itself when the update ends",
            restarted(before, SLOW_SECONDS + 300), root(f"tail -3 {AUDIT}").stdout)
     report("with the package whole after the start", slow_installed("1.1"),

@@ -404,6 +404,9 @@ class Panel(_NewChild):
         #: What the Files page last said of a drive taken out: the word, with
         #: `{name}` in it, and the drive's name; kept while the drives change.
         self._drives_said: dict | None = None
+        #: The restart the screen says is held, kept while the daemon cannot
+        #: be asked (D130).
+        self._held = ""
         self.exit_requested = False
         #: A setting the screen takes only when it starts, the size, the
         #: language or the keyboard, changed from the sign-in screen: closing
@@ -874,21 +877,25 @@ class Panel(_NewChild):
             self._daemon.reboot()
         except (DaemonUnavailableError, DaemonError):
             return self.system(words.SOMETHING_WENT_WRONG)
+        self._held = ""
         return self.poll_power()
 
     def poll_power(self) -> Screen:
-        from .flow import held_power, power_held_data
+        from .flow import power_held_data, still_held
 
-        held = held_power(self._daemon)
-        if held:
-            return self._screen("power_held", **power_held_data(held))
+        self._held = still_held(self._daemon, self._held)
+        if self._held:
+            return self._screen("power_held", **power_held_data(self._held))
         return self._screen("turning_off")
 
     def cancel_power(self) -> Screen:
-        try:
-            self._daemon.cancel_power()
-        except (DaemonUnavailableError, DaemonError):
-            pass
+        from .flow import cancelled, power_held_data, still_held
+
+        if not cancelled(self._daemon):
+            self._held = still_held(self._daemon, self._held)
+            if self._held:
+                return self._screen("power_held", **power_held_data(self._held))
+        self._held = ""
         return self.system()
 
     def tab(self, page: str) -> Screen:

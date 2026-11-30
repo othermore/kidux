@@ -1634,6 +1634,21 @@ def test_restart_now_waits_for_an_update_still_installing(panel, daemon):
     assert panel.restart_now().name == "turning_off"
 
 
+def test_the_panels_held_screen_stays_while_the_daemon_restarts(panel, daemon):
+    daemon.holds = True
+    panel.restart_now()
+
+    daemon.available = False
+    screen = panel.poll_power()
+    assert (screen.name, screen.owner, screen.data["action"]) == ("power_held", "panel",
+                                                                   "reboot")
+    assert panel.cancel_power().name == "power_held"
+    daemon.available = True
+    assert panel.poll_power().name == "power_held"
+    daemon.held = ""
+    assert panel.poll_power().name == "turning_off"
+
+
 # --- the text console (D128) ------------------------------------------------------
 
 def test_the_text_console_opens_from_advanced_and_the_panel_closes(panel, daemon):

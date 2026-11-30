@@ -789,9 +789,11 @@ down is always there.
 
 - `System1.PowerState() → (s action, b held)`, `self` class: `shutdown`
   or `reboot` and true while one is held, `("", false)` otherwise; the
-  screens ask it after `Shutdown` or `Reboot`, and once a second while
-  they show the waiting screen (panel.md, the sign-in screen's
-  `power_held`).
+  screens ask it after `Shutdown` or `Reboot`, once a second while they
+  show the waiting screen, and when the sign-in or the lock screen starts
+  (panel.md, greeter.md, `power_held`). Only `("", false)` takes a
+  waiting screen on: one that cannot ask, while this daemon restarts,
+  stays.
 - `System1.CancelPower()`, `self` class: the action held forgotten,
   audited `shutdown cancelled` or `reboot cancelled`, and
   `PowerPending("")`.

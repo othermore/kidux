@@ -297,8 +297,9 @@ the child's session stays frozen under it.
   `power_held`, *The computer is finishing an update. It will restart by
   itself when it is done. Please leave it plugged in.* with a spinner and
   *Cancel* (`System1.CancelPower`), asking `System1.PowerState` once a
-  second, never closing for being left alone, and going on to the turning
-  off once the daemon lets it go.
+  second, never closing for being left alone, staying while the daemon
+  cannot be asked, as while an update restarts it, and going on to the
+  turning off once the daemon answers that nothing is held.
 - The recovery password, hidden until *Show* is tapped, with a sentence
   saying what it is for: starting the machine another way, from the boot
   menu. `Parental1.GetRecoveryPassword` (section 5).

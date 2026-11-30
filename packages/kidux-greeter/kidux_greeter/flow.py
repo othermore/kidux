@@ -55,6 +55,9 @@ class SignIn:
         #: Kidux's version, kidux-base's, which the screen says under the
         #: children; "" when the daemon cannot say.
         self.kidux_version = ""
+        #: The turning off the screen says is held, "shutdown" or "reboot",
+        #: kept while the daemon cannot be asked (D130).
+        self._held = ""
 
     # --- helpers -------------------------------------------------------------
 
@@ -93,6 +96,12 @@ class SignIn:
         except (DaemonUnavailableError, DaemonError):
             return self._waiting()
         self.kidux_version = kidux_version(self._daemon)
+        # A turning off held before this screen started, or before a final
+        # screen came back here, is still said (D130).
+        self._held = held_power(self._daemon)
+        if self._held:
+            self.wizard = None
+            return self._power_held()
         # A machine never set up, or set up only as far as the adult password,
         # goes to the wizard. One with children goes to them, set up or not:
         # it was set up some other way, and is usable.
@@ -274,32 +283,55 @@ class SignIn:
                 return self.choose()
         except (DaemonUnavailableError, DaemonError):
             return self._waiting()
+        self._held = ""
         return self.poll_power()
 
     def poll_power(self) -> Screen:
         """While an update installs the daemon holds the turning off (D130):
-        a screen that says so, asked again every second, until it goes."""
-        held = held_power(self._daemon)
-        if held:
-            return Screen("power_held", self.default_language, power_held_data(held))
+        a screen that says so, asked again every second, until the daemon
+        answers that it is held no longer."""
+        self._held = still_held(self._daemon, self._held)
+        if self._held:
+            return self._power_held()
         return Screen("turning_off", self.default_language)
 
     def cancel_power(self) -> Screen:
-        try:
-            self._daemon.cancel_power()
-        except (DaemonUnavailableError, DaemonError):
-            pass
+        if not cancelled(self._daemon):
+            self._held = still_held(self._daemon, self._held)
+            if self._held:
+                return self._power_held()
+        self._held = ""
         return self.choose()
+
+    def _power_held(self) -> Screen:
+        return Screen("power_held", self.default_language, power_held_data(self._held))
 
 
 def held_power(daemon) -> str:
     """The action the daemon holds, "shutdown" or "reboot", or "" when it
     holds none or cannot be asked."""
+    return still_held(daemon, "")
+
+
+def still_held(daemon, showing: str) -> str:
+    """The action the daemon holds, or "" when it holds none; while the
+    daemon cannot be asked, as while an update restarts it, `showing`, the
+    action the screen says is held. Only the daemon's own answer that
+    nothing is held lets a screen that says so go on (D130)."""
     try:
         action, held = daemon.power_state()
     except (DaemonUnavailableError, DaemonError):
-        return ""
+        return showing
     return action if held else ""
+
+
+def cancelled(daemon) -> bool:
+    """Cancel on the held screen: whether the daemon took it."""
+    try:
+        daemon.cancel_power()
+    except (DaemonUnavailableError, DaemonError):
+        return False
+    return True
 
 
 def power_held_data(action: str) -> dict:
@@ -323,6 +355,9 @@ class Lock:
         self.panel: Panel | None = None
         self.exit_requested = False
         self.kidux_version = ""
+        #: The turning off the screen says is held, kept while the daemon
+        #: cannot be asked (D130).
+        self._held = ""
 
     def _screen(self, name: str, notice: str | None = None, **data) -> Screen:
         data.setdefault("child", self._child)
@@ -345,6 +380,11 @@ class Lock:
         except (DaemonUnavailableError, DaemonError):
             return self._screen("locked", notice=vocabulary.CANNOT_REACH_DAEMON, time_up=False)
         self.kidux_version = kidux_version(self._daemon)
+        # A turning off held before the lock screen started, or before a
+        # final screen came back here, is still said (D130).
+        self._held = held_power(self._daemon)
+        if self._held:
+            return self._screen("power_held", **power_held_data(self._held))
         time_up = left == 0
         return self._screen("locked", notice=vocabulary.TIME_IS_UP if time_up else None,
                             time_up=time_up)
@@ -453,22 +493,24 @@ class Lock:
         try:
             if choice == "off":
                 self._daemon.shutdown()
+                self._held = ""
                 return self.poll_power()
         except (DaemonUnavailableError, DaemonError):
             pass
         return self.back()
 
     def poll_power(self) -> Screen:
-        held = held_power(self._daemon)
-        if held:
-            return self._screen("power_held", **power_held_data(held))
+        self._held = still_held(self._daemon, self._held)
+        if self._held:
+            return self._screen("power_held", **power_held_data(self._held))
         return self._screen("turning_off")
 
     def cancel_power(self) -> Screen:
-        try:
-            self._daemon.cancel_power()
-        except (DaemonUnavailableError, DaemonError):
-            pass
+        if not cancelled(self._daemon):
+            self._held = still_held(self._daemon, self._held)
+            if self._held:
+                return self._screen("power_held", **power_held_data(self._held))
+        self._held = ""
         return self.back()
 
 
