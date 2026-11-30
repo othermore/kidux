@@ -2293,7 +2293,8 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   runs, against everyone, root included, on systemd 257, so that the
   daemon's own call was refused and the screen waited for nothing
   (turning-off-plan.md, section 1): the daemon holds the action while
-  anything installs, an apt run by hand among it, and asks when it is done.
+  anything installs, an apt run by hand among them, and asks when it is
+  done.
 
 - **D131 — A computer cut in the middle of an installation mends itself
   at its next start, and has a second way to start that asks for no

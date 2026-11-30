@@ -1456,8 +1456,8 @@ with no password:
 
 1. Turn the computer on, and press Escape once during the first second,
    before the logo appears. A menu appears.
-2. Choose **Kidux (the version before)** with the arrow keys, and press
-   Enter.
+2. Choose the second line, **Kidux (the version before)**, with the
+   arrow keys, and press Enter.
 
 If the screen asks for a user name instead of showing the menu, Escape
 was pressed once too often: turn the computer off and on again, and

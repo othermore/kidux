@@ -1509,7 +1509,8 @@ antes de ella, sin contraseña:
 
 1. Enciende el ordenador y pulsa Escape una vez durante el primer
    segundo, antes de que aparezca el logo. Aparece un menú.
-2. Elige **Kidux (the version before)** con las flechas y pulsa Intro.
+2. Elige la segunda línea, **Kidux (the version before)**, con las
+   flechas y pulsa Intro.
 
 Si en lugar del menú la pantalla pide un nombre de usuario, Escape se
 pulsó una vez de más: apaga y enciende el ordenador y pulsa Escape una

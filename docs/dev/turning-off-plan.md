@@ -234,20 +234,27 @@ nothing installing, both are as today.
 **The screens.** The sign-in screen's and the lock screen's *turning
 off* screen, when the daemon answers that the action is held, says so
 (section 6's words) and offers *Cancel*; it asks `PowerState` once a
-second and goes on to the usual *turning off* when the action goes
-through. The panel's *Restart now* and *Install* follow the same screen.
-A child's *Turn off* is the lock screen's already.
+second and goes on to the usual *turning off* when the daemon answers
+that nothing is held, and only then: while the daemon cannot be asked, as
+while an update of Kidux's own restarts it, the screen stays. A sign-in
+screen or a lock screen that starts while an action is held shows the
+held screen first. The panel's *Restart now* follows the same screen; its
+*Install* starts the job, and turns nothing off. A child's *Turn off* is
+the lock screen's already.
 
 **Tests.** Unit, daemon: `Shutdown` and `Reboot` while a job runs are
 held and go through at `UpdateFinished`, whatever its outcome; while
 Debian's daily upgrade runs, held until it is seen ended; while systemd
 does not answer, held; `CancelPower`; a second call replacing the first;
-with nothing installing, at once. Greeter: the held screen, its
-*Cancel*, its end. On a machine, `12-updates.py` gains: *Restart* asked
-on the sign-in screen while the tests' slow update installs shows the
-held screen (a photograph for the guide), the machine restarts by itself
-when the update ends, and after the start the package is installed whole
-(`dpkg --audit` says nothing).
+with nothing installing, at once. Greeter, in the sign-in flow, the lock
+flow and the panel: the held screen, its *Cancel*, its end, the screen
+kept while the daemon cannot be asked, and a screen that starts while an
+action is held. On a machine, `12-updates.py` gains: *Restart* asked on
+the sign-in screen while the tests' slow update installs shows the held
+screen (a photograph for the guide, the pointer in a corner), which stays
+when the daemon is restarted meanwhile, the restart still held; the
+machine restarts by itself when the update ends, and after the start the
+package is installed whole (`dpkg --audit` says nothing).
 
 ### T3 — The panel's job is not cut
 
@@ -297,14 +304,17 @@ with Esc as today, shows both; the editor and Debian's entries still ask
 for the recovery password.
 
 **Tests.** Unit, `kidux-session`: `09_kidux`'s output from a `/boot` of
-the test's own with one kernel, two, a newest without its initrd, a
-leftover of dpkg's. Unit, daemon: the mend job started at a start with
-dpkg half done, and not otherwise. On a machine: `14-grub-and-splash.py`
-finds both entries unrestricted and the editor still closed; with the
-newest kernel's file emptied by the test, the machine starts all the
-same (if `fallback` is used) or starts from the second entry chosen with
-the keyboard; a package left unpacked by the test (`dpkg --unpack`) is
-configured after a restart of the daemon, a child waiting meanwhile.
+the test's own with one kernel, two, a newest without its initrd or with
+an empty one, a leftover of dpkg's. Unit, daemon: the mend job started at
+a start with dpkg half done, and not otherwise, nor while logind holds a
+block on shutdown. On a machine: `14-grub-and-splash.py` finds both
+entries unrestricted and the editor still closed; with the newest
+kernel's file emptied by the test, the machine starts all the same, from
+the second entry, by GRUB's fallback; a package left unpacked by the test
+(`dpkg --unpack`) is configured after a restart of the daemon, a child
+waiting meanwhile; and a package whose installation the test cuts while
+it unpacks, left to be reinstalled, is reinstalled after a restart of the
+daemon.
 
 ### T5 — The documents, and closing
 
