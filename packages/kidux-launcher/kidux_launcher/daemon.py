@@ -1,17 +1,25 @@
-"""What the launcher asks kidux-daemon: its own time, its modules, a lock.
+"""What the launcher asks kidux-daemon: its own time, its modules, a lock,
+and a drive taken out.
 
-The three things a child may ask for (polkit's `self` action, D27). Signals
-are subscribed on the bus name, so they arrive again by themselves after the
+What a child may ask for (polkit's `self` action, D27). Signals are
+subscribed on the bus name, so they arrive again by themselves after the
 daemon restarts.
 """
 
-from gi.repository import Gio
+from collections.abc import Callable
+
+from gi.repository import Gio, GLib
 
 from kidux import client as kidux_client
 from kidux import paths
 from kidux.client import DaemonError, DaemonUnavailableError
 
 __all__ = ["DaemonError", "DaemonUnavailableError", "SystemDaemon"]
+
+
+def outcome_of(error_name: str) -> str:
+    """*Take out*'s answer, by the D-Bus error it came back with."""
+    return "busy" if error_name == f"{paths.BUS_NAME}.Error.Busy" else "failed"
 
 
 class SystemDaemon:
@@ -38,6 +46,27 @@ class SystemDaemon:
     def lock_for(self, reason: str) -> None:
         """Lock the session for `reason`, `lid` or `idle` (D67)."""
         self._client.request_lock_for(reason)
+
+    def take_out(self, name: str, done: Callable[[str], None]) -> None:
+        """Ask for the drive `name` to be taken out, without waiting for it
+        (it may take seconds): `done` is told, in the main loop, "done",
+        "busy" while a program holds a file of it, or "failed"."""
+        def finished(connection, result) -> None:
+            try:
+                connection.call_finish(result)
+            except GLib.Error as error:
+                done(outcome_of(Gio.DBusError.get_remote_error(error) or ""))
+                return
+            done("done")
+
+        try:
+            connection = self._client.connection
+        except DaemonUnavailableError:
+            done("failed")
+            return
+        connection.call(paths.BUS_NAME, paths.OBJECT_PATH, f"{paths.BUS_NAME}.Drives1",
+                        "TakeOut", GLib.Variant("(s)", (name,)), None,
+                        Gio.DBusCallFlags.NONE, kidux_client.TAKE_OUT_TIMEOUT_MS, None, finished)
 
     def subscribe(self, *, warning, changed) -> bool:
         """`warning(seconds_left)` on TimeWarning; `changed()` on anything that

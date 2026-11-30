@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 14:08+0100\n"
+"POT-Creation-Date: 2026-11-29 16:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,6 +24,36 @@ msgstr ""
 
 #: packages/kidux-common/kidux/closed.py:25
 msgid "Folders do not open here. To find a file, use Open in a module."
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:17
+#: packages/kidux-daemon/kiduxd/files.py:52
+msgid "USB sticks and cards"
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:19
+msgid "Take out"
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:21
+#, python-brace-format
+msgid "You can take «{name}» out now."
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:24
+#, python-brace-format
+msgid ""
+"«{name}» is still being used. Close its files in your modules and try again."
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:25
+#, python-brace-format
+msgid "«{name}» is still being used. Close the files and try again."
+msgstr ""
+
+#: packages/kidux-common/kidux/drives.py:27
+#, python-brace-format
+msgid "«{name}» could not be taken out. An adult can look at it."
 msgstr ""
 
 #: packages/kidux-common/kidux/vocabulary.py:23
@@ -181,10 +211,6 @@ msgstr ""
 
 #: packages/kidux-common/kidux/vocabulary.py:101
 msgid "The computer is being updated. Wait a moment and try again."
-msgstr ""
-
-#: packages/kidux-daemon/kiduxd/files.py:52
-msgid "USB sticks and cards"
 msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/view.py:1854

@@ -9,8 +9,9 @@ window, the one in use marked and a minimised one faded (D57); and while a
 module is on screen, the time left, *Close* for that module, and *Lock*,
 which the launcher's own page already
 shows when it is on screen; and, at the far right whatever is on screen,
-the bell of the module's notices (bubbles.py, D98), from which the
-bubbles rise. Home and Close say their key on hover, and
+while a drive is plugged in, the drives' button, whose list takes each
+one out (drives.py, D129), and the bell of the module's notices
+(bubbles.py, D98), from which the bubbles rise. Home and Close say their key on hover, and
 the button Alt+Tab would go to, the next to the right of the one on
 screen, says so too (D64, D66); on a Mac the key is written with fn where
 fn is needed (`kidux.hardware`). When a module asked
@@ -27,9 +28,9 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 
-from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+from gi.repository import Gdk, GLib, Gtk, Pango  # noqa: E402
 
-from kidux import modules as kidux_modules, scroll, vocabulary  # noqa: E402
+from kidux import drives as kidux_drives, modules as kidux_modules, scroll, vocabulary  # noqa: E402
 
 from . import words  # noqa: E402
 from .desk import title_of  # noqa: E402
@@ -67,7 +68,7 @@ class Bar:
     def __init__(self, application: Gtk.Application, shell, *, translate, drawing, mascot: str,
                  on_home, on_module, on_lock, on_close, on_keep, on_end,
                  on_window=None, keys: dict | None = None, bell=None,
-                 on_guide=None) -> None:
+                 on_guide=None, on_take_out=None) -> None:
         self._ = translate
         self._drawing = drawing
         #: How the keys are written on this machine, for the tooltips of
@@ -161,8 +162,17 @@ class Bar:
         lock.add_css_class("suggested-action")
         end.append(lock)
         row.append(end)
-        # The bell is there on the launcher's own screen too: a notice may
-        # come while the child is on it.
+        # The drives' button, and the bell, are there on the launcher's own
+        # screen too: a drive may be plugged in, or a notice come, while the
+        # child is on it.
+        self._on_take_out = on_take_out or (lambda name: None)
+        #: Whether a drive is plugged in, and whether the bar asks about a
+        #: module that has not closed, while which the drives' button steps
+        #: aside.
+        self._drives_there = False
+        self._asking = False
+        self._drives_button = self._make_drives()
+        row.append(self._drives_button)
         if bell is not None:
             row.append(bell)
         window.set_child(row)
@@ -188,6 +198,54 @@ class Bar:
         button = Gtk.Button(child=box, can_focus=False, tooltip_text=hint)
         button.connect("clicked", lambda _b: on_click())
         return button
+
+    def _make_drives(self) -> Gtk.MenuButton:
+        """The drives' button: their icon alone, so that Lock stays whole on
+        a narrow bar, and above it a list with each drive's name and *Take
+        out*; there only while a drive is (`show_drives`)."""
+        icon = Gtk.Image.new_from_icon_name("media-removable-symbolic")
+        icon.set_pixel_size(24)
+        self._drives_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self._drives_list.add_css_class("kidux-drives-list")
+        title = Gtk.Label(label=self._(kidux_drives.DRIVES), xalign=0)
+        title.add_css_class("kidux-drives-title")
+        self._drives_list.append(title)
+        self._drives_rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self._drives_list.append(self._drives_rows)
+        popover = Gtk.Popover(child=self._drives_list, position=Gtk.PositionType.TOP)
+        popover.add_css_class("kidux")
+        self._drives_popover = popover
+        button = Gtk.MenuButton(child=icon, can_focus=False, popover=popover, visible=False,
+                                tooltip_text=self._(kidux_drives.DRIVES))
+        button.add_css_class("kidux-drives")
+        button.update_property([Gtk.AccessibleProperty.LABEL], [self._(kidux_drives.DRIVES)])
+        return button
+
+    def show_drives(self, names: list[str]) -> None:
+        """The drives plugged in now: a row for each in the button's list,
+        and the button there only while there is one."""
+        while (child := self._drives_rows.get_first_child()) is not None:
+            self._drives_rows.remove(child)
+        for name in names:
+            row = Gtk.Box(spacing=12)
+            label = Gtk.Label(label=name, xalign=0, hexpand=True, max_width_chars=24,
+                              ellipsize=Pango.EllipsizeMode.END)
+            label.add_css_class("kidux-drives-name")
+            row.append(label)
+            take_out = Gtk.Button(label=self._(kidux_drives.TAKE_OUT), can_focus=False)
+            take_out.connect("clicked", lambda _b, n=name: self._take_out(n))
+            row.append(take_out)
+            self._drives_rows.append(row)
+        if not names:
+            self._drives_popover.popdown()
+        self._drives_there = bool(names)
+        self._drives_button.set_visible(self._drives_there and not self._asking)
+
+    def _take_out(self, name: str) -> None:
+        # The list goes at once, so that the bubble with the answer, which
+        # rises over the bar's right end, is not drawn over it.
+        self._drives_popover.popdown()
+        self._on_take_out(name)
 
     def _arrow(self, icon: str, way: int) -> Gtk.Button:
         button = Gtk.Button(icon_name=icon, can_focus=False, visible=False)
@@ -416,6 +474,9 @@ class Bar:
         self._time.widget.set_visible(question is None and self._time.shown)
         self._guide.set_visible(question is None and self._guide_there)
         self._close.set_visible(question is None)
+        # The drives' button steps aside too, and comes back with the answer.
+        self._asking = question is not None
+        self._drives_button.set_visible(not self._asking and self._drives_there)
         if self._strip.get_visible() != (question is None):
             self._strip.set_visible(question is None)
             if question is not None:

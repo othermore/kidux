@@ -25,6 +25,7 @@ from kidux import avatars, i18n, paths, scroll, vocabulary  # noqa: E402
 from kidux import hardware  # noqa: E402
 from kidux import lessons as kidux_lessons  # noqa: E402
 from kidux import modules as kidux_modules  # noqa: E402
+from kidux import drives as kidux_drives  # noqa: E402
 
 from . import guides, launch, words  # noqa: E402
 from .bar import Bar  # noqa: E402
@@ -32,7 +33,7 @@ from .guide import CSS as GUIDE_CSS, GuidePane, width_for  # noqa: E402
 from .bubbles import CSS as BUBBLES_CSS, Bubbles  # noqa: E402
 from .desk import CLOSE_SECONDS, HOME  # noqa: E402
 from .daemon import DaemonError, DaemonUnavailableError  # noqa: E402
-from .drives import Drives  # noqa: E402
+from .drives import Drives, said_of as drives_said_of  # noqa: E402
 from .lid import Lid  # noqa: E402
 from .model import Model  # noqa: E402
 from .timeleft import TimeLeft  # noqa: E402
@@ -91,6 +92,10 @@ window.kidux-bar button.kidux-arrow { min-width: 36px; padding: 0 4px; }
 window.kidux-bar button.kidux-next { box-shadow: inset 0 0 0 3px #3584e4;
   background-color: #dbe8fb; color: #3b2f2a; }
 window.kidux-bar menubutton.kidux-time > button { padding: 2px 10px; min-height: 44px; }
+window.kidux-bar menubutton.kidux-drives > button { padding: 0 10px; min-height: 44px; }
+.kidux-drives-list { padding: 8px; min-width: 320px; }
+.kidux-drives-title { font-size: 18px; font-weight: bold; }
+.kidux-drives-name { font-size: 18px; }
 window.kidux-bar .kidux-notice { padding: 4px 14px; font-size: 18px; }
 """
 
@@ -193,7 +198,8 @@ class Launcher:
                             on_lock=self._lock,
                             on_close=self.close_module, on_keep=self._desk.keep,
                             on_end=self._desk.end_anyway, on_window=self._desk.raise_window,
-                            keys=KEYS, bell=self._bubbles.bell, on_guide=self._guide_toggle)
+                            keys=KEYS, bell=self._bubbles.bell, on_guide=self._guide_toggle,
+                            on_take_out=self._take_out)
             self._bar.present()
             width, _height = kidux_screen.logical_size(self._window.get_display())
             self._guide = GuidePane(application, shell, translate=self._, drawing=drawing,
@@ -202,8 +208,10 @@ class Launcher:
                                     on_lesson=self._guide_lesson, on_pick=self._guide_pick,
                                     on_pin=self._guide_pin, language=self._language)
             # A drive plugged in, or there when the session starts, said in
-            # a bubble (drives.py, D126).
-            self._drives = Drives(self._drive_connected)
+            # a bubble (D126); the bar's button while one is there, and a
+            # bubble for one taken out (D129; drives.py).
+            self._drives = Drives(self._drive_connected, changed=self._bar.show_drives,
+                                  taken_out=self._drive_taken_out)
             self._drives.start()
             # The lid, under labwc, which powers the panel off and on, and
             # locks the session when it closes (lid.py, D67).
@@ -593,6 +601,23 @@ class Launcher:
     def _drive_connected(self, name: str) -> None:
         self._bubbles.pass_by(self._(words.DRIVE_CONNECTED).format(name=name),
                               self._(words.DRIVE_HOW).format(name=name))
+
+    def _take_out(self, name: str) -> None:
+        """*Take out* in the bar's list: the daemon writes the drive out and
+        unmounts it. Its going is what says it may go (`_drive_taken_out`),
+        as it does for one taken out from a module's file window; here only
+        what kept it is said."""
+        log.info("drives: %s asked to be taken out", name)
+        self._daemon.take_out(name, lambda outcome: self._took_out(name, outcome))
+
+    def _took_out(self, name: str, outcome: str) -> None:
+        log.info("drives: %s: %s", name, outcome)
+        said = drives_said_of(outcome)
+        if said is not None:
+            self._bubbles.pass_by(self._(said).format(name=name))
+
+    def _drive_taken_out(self, name: str) -> None:
+        self._bubbles.pass_by(self._(kidux_drives.TAKEN_OUT).format(name=name))
 
     def _lid_closed(self) -> None:
         try:

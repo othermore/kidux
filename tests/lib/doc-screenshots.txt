@@ -83,5 +83,6 @@ trial-sign-in           trial-sign-in.png
 trial-leo               trial-leo.png
 drive-connected         drive-connected.png
 drive-save-window       drive-save-window.png
+drive-take-out          drive-take-out.png
 panel-files             panel-files.png
 adult-files             adult-files.png

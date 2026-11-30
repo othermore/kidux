@@ -3,6 +3,9 @@ kidux-launcher (0.3.26) trixie; urgency=medium
   * A USB stick or a memory card plugged in, or there when a child signs
     in, is said in a bubble: its name, and that its files are in every
     module's Open and Save windows.
+  * While a USB stick or a card is plugged in, a button on the bar takes
+    it out: the child is told when it can be pulled out, or that a module
+    still uses it.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
 

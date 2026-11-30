@@ -14,6 +14,13 @@ stick by its name, and a page asked for a file on the stick is refused.
 His file is on the stick when it is pulled out, unmounted by nobody, and
 every directory goes with its stick. The web module is installed through
 the daemon at the start and removed at the end.
+
+Taken out from the bar (D129): while a program holds a file of the first
+stick, the drives' button's *Take out* says it is in use and the stick
+stays; let go, it is written out and unmounted, a bubble says it may go,
+the button goes with the last drive, nothing mounts the stick again while
+it stays plugged in, it is clean when it is pulled out, and plugged in
+again it is mounted again.
 """
 
 import subprocess
@@ -46,6 +53,14 @@ GAME = "a saved game of Kydux\n"
 LEOS = "written by Leo\n"
 #: The development machine's own tools, which make the images without root.
 MKFS_VFAT, MKFS_EXT4 = "/usr/sbin/mkfs.vfat", "/usr/sbin/mkfs.ext4"
+FSCK_VFAT = "/usr/sbin/fsck.vfat"
+#: On a 1280x800 screen: the bar's drives' button, before the bell; *Take
+#: out* in its list with one drive; and a place that shows nothing.
+DRIVES_BUTTON = "0.905,0.965"
+TAKE_OUT = "0.95,0.857"
+ASIDE = "0.5,0.5"
+#: A program of Leo's that holds a file of the stick open.
+HOLDER = "kidux-tests-holder"
 
 
 def image(name: str) -> Path:
@@ -144,6 +159,19 @@ def dialog() -> dict:
     return next((w for w in windows() if w.get("app_id") == "chromium"), {})
 
 
+def on_the_bar() -> str:
+    """The launcher's last word on the drives' button: their names, or "none"."""
+    lines = root("journalctl -b -o cat -t kidux-launcher | grep 'drives: on the bar: '"
+                 ).stdout.splitlines()
+    return lines[-1].split("on the bar: ", 1)[1] if lines else ""
+
+
+def bubble_counts() -> tuple[int, int]:
+    """The launcher's bubbles this boot: shown, and gone."""
+    return (journal_count("kidux-launcher", "from Kidux"),
+            journal_count("kidux-launcher", "closed ("))
+
+
 def page_title() -> str:
     return next((w.get("title") or "" for w in windows() if w.get("module") == "hello-web"), "")
 
@@ -168,11 +196,60 @@ def run(machine: Machine) -> None:
            sorted(found))
 
     before = told("KIDUX")
-    expired = journal_count("kidux-launcher", "closed (1)")
+    shown, passed = bubble_counts()
+
+    def quiet() -> bool:
+        """Every bubble since Leo signed in has passed."""
+        now = bubble_counts()
+        return now[1] - passed >= now[0] - shown
+
     report("Leo signs in", sign_in(machine), greeter_log() + launcher_log())
     report("and a bubble says the stick is connected, and where its files are",
            wait(lambda: told("KIDUX") > before, 15), launcher_log())
     machine.screenshot("drive-connected")
+
+    # Taken out from the bar's drives' button (D129).
+    wait(quiet, 30)
+    root(f"systemctl stop {HOLDER} 2>/dev/null; systemctl reset-failed {HOLDER} 2>/dev/null")
+    root(f"systemd-run --quiet --unit={HOLDER} --uid={CHILD} "
+         "sh -c 'exec sleep 300 < /media/KIDUX/partida.txt'")
+    busy = journal_count("kidux-launcher", "drives: KIDUX: busy")
+    pointer(DRIVES_BUTTON, "click", "1", TAKE_OUT, "click", ASIDE)
+    report("with a file of the stick held open by a program, Take out on the bar says it is "
+           "in use, and the stick stays",
+           wait(lambda: journal_count("kidux-launcher", "drives: KIDUX: busy") > busy, 20)
+           and options("/media/KIDUX") != set() and on_the_bar() == "KIDUX",
+           launcher_log() + drive_log())
+    root(f"systemctl stop {HOLDER}")
+    wait(quiet, 30)
+    pointer(DRIVES_BUTTON, "click", "1")
+    machine.still(3)
+    machine.screenshot("drive-take-out")
+    device = root("grep -lx /media/KIDUX /run/kidux-drives/* | xargs -n1 basename").stdout.strip()
+    taken = journal_count("kidux-launcher", "drives: KIDUX was taken out")
+    pointer(TAKE_OUT, "click", ASIDE)
+    report("let go, Take out writes it out and unmounts it, and a bubble says it may go",
+           wait(lambda: journal_count("kidux-launcher", "drives: KIDUX was taken out") > taken,
+                20) and gone("/media/KIDUX"),
+           launcher_log() + drive_log())
+    report("and the drives' button goes with the last drive", wait(lambda: on_the_bar() == "none",
+                                                                   10), launcher_log())
+    time.sleep(3)
+    report("nothing mounts it again while it stays plugged in",
+           gone("/media/KIDUX")
+           and root(f"systemctl is-active kidux-drive@{device}.service").stdout.strip() == "active",
+           drive_log())
+    said = machine.unplug("game")
+    checked = subprocess.run([FSCK_VFAT, "-n", str(game)], capture_output=True, text=True)
+    report("pulled out, it is clean", not said and checked.returncode == 0
+           and "Dirty" not in checked.stdout, said + checked.stdout + checked.stderr)
+    before = told("KIDUX")
+    said = machine.plug(game, "game")
+    report("plugged in again, it is mounted again and said again",
+           not said and wait(lambda: options("/media/KIDUX") != set(), 10, 0.5)
+           and wait(lambda: told("KIDUX") > before, 15) and wait(lambda: on_the_bar() == "KIDUX",
+                                                                  10),
+           said + drive_log() + launcher_log())
 
     before = (told("USB"), told("KIDUX 2"))
     said = machine.plug(plain, "plain")
@@ -225,7 +302,7 @@ def run(machine: Machine) -> None:
     # The bubbles pass after their eight seconds, so that the picture of
     # the Save window shows the window; the pointer, left anywhere by the
     # tests before, goes where it shows nothing.
-    wait(lambda: journal_count("kidux-launcher", "closed (1)") >= expired + 4, 30)
+    wait(quiet, 40)
     pointer("0.6,0.5")
     # From Lock, which has the focus after the bubbles, back to the tile.
     machine.key("shift-tab")

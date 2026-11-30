@@ -26,7 +26,7 @@ kidux_launcher/
   desk.py       whose each window is, and what is on screen; no GTK
   view.py       GTK 4 + libadwaita: the launcher's page
   bar.py        GTK 4: the bar along the bottom
-  drives.py     a drive plugged in, said in a bubble (section 2)
+  drives.py     a drive plugged in, said in a bubble, and taken out (sections 2, 5)
   words.py      the sentences only the launcher says
   main.py       wiring
 ```
@@ -118,7 +118,13 @@ once at the start of a session for each one already there, shows a notice
 of Kidux's own that passes as a module's does (`Bubbles.pass_by`): *«KIDUX»
 is connected.* and *To open one of its files, or to save one there, use
 Open or Save in a module and choose «KIDUX».* Nothing is shown when a
-drive goes. The journal says `drives: KIDUX is connected`.
+drive is pulled out. When one goes from the table while its device is
+still there, so that it was taken out on purpose (D129), from the bar's
+drives' button (section 5) or the eject button of a module's file window,
+the same kind of notice says *You can take «KIDUX» out now.* The journal
+says `drives: KIDUX is connected`, `drives: KIDUX was taken out` or
+`drives: KIDUX was pulled out`, and `drives: on the bar: KIDUX, USB`
+(or `none`) whenever the drives there change.
 
 **Lock** calls `Access1.Lock()`. The daemon puts the trusted lock screen up
 and freezes the session; the launcher does nothing else and has nothing to
@@ -335,16 +341,29 @@ windows, with an exclusive zone of its own height, 56 logical pixels, which
 (the mascot, small, and the word), then one button per open module, its
 icon at 32 pixels and its name, in the order they were opened; the one on
 screen is marked, *Home* when it is the launcher; and, at the far right
-whatever is on screen, the bell of the notices (section 2), from which
-the bubbles rise. While a module is on
+whatever is on screen, while a drive is plugged in, the drives' button,
+and the bell of the notices (section 2), from which the bubbles rise.
+**The drives' button** (D129) is a drive's icon alone, so that *Lock*
+stays whole on a narrow bar; a screen reader hears *USB sticks and
+cards*. A tap opens a popover above it, as the bell's does, titled *USB
+sticks and cards*, with a row for each drive: its name and *Take out*.
+*Take out* closes the popover and asks the daemon (`Drives1.TakeOut`,
+daemon.md section 18) without waiting for it: when the drive is gone, its
+row goes, the button with the last of them, and the bubble of section 2
+says it may go; when a program holds a file of it, a bubble says *«KIDUX»
+is still being used. Close its files in your modules and try again.*; any
+other answer, *«KIDUX» could not be taken out. An adult can look at it.*
+The journal says `drives: KIDUX asked to be taken out` and `drives:
+KIDUX: done` (`busy`, `failed`). While a module is on
 screen it also shows, on the right, the time left as on the child's
 screen, the hourglass and `00:51`, *Close* for the module on screen (a cross
 and the word; a screen reader hears *Close <name>*), and *Lock*, since
 that is what the child is looking at; on the launcher those are on its own
 page already. While the bar asks about a module that has not closed, the
 question and its two buttons take the place of the time and *Close*, and
-of the other modules' buttons with their arrows, which step
-aside until it is answered, on that module's screen: so *Lock* stays whole
+of the other modules' buttons with their arrows and of the drives'
+button, which step aside until it is answered, on that module's screen:
+so *Lock* stays whole
 on a 1280-pixel screen, which `16-module-open.py` checks. A module's
 button brings its window forward, *Home* the launcher's. For a child with
 windows (D57) the bar is the taskbar: one button per main window instead

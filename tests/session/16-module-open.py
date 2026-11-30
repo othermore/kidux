@@ -22,17 +22,23 @@ asks the module on screen to close (D45): the canary goes at once; the
 robin, which refuses as a program with unsaved work would, is asked about
 on the bar ten seconds later, and Alt+F4 again ends it (*Cancel* and
 *Close it anyway* on the bar are the pointer's, which the launcher's unit
-tests hold to the same policy). Logging out from the lock screen ends the
-session and every module with it. Both are removed at the end.
+tests hold to the same policy). A USB stick is plugged in throughout, so
+that the bar has the drives' button beside the bell (D129), and *Lock*
+still stays whole. Logging out from the lock screen ends the session and
+every module with it. Both are removed at the end.
 """
 
+import subprocess
 import time
+from pathlib import Path
 
 from sessionlib import (
     CHILD,
     CHILD_PASSWORD,
     CREAM,
+    RUN,
     SEED_SOURCE,
+    VM,
     Machine,
     active_terminal,
     as_child,
@@ -76,6 +82,24 @@ BAR_BOX = (0.0, 0.94, 1.0, 1.0)
 ABOVE_THE_BAR = (0.0, 0.0, 1.0, 0.92)
 #: The top of the screen, where a title bar would be.
 TOP_STRIP = (0.0, 0.0, 1.0, 0.03)
+#: A FAT stick, plugged in so that the bar has the drives' button.
+STICK = VM / f"{RUN}-drive-bar.img"
+
+
+def stick() -> Path:
+    """A 16 MB FAT stick labelled KIDUX."""
+    STICK.unlink(missing_ok=True)
+    subprocess.run(["truncate", "-s", "16M", str(STICK)], check=True)
+    subprocess.run(["/usr/sbin/mkfs.vfat", "-n", "KIDUX", str(STICK)], check=True,
+                   capture_output=True)
+    return STICK
+
+
+def drives_on_the_bar() -> str:
+    """The launcher's last word on the drives' button: their names, or "none"."""
+    lines = root("journalctl -b -o cat -t kidux-launcher | grep 'drives: on the bar: '"
+                 ).stdout.splitlines()
+    return lines[-1].split("on the bar: ", 1)[1] if lines else ""
 
 
 def own(module: str) -> tuple[str, str, str]:
@@ -177,8 +201,14 @@ def run(machine: Machine) -> None:
         root(f"runuser -u debian -- /usr/local/bin/kidux-as enable {CHILD} {module} on")
         root(f"rm -rf {' '.join(own(module))}")
 
+    said = machine.plug(stick(), "bar")
+    report("a USB stick is plugged in", not said and wait(
+        lambda: root("findmnt /media/KIDUX").returncode == 0, 10, 0.5), said)
+
     report("Leo signs in to the two modules' tiles", sign_in(machine),
            greeter_log() + launcher_log())
+    report("and the bar has the drives' button", wait(lambda: drives_on_the_bar() == "KIDUX", 10),
+           launcher_log())
 
     # Ctrl+Alt+F2 inside a child's session: the compositor has the key built
     # in, and logind refuses the child the switch (session.md section 6).
@@ -398,7 +428,8 @@ def run(machine: Machine) -> None:
     # modules' buttons, so that Lock stays whole on the bar (D63): as wide
     # as before the question, and not pushed into the bell or off the screen.
     lock_asked = colour_extent(picture, LOCK, BAR_BOX)
-    report("and Lock stays whole on the bar while it asks",
+    report("and Lock stays whole on the bar while it asks, with the drives' button and the "
+           "bell beside it",
            lock_at_rest is not None and lock_asked is not None
            and abs((lock_asked[1] - lock_asked[0]) - (lock_at_rest[1] - lock_at_rest[0])) < 0.01
            and lock_asked[1] < 0.99,
@@ -427,3 +458,5 @@ def run(machine: Machine) -> None:
         root(f"runuser -u debian -- /usr/local/bin/kidux-as enable {CHILD} {module} off")
         root(f"rm -rf /usr/share/kidux/modules/{module}")
     root(f"rm -f {SHARED}")
+    machine.unplug("bar")
+    STICK.unlink(missing_ok=True)
