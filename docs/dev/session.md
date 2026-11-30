@@ -34,9 +34,12 @@ and D24, D25, D28 in `architecture.md`. The daemon it works with is in
 /usr/share/polkit-1/rules.d/40-kidux-children.rules
 /usr/lib/udev/rules.d/70-kidux-switches.rules     the lid, section 5
 /usr/lib/udev/rules.d/91-kidux-keyboard-light.rules   the keyboard's light, section 5
-/etc/default/grub.d/90-kidux.cfg                 section 7
+/usr/lib/udev/rules.d/72-kidux-drives.rules       a drive plugged in, section 7
+/usr/lib/systemd/system/kidux-drive@.service
+/usr/lib/kidux/kidux-drive
+/etc/default/grub.d/90-kidux.cfg                 section 8
 /etc/grub.d/09_kidux
-/usr/share/plymouth/themes/kidux/                the boot splash, section 7
+/usr/share/plymouth/themes/kidux/                the boot splash, section 8
 ```
 
 Nothing a person types is among them, which is why the programs are in
@@ -50,7 +53,7 @@ machine that has them removes them.
 
 Depends on `adduser`, `greetd`, `cage`, `labwc` (0.8 in trixie), `xwayland`, `swaybg`,
 `swayidle`, `wlopm`, `wlr-randr`, `xdg-user-dirs`, `brightnessctl`, `plymouth`,
-`plymouth-label`, `polkitd`,
+`plymouth-label`, `polkitd`, `ntfs-3g`,
 `pipewire-audio`, `python3-gi`, `kidux-daemon`, `kidux-greeter`,
 `kidux-launcher`.
 
@@ -475,11 +478,12 @@ and the machine is a Debian machine again. Nothing here is done by a
 | GTK's inspector | `90_kidux.gschema.override` in `/usr/share/glib-2.0/schemas`, which GLib's trigger compiles in: `enable-inspector-keybinding` false for GTK 4, whose default is true, and for GTK 3 | Ctrl+Shift+I or Ctrl+Shift+D on the lock screen, the panel or the launcher opens a window that reads and changes every widget of the program, and swallows the keys typed after it. |
 | A theme of the child's changing the frame | The colours are a `themerc-override` in the configuration's own directory, root's | Nothing that matters: the look of a title bar. |
 | Everything else through polkit | The same rules file: for `kidux-children`, `YES` for `login1.power-off`, `login1.reboot`, `udisks2.filesystem-mount` on removable media; `NO` for any other action | Mounting fixed disks, changing the clock (`timedate1.set-time`), inhibiting shutdown, managing units. The micro:bit is a removable drive, hence the exception. |
+| A drive plugged in | Mounted by the system (section 7) with `nosuid,nodev,noexec` at `/media/<name>`; Chromium's policy blocks a `file:` address; the computer's own disk is never offered | Running a program brought on a stick, or reaching the computer's own disk as a drive. A child reads and writes every stick, and every child the same one: that is what it is for (D126). |
 | Group `video` | Nothing: every child is in it (`accounts.CHILD_GROUPS`), and `_greetd` too, since `brightnessctl` writes the backlight's and the keyboard light's `brightness` files itself and Debian's rules give them to `video` (section 5, D61) | Reading and writing the console's framebuffer, `/dev/fb0`, which shows nothing while a compositor draws; opening the DRM card nodes, `/dev/dri/card*`, as a client that is not the compositor, which is no more than the `render` node every program draws with; and, on a machine with a webcam, `/dev/video*`, the camera. A module that must not see the camera does not exist yet; when one matters, the two `brightness` files go to a group of Kidux's own and the children leave `video`. |
 | SSH | `sshd_config.d`: `DenyGroups kidux-children` | A child with Python and a network. |
 | Sudo | Nothing to close: the daemon never adds a child to `sudo`. | |
 | Shell | Nothing to close: children are created with `/usr/sbin/nologin`, and `login` has no `pam_shells`, so the graphical session still starts. | |
-| GRUB | Section 7 | Editing the boot line to `init=/bin/bash` is root without a password. |
+| GRUB | Section 8 | Editing the boot line to `init=/bin/bash` is root without a password. |
 
 Two things this package **never** touches:
 
@@ -489,7 +493,80 @@ Two things this package **never** touches:
   whatever session it is running. Configuration changes take effect at the
   next boot, and the install guide says so.
 
-## 7. GRUB
+## 7. Drives
+
+A USB stick, a USB disk or an SD card is mounted when it is plugged in,
+by the system and not by a session (D126): it is there on the sign-in
+screen, in every child's session and in the adult's files alike, and
+every user reads and writes it.
+
+`72-kidux-drives.rules` asks for `kidux-drive@<device>.service`
+(`SYSTEMD_WANTS`) for a block device with a filesystem on it
+(`ID_FS_USAGE` is `filesystem`) on a drive that can be taken out: one on
+USB (`ID_BUS`), one the kernel calls `removable`, or an SD card, an
+`mmcblk*` whose card's `type` is `SD`. udev's programs run in a namespace
+of their own and are not kept running, so the rule mounts nothing itself.
+The unit is bound to the device (`BindsTo=dev-%i.device`), `Type=oneshot`
+with `RemainAfterExit=yes`; it runs `/usr/lib/kidux/kidux-drive mount
+<device>` and, when it stops, `kidux-drive unmount <device>`: pulling the
+drive out stops it, and so does a shutdown.
+
+`kidux-drive` decides from udev's database, `/sys`, `/proc` and
+`/etc/fstab`, and says in the journal (`kidux-drive`) what it did, or why
+it did nothing:
+
+- **What is mounted.** `vfat`, `exfat`, `ntfs`, `ext2`, `ext3`, `ext4`,
+  `iso9660` and `udf`. Any other type is left alone, and so are an
+  encrypted volume (`ID_FS_USAGE` is `crypto`), an EFI system partition,
+  and everything on a live system (`boot=live` on the kernel's command
+  line), whose installer mounts nothing by itself.
+- **Never the computer's own disk**, even when it is a USB disk or a
+  card. A disk is the computer's when anything on it, a partition or
+  what is made of one (its holders, an encrypted or LVM volume), is
+  mounted outside `/media`, is swap, or is named in `/etc/fstab` by
+  `UUID=`, `PARTUUID=`, `LABEL=`, `PARTLABEL=` or a path. A line of
+  `/etc/fstab` with `noauto` names nothing: Debian's installer may leave
+  one for the stick it was installed from.
+- **The directory** is `/media/<label>`: the filesystem's label as udev
+  encodes it (`ID_FS_LABEL_ENC`), without `/`, control characters or a
+  leading dot, trimmed of spaces, forty characters at most; `USB` without
+  a label, `SD` for a card; then ` 2`, ` 3` while the name is taken by a
+  mount point, a directory with something in it, or one another drive
+  has. An empty directory a drive left behind when the computer lost its
+  power is used again. Two drives plugged in at once choose their names
+  one after the other (a lock in `/run/kidux-drives`).
+- **The options.** `nosuid,nodev,noexec,noatime` on every drive. On FAT,
+  exFAT and NTFS, which have no owners, `uid=0,gid=0,fmask=0111,
+  dmask=0000`: every file is everyone's to read and write, and none is a
+  program; names in UTF-8 (`utf8` for FAT, `iocharset=utf8` for exFAT,
+  ntfs-3g by itself). `flush` on FAT and `sync` on exFAT, NTFS and ext,
+  so that a file is on the drive as soon as the program writing it has
+  closed it (files-plan.md, section 1: each held a stick pulled out five
+  seconds after a copy; without them a file waits thirty seconds). `ro`
+  for a disc. An ext filesystem keeps its own owners and modes. NTFS goes
+  through ntfs-3g, which `kidux-session` depends on, since Debian's
+  kernel has no `ntfs3`; its program lives in the drive's unit.
+- **Unmounting.** `/run/kidux-drives/<device>` remembers the directory
+  made for each device; `unmount` unmounts it, lazily when something
+  still holds it, removes the directory and forgets it. systemd itself
+  unmounts a filesystem whose device has gone, which `unmount` finds
+  done.
+
+There is no button to take a drive out: what a program has finished
+writing is on it, and the user guide says to wait for the program to
+finish. A FAT stick pulled out is left marked as not cleanly unmounted,
+which the next computer's check mends.
+
+A drive is one more place in a module's own *Open* and *Save* windows:
+GTK's, which Chromium and Electron use, lists every mount under `/media`
+by itself, by its name, with an eject button that cannot work, since
+there is no udisks and a user may not unmount. A page is never opened
+from a drive: Chromium's policy blocks a `file:` address with every
+other (D36). `40-kidux-children.rules` still answers udisks's
+`filesystem-mount` with yes for a child: on a machine that has udisks,
+a Debian with a desktop under Kidux, a drive behaves as it did.
+
+## 8. GRUB
 
 The trap: setting `superusers` protects *every* entry, including the one the
 machine boots by itself, and trixie's `/etc/grub.d/10_linux` never marks an
@@ -559,7 +636,7 @@ Plymouth draws only text while any serial console is on the command line,
 so the Kidux entry also carries `plymouth.ignore-serial-consoles`: the logo
 belongs on the screen, and a serial console keeps the kernel's own messages.
 
-## 8. Testing
+## 9. Testing
 
 Everything in a VM with a real screen, before and instead of the development
 machine (D4): `tests/run session`, driven from outside the machine, because

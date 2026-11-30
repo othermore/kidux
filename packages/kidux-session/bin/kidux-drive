@@ -1,0 +1,355 @@
+#!/usr/bin/python3
+"""A drive that can be taken out, mounted for everyone (D126; docs/dev/session.md,
+section 7, *Drives*).
+
+    kidux-drive mount <device>     decide, make /media/<name>, mount, and remember
+    kidux-drive unmount <device>   unmount what `mount` mounted, and take its directory away
+
+Run as root by kidux-drive@<device>.service, which 72-kidux-drives.rules
+asks for when a filesystem appears on a drive that can be taken out, and
+which stops with the device: pulling the drive out is what unmounts it.
+`<device>` is the kernel's name, `sdb1`.
+
+A USB stick, a USB disk or an SD card is mounted at /media/<its label>,
+whoever is at the computer, and every user reads and writes it. The
+computer's own disk is never mounted here, even when it is a USB disk or
+a card, nor anything on a live system. Each line in the journal
+(`kidux-drive`) says what was done, or why nothing was.
+
+The decisions are functions of what udev and the kernel say, without a
+machine under them, for the tests; `Machine` reads the real one.
+"""
+
+import fcntl
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+#: Where every drive is mounted, under a directory named for it.
+MEDIA = Path("/media")
+#: What `mount` remembers, a file per device holding the directory it made.
+STATE = Path("/run/kidux-drives")
+#: The filesystems mounted, as blkid names them.
+TYPES = ("vfat", "exfat", "ntfs", "ext2", "ext3", "ext4", "iso9660", "udf")
+#: Every drive's: nothing on it runs, no device file or setuid bit means
+#: anything, and reading leaves no trace.
+BASE = "nosuid,nodev,noexec,noatime"
+#: A filesystem without owners: every file everyone's to read and write.
+EVERYONE = "uid=0,gid=0,fmask=0111,dmask=0000"
+#: The options of each type, and the type `mount` is told. A file is on the
+#: drive as soon as the program writing it has closed it: `flush` on FAT,
+#: `sync` where there is no `flush` (files-plan.md, section 1, measured
+#: with a stick pulled out five seconds after a copy). A disc is read only.
+OPTIONS = {
+    "vfat": ("vfat", f"{BASE},{EVERYONE},utf8,flush"),
+    "exfat": ("exfat", f"{BASE},{EVERYONE},iocharset=utf8,sync"),
+    "ntfs": ("ntfs-3g", f"{BASE},{EVERYONE},sync"),
+    "ext2": ("ext2", f"{BASE},sync"),
+    "ext3": ("ext3", f"{BASE},sync"),
+    "ext4": ("ext4", f"{BASE},sync"),
+    "iso9660": ("iso9660", f"ro,{BASE}"),
+    "udf": ("udf", f"ro,{BASE}"),
+}
+#: An EFI system partition's type, on a GPT disk and on an MBR one.
+EFI_SYSTEM = {"c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "0xef"}
+#: The longest name a drive's directory gets.
+NAME_LENGTH = 40
+
+
+def decode(text: str) -> str:
+    """A value udev writes `_ENC`, with `\\xNN` for each byte it would not
+    write plainly, as the text it stands for."""
+    raw = re.sub(rb"\\x([0-9a-fA-F]{2})", lambda m: bytes([int(m.group(1), 16)]),
+                 text.encode("utf-8", "surrogateescape"))
+    return raw.decode("utf-8", "replace")
+
+
+def can_be_taken_out(properties: dict, removable: str, card_type: str) -> bool:
+    """A drive on USB, one the kernel calls removable, or an SD card: the
+    kinds a family carries from one computer to another."""
+    return (properties.get("ID_BUS") == "usb" or removable.strip() == "1"
+            or card_type.strip() == "SD")
+
+
+def label_of(properties: dict) -> str:
+    encoded = properties.get("ID_FS_LABEL_ENC")
+    return decode(encoded) if encoded is not None else properties.get("ID_FS_LABEL", "")
+
+
+def refusal(properties: dict, *, removable: bool, system_disk: str, live: bool) -> str:
+    """Why this device is left alone, or "" when it is mounted."""
+    if live:
+        return "a live system mounts nothing by itself"
+    usage = properties.get("ID_FS_USAGE", "")
+    if usage == "crypto":
+        return "an encrypted volume"
+    if usage != "filesystem":
+        return "no filesystem on it"
+    if not removable:
+        return "not on a drive that can be taken out"
+    if system_disk:
+        return f"on a disk the computer uses: {system_disk}"
+    if properties.get("ID_PART_ENTRY_TYPE", "").lower() in EFI_SYSTEM:
+        return "an EFI system partition"
+    kind = properties.get("ID_FS_TYPE", "")
+    if kind not in OPTIONS:
+        return f"a filesystem of type {kind or 'unknown'}, which is not mounted by itself"
+    return ""
+
+
+def clean(label: str) -> str:
+    """A label as a directory's name: without `/`, control characters or a
+    leading dot, trimmed of spaces, NAME_LENGTH characters at most."""
+    kept = "".join(c for c in label if c != "/" and unicodedata.category(c) != "Cc")
+    kept = kept.strip().lstrip(".").strip()
+    return kept[:NAME_LENGTH].rstrip()
+
+
+def name_for(label: str, card: bool, taken) -> str:
+    """The directory's name: the label made safe, or `USB`, `SD` for a
+    card, numbered ` 2`, ` 3` while `taken(name)` says it is in use."""
+    base = clean(label) or ("SD" if card else "USB")
+    name, number = base, 1
+    while taken(name):
+        number += 1
+        name = f"{base} {number}"
+    return name
+
+
+def options_for(kind: str) -> tuple[str, str]:
+    """The type `mount` is told and its options, for a filesystem
+    refusal() has let through."""
+    return OPTIONS[kind]
+
+
+def fstab_specs(text: str) -> list[str]:
+    """What /etc/fstab names as the system's filesystems: its first fields,
+    less the entries with `noauto`, such as the installer's own stick that
+    Debian's installer may leave there."""
+    specs = []
+    for line in text.splitlines():
+        fields = line.split()
+        if not fields or fields[0].startswith("#"):
+            continue
+        options = fields[3].split(",") if len(fields) > 3 else []
+        if "noauto" not in options:
+            specs.append(fields[0])
+    return specs
+
+
+def named_by(spec: str, properties: dict, links: set[str]) -> bool:
+    """Whether an fstab spec names this device: `UUID=`, `PARTUUID=`,
+    `LABEL=`, `PARTLABEL=`, or a path that is one of its names."""
+    key, _, value = spec.partition("=")
+    if value:
+        wanted = {"UUID": properties.get("ID_FS_UUID"),
+                  "PARTUUID": properties.get("ID_PART_ENTRY_UUID"),
+                  "LABEL": label_of(properties) if "ID_FS_LABEL" in properties else None,
+                  "PARTLABEL": properties.get("ID_PART_ENTRY_NAME")}.get(key.upper())
+        return wanted is not None and wanted.lower() == value.strip('"').lower()
+    return spec in links
+
+
+def system_use(devices: list[dict], mounts: list[tuple[str, str, str]], swaps: set[str],
+               specs: list[str]) -> str:
+    """How the computer uses a disk, "" when it does not. `devices` are the
+    disk and every partition on it, each a dict with `numbers` (its own
+    "major:minor" and its holders', an encrypted or LVM volume on it),
+    `links` (its paths) and `properties` (udev's); `mounts` are the
+    mount table's (numbers, source, mount point); `swaps`, the numbers of
+    the swap in use. A disk is the computer's when anything on it is
+    mounted outside /media, is swap, or is in /etc/fstab: the system runs
+    from it, or names it."""
+    for device in devices:
+        for numbers, source, target in mounts:
+            if (numbers in device["numbers"] or source in device["links"]) \
+                    and not target.startswith(str(MEDIA) + "/"):
+                return f"mounted at {target}"
+        if device["numbers"] & swaps:
+            return "swap"
+        for spec in specs:
+            if named_by(spec, device["properties"], device["links"]):
+                return f"in /etc/fstab as {spec}"
+    return ""
+
+
+class Machine:
+    """The real machine: udev's database, /sys, /proc, and mount(8)."""
+
+    def properties(self, name: str) -> dict:
+        done = subprocess.run(["udevadm", "info", "--query=property", f"--name=/dev/{name}"],
+                              capture_output=True, text=True, timeout=30)
+        return dict(line.split("=", 1) for line in done.stdout.splitlines() if "=" in line)
+
+    def disk_of(self, name: str) -> str:
+        block = Path("/sys/class/block") / name
+        return block.resolve().parent.name if (block / "partition").exists() else name
+
+    def read(self, path: Path) -> str:
+        try:
+            return path.read_text()
+        except OSError:
+            return ""
+
+    def removable(self, disk: str) -> str:
+        return self.read(Path("/sys/class/block") / disk / "removable")
+
+    def card_type(self, disk: str) -> str:
+        return self.read(Path("/sys/class/block") / disk / "device" / "type") \
+            if disk.startswith("mmcblk") else ""
+
+    def devices(self, disk: str) -> list[dict]:
+        """The disk and its partitions, as system_use() takes them."""
+        block = Path("/sys/class/block") / disk
+        names = [disk] + sorted(p.name for p in block.iterdir()
+                                if (p / "partition").exists())
+        found = []
+        for name in names:
+            properties = self.properties(name)
+            numbers = {self.read(block.parent / name / "dev").strip()}
+            holders = block.parent / name / "holders"
+            if holders.is_dir():
+                numbers |= {self.read(h / "dev").strip() for h in holders.iterdir()}
+            links = {f"/dev/{name}"} | set(properties.get("DEVLINKS", "").split())
+            found.append({"numbers": numbers - {""}, "links": links,
+                          "properties": properties})
+        return found
+
+    def mounts(self) -> list[tuple[str, str, str]]:
+        table = []
+        for line in self.read(Path("/proc/self/mountinfo")).splitlines():
+            before, _, after = line.partition(" - ")
+            fields, rest = before.split(), after.split()
+            if len(fields) >= 5 and len(rest) >= 2:
+                target = fields[4].replace("\\040", " ")
+                table.append((fields[2], rest[1], target))
+        return table
+
+    def swaps(self) -> set[str]:
+        numbers = set()
+        for line in self.read(Path("/proc/swaps")).splitlines()[1:]:
+            path = line.split()[0] if line.split() else ""
+            try:
+                device = os.stat(path).st_rdev
+            except OSError:
+                continue
+            if device:
+                numbers.add(f"{os.major(device)}:{os.minor(device)}")
+        return numbers
+
+    def fstab(self) -> str:
+        return self.read(Path("/etc/fstab"))
+
+    def live(self) -> bool:
+        return "boot=live" in self.read(Path("/proc/cmdline")).split()
+
+    def mount(self, kind: str, options: str, device: str, directory: Path) -> str:
+        done = subprocess.run(["mount", "-t", kind, "-o", options, f"/dev/{device}",
+                               str(directory)], capture_output=True, text=True, timeout=120)
+        return "" if done.returncode == 0 else (done.stderr.strip() or f"status {done.returncode}")
+
+    def is_mount(self, directory: Path) -> bool:
+        return os.path.ismount(directory)
+
+    def unmount(self, directory: Path) -> str:
+        done = subprocess.run(["umount", str(directory)], capture_output=True, text=True,
+                              timeout=120)
+        if done.returncode == 0:
+            return ""
+        lazy = subprocess.run(["umount", "--lazy", str(directory)], capture_output=True,
+                              text=True, timeout=60)
+        return "lazily" if lazy.returncode == 0 else (lazy.stderr.strip() or "failed")
+
+
+def say(text: str) -> None:
+    print(text, file=sys.stderr, flush=True)
+
+
+def taken_in(media: Path, state: Path, machine):
+    """Whether a name under `media` is in use: a mount point, a directory
+    with something in it, or one a device here remembers. An empty
+    directory left from a drive the computer lost with its power is
+    used again."""
+    remembered = set()
+    if state.is_dir():
+        for record in state.iterdir():
+            remembered.add(machine.read(record).strip())
+
+    def taken(name: str) -> bool:
+        path = media / name
+        if not path.exists():
+            return False
+        if str(path) in remembered or machine.is_mount(path) or not path.is_dir():
+            return True
+        return any(path.iterdir())
+    return taken
+
+
+def mount(device: str, machine=None, media: Path = MEDIA, state: Path = STATE) -> int:
+    machine = machine or Machine()
+    properties = machine.properties(device)
+    disk = machine.disk_of(device)
+    removable = can_be_taken_out(properties, machine.removable(disk), machine.card_type(disk))
+    use = system_use(machine.devices(disk), machine.mounts(), machine.swaps(),
+                     fstab_specs(machine.fstab())) if removable else ""
+    why = refusal(properties, removable=removable, system_disk=use, live=machine.live())
+    if why:
+        say(f"{device} left alone: {why}")
+        return 0
+    kind, options = options_for(properties["ID_FS_TYPE"])
+    state.mkdir(parents=True, exist_ok=True)
+    media.mkdir(parents=True, exist_ok=True)
+    # Two drives plugged in at once choose their names one after the other.
+    with open(state / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        name = name_for(label_of(properties), disk.startswith("mmcblk"),
+                        taken_in(media, state, machine))
+        directory = media / name
+        directory.mkdir(mode=0o755, exist_ok=True)
+        (state / device).write_text(f"{directory}\n")
+    failed = machine.mount(kind, options, device, directory)
+    if failed:
+        say(f"{device} not mounted at {directory}: {failed}")
+        (state / device).unlink(missing_ok=True)
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+        return 1
+    say(f"{device} ({kind}) mounted at {directory}")
+    return 0
+
+
+def unmount(device: str, machine=None, state: Path = STATE) -> int:
+    machine = machine or Machine()
+    record = state / device
+    directory = Path(machine.read(record).strip()) if record.exists() else None
+    if directory is None or not str(directory).startswith("/"):
+        say(f"{device}: nothing mounted for it")
+        return 0
+    how = machine.unmount(directory) if machine.is_mount(directory) else ""
+    if how not in ("", "lazily"):
+        say(f"{device} not unmounted from {directory}: {how}")
+        return 1
+    try:
+        directory.rmdir()
+    except OSError as error:
+        say(f"{device}: {directory} left: {error.strerror}")
+    record.unlink(missing_ok=True)
+    say(f"{device} unmounted from {directory}" + (" (lazily)" if how else ""))
+    return 0
+
+
+def main(args: list[str]) -> int:
+    if len(args) != 2 or args[0] not in ("mount", "unmount") \
+            or not re.fullmatch(r"[A-Za-z0-9._-]+", args[1]):
+        print(__doc__, file=sys.stderr)
+        return 2
+    return mount(args[1]) if args[0] == "mount" else unmount(args[1])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

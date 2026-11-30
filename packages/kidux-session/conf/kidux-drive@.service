@@ -1,0 +1,16 @@
+# A drive plugged in, mounted at /media/<its name> for everyone (D126;
+# docs/dev/session.md, section 7, Drives). 72-kidux-drives.rules asks for
+# it; it is bound to the device, so the drive pulled out stops it, and
+# stopping it unmounts the drive and takes its directory away, at a
+# shutdown too. ntfs-3g, which serves an NTFS drive, lives in it.
+[Unit]
+Description=Kidux: the drive on /dev/%I
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/kidux/kidux-drive mount %I
+ExecStop=/usr/lib/kidux/kidux-drive unmount %I
+SyslogIdentifier=kidux-drive

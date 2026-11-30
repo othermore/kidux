@@ -211,6 +211,13 @@ Modules page shows as such and removes as a folder (D101).
   is then a file in their home; what a page keeps in Chromium's own
   storage is under the module's settings directory, which no other module
   reaches and which stays when the module is removed (D89).
+- **A drive is one more place in its file windows** (D126). A USB stick,
+  a USB disk or a card plugged in is mounted for everyone at
+  `/media/<its name>` (session.md section 7), and GTK's *Open* and *Save*
+  windows, which Chromium's and Electron's are, list it by its name in
+  their side pane: a child opens a file from it, or saves one to it, in
+  the module's own window. Nothing on a drive runs, and a page is never
+  opened from one.
 - **A module may be a door to one website** (D85): the site's own pages,
   in a Chromium window like any web module's, and nothing else of the
   internet. It is for what cannot be shipped, a site whose content lives

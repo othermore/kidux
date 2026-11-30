@@ -1,6 +1,6 @@
 #!/bin/sh
 # Kidux's own boot entry, and the recovery password. docs/dev/session.md,
-# section 7, and D25.
+# section 8, and D25.
 #
 # A GRUB superuser protects every entry, including the one the machine boots
 # by itself, and Debian's 10_linux never marks an entry --unrestricted. So

@@ -3,7 +3,7 @@
 
     tests/run session
 
-docs/dev/session.md, section 8. Unlike the acceptance run, this one is driven
+docs/dev/session.md, section 9. Unlike the acceptance run, this one is driven
 from outside the machine, because what it tests only exists after a reboot
 and can only be tried with keys pressed on the machine's own keyboard:
 Ctrl+Alt+F2, Alt+SysRq, the power button, Esc at the boot menu.

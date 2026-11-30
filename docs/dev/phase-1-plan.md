@@ -433,7 +433,7 @@ The design is [session.md](session.md).
 - `kidux-base` does not depend on `kidux-session` until `kidux-greeter`
   exists: without it greetd would restart a missing greeter forever.
 
-**Acceptance:** session.md section 8, every step green in one command, and
+**Acceptance:** session.md section 9, every step green in one command, and
 `tests/run reproducible` green for every package. The two adversarial checks
 of 9.4 that need keys pressed from outside the VM run here too: the power
 button locks a child's session, and polkit refuses a child `chvt`.

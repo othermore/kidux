@@ -7,7 +7,7 @@ DEST = debian/kidux-session
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	pyflakes3 bin/kidux-closed bin/kidux-idle bin/kidux-lid-watch lib/compositor lib/greeter-session lib/labwc-rc tests
+	pyflakes3 bin/kidux-closed bin/kidux-drive bin/kidux-idle bin/kidux-lid-watch lib/compositor lib/greeter-session lib/labwc-rc tests
 	sh -n bin/kidux-session
 	sh -n lib/session-inner
 	python3 -B -m pytest -q -p no:cacheprovider tests
@@ -31,6 +31,8 @@ override_dh_auto_install:
 	install -D -m 0644 conf/40-kidux-children.rules $(DEST)/usr/share/polkit-1/rules.d/40-kidux-children.rules
 	install -D -m 0644 conf/70-kidux-switches.rules $(DEST)/usr/lib/udev/rules.d/70-kidux-switches.rules
 	install -D -m 0644 conf/91-kidux-keyboard-light.rules $(DEST)/usr/lib/udev/rules.d/91-kidux-keyboard-light.rules
+	install -D -m 0644 conf/72-kidux-drives.rules $(DEST)/usr/lib/udev/rules.d/72-kidux-drives.rules
+	install -D -m 0644 conf/kidux-drive@.service $(DEST)/usr/lib/systemd/system/kidux-drive@.service
 	install -D -m 0644 conf/pam-kidux-locker $(DEST)/etc/pam.d/kidux-locker
 	install -D -m 0644 conf/90_kidux.gschema.override $(DEST)/usr/share/glib-2.0/schemas/90_kidux.gschema.override
 	install -D -m 0644 grub/90-kidux.cfg $(DEST)/etc/default/grub.d/90-kidux.cfg
@@ -46,6 +48,7 @@ override_dh_auto_install:
 	install -D -m 0755 lib/labwc-rc $(DEST)/usr/lib/kidux/labwc-rc
 	install -D -m 0755 bin/kidux-lid-watch $(DEST)/usr/lib/kidux/kidux-lid-watch
 	install -D -m 0755 bin/kidux-idle $(DEST)/usr/lib/kidux/kidux-idle
+	install -D -m 0755 bin/kidux-drive $(DEST)/usr/lib/kidux/kidux-drive
 	install -D -m 0644 plymouth/kidux.plymouth $(DEST)/usr/share/plymouth/themes/kidux/kidux.plymouth
 	install -D -m 0644 plymouth/kidux.script $(DEST)/usr/share/plymouth/themes/kidux/kidux.script
 	install -D -m 0644 plymouth/logo.png $(DEST)/usr/share/plymouth/themes/kidux/logo.png

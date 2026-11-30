@@ -1,0 +1,19 @@
+# A filesystem on a drive that can be taken out, a USB stick or disk or an
+# SD card, asks for kidux-drive@<device>.service, which mounts it at
+# /media/<its name> for everyone (D126; docs/dev/session.md, section 7,
+# Drives). The unit decides, and leaves the computer's own disk alone; it
+# is bound to the device, so pulling the drive out unmounts it. Nothing is
+# mounted here: udev's programs run in a namespace of their own and are
+# not kept running.
+SUBSYSTEM!="block", GOTO="kidux_drives_end"
+ACTION=="remove", GOTO="kidux_drives_end"
+ENV{ID_FS_USAGE}!="filesystem", GOTO="kidux_drives_end"
+ENV{ID_BUS}=="usb", GOTO="kidux_drives_want"
+ATTRS{removable}=="1", GOTO="kidux_drives_want"
+KERNEL=="mmcblk*", ATTRS{type}=="SD", GOTO="kidux_drives_want"
+GOTO="kidux_drives_end"
+
+LABEL="kidux_drives_want"
+TAG+="systemd", ENV{SYSTEMD_WANTS}+="kidux-drive@%k.service"
+
+LABEL="kidux_drives_end"

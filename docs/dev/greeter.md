@@ -239,7 +239,7 @@ after `start_session` succeeded.
   reach from which no button leads anywhere.
 - **greetd.py** against a fake socket speaking greetd's framing: create,
   a wrong password, a right one, start, cancel.
-- **The machine**: `tests/run session` (session.md section 8) uses both
+- **The machine**: `tests/run session` (session.md section 9) uses both
   screens the way a child does, by keyboard — Enter on the picture that has
   the focus, the password typed key by key through QEMU's `sendkey` — and
   takes a picture of every screen on the way: choose, password, wrong

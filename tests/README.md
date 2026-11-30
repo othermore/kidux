@@ -122,6 +122,13 @@ section 5).
   runs them all). What depends on the language, a locale, a word, is read
   from `sessionlib.SPEAKS`, never written in the test.
 
+The session machine has a USB controller with nothing on it.
+`machine.plug(image, name)` puts a stick in, its contents a raw disk image
+on this machine, through QEMU's monitor, and `machine.unplug(name)` pulls
+it out with nothing asked of the machine first; `45-drives.py` makes its
+images with this machine's own `mkfs.vfat`, `mkfs.ext4` and mtools, which
+need no root (dosfstools, e2fsprogs and mtools).
+
 A session test waits for what it stands for, never for a number of
 seconds: `machine.shown(name, mark)` for a trusted screen, which logs
 `drawn <name>` once it has painted one, counted from a `machine.mark()`

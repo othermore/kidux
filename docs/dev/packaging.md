@@ -562,7 +562,7 @@ monitor: it types, presses the power button and photographs the screen. It
 goes through the first-run wizard by keyboard, signs children in and out,
 locks and unlocks, opens the adult panel, tries every door session.md
 section 6 closes, and purges `kidux-session` at the end to prove the machine
-comes back as Debian. session.md section 8 lists every check. Its pictures
+comes back as Debian. session.md section 9 lists every check. Its pictures
 land in `build/vm/session-NN-<screen>.png`, numbered in the order taken.
 
 Its VM uses QEMU's standard VGA card. With no display attached, the virtio

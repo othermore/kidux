@@ -3,7 +3,7 @@
 
 Imported by tests/lib/session-vm.py and by every test it runs. The machine is
 driven from outside: SSH for the administrator, the QEMU monitor for keys, the
-power button and pictures (docs/dev/session.md, section 8). `report` prints a
+power button and pictures (docs/dev/session.md, section 9). `report` prints a
 PASS or FAIL line and counts the failures in `failures`.
 """
 
@@ -138,6 +138,19 @@ def _answer(connection: socket.socket, seconds: float = 10) -> str:
     return data.decode(errors="replace")
 
 
+def _monitor_errors(said: str) -> str:
+    """What the monitor said to one or more commands besides the commands
+    themselves, which it echoes on their first line as it redraws them, its
+    prompts and its OK: the errors, if any."""
+    kept = []
+    for answer in said.split("(qemu)"):
+        for line in answer.replace("\r", "").splitlines()[1:]:
+            line = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line).strip()
+            if line and line != "OK":
+                kept.append(line)
+    return "\n".join(kept)
+
+
 def difference(first: bytes, second: bytes) -> float:
     """The share of the pixels sampled that differ between two screen dumps,
     1.0 when they cannot be compared."""
@@ -198,6 +211,9 @@ class Machine:
                 "-drive", f"file={DISK},format=qcow2,if=virtio",
                 "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22",
                 "-device", "virtio-net-pci,netdev=net0",
+                # A USB controller with nothing on it, for plug() to put a
+                # stick in while the machine runs.
+                "-device", "qemu-xhci,id=usb",
                 "-smbios", f"type=1,serial=ds=nocloud;s=http://10.0.2.2:{SEED_PORT}/",
                 # Not virtio: with no display attached, QEMU's virtio card
                 # never completes a frame, and a Wayland client waits for
@@ -228,6 +244,23 @@ class Machine:
             _answer(connection)
             connection.sendall(command.encode() + b"\n")
             return _answer(connection)
+
+    def plug(self, image: Path, name: str) -> str:
+        """Put a USB stick in, its contents the raw disk image `image` on
+        this machine, as `name`, a short word that unplug() takes back; and
+        what the monitor said, empty when all went well."""
+        said = self.monitor(f"drive_add 0 if=none,id={name},format=raw,file={image}")
+        said += self.monitor(f"device_add usb-storage,bus=usb.0,drive={name},"
+                             f"id={name}-stick,removable=on")
+        return _monitor_errors(said)
+
+    def unplug(self, name: str) -> str:
+        """Pull the stick plug() put in as `name` out, with nothing asked of
+        the machine first; and what the monitor said, empty when all went
+        well. The image is whole once the stick is out."""
+        said = self.monitor(f"device_del {name}-stick")
+        gone = wait(lambda: f"{name}-stick" not in self.monitor("info usb"), 10, 0.2)
+        return _monitor_errors(said) or ("" if gone else f"{name} is still plugged in")
 
     def key(self, keys: str) -> None:
         self.monitor(f"sendkey {keys}")

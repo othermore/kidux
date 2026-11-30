@@ -89,6 +89,7 @@ A child's own work is in `/home/<user>/`, which Kidux never touches.
 /usr/lib/kidux/greeter-session       runs cage for the trusted screens
 /usr/lib/kidux/session-inner         inside the compositor: scale, idle, then the program
 /usr/lib/kidux/kidux-idle            a screen left alone: the lock, the screen off
+/usr/lib/kidux/kidux-drive           a drive plugged in, mounted at /media/<its name>
 ```
 
 Nothing a person types is on the `PATH`.
@@ -106,6 +107,8 @@ starts it through systemd, and its status file is
 /usr/lib/systemd/system/kidux-daemon.service
 /usr/lib/systemd/system/kidux-firstboot.service
 /usr/lib/systemd/system/kidux-locker@.service       the lock screen, per child
+/usr/lib/systemd/system/kidux-drive@.service        a drive plugged in, per device
+/usr/lib/udev/rules.d/72-kidux-drives.rules         which devices are drives to mount
 /usr/lib/systemd/system/getty@.service.d/kidux.conf no text logins
 /usr/lib/systemd/logind.conf.d/kidux.conf           no spare terminals, no power
                                                     key, no lid, kill on logout,
