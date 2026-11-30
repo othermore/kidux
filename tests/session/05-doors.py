@@ -59,7 +59,8 @@ def run(machine: Machine) -> None:
            ssh("systemctl is-enabled ctrl-alt-del.target").stdout.strip() == "masked",
            ssh("systemctl is-enabled ctrl-alt-del.target").stdout)
 
-    ran = root("runuser -u marta -- /usr/bin/thunar --version")
+    # In C, so that the refusal reads the same on a machine set up in Spanish.
+    ran = root("LC_ALL=C runuser -u marta -- /usr/bin/thunar --version")
     report("a child cannot run the file manager, which is the adult's (D127)",
            ran.returncode != 0 and "denied" in (ran.stdout + ran.stderr).lower()
            and root("stat -c '%U:%G %a' /usr/bin/thunar").stdout.strip() == "root:_greetd 750",
