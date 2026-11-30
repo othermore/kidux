@@ -17,7 +17,10 @@ Last, the computer is not turned off in the middle of an installation
 (D130), with a slow update of the tests' own whose postinst waits:
 Restart asked on the sign-in screen while it installs says that the
 computer will restart by itself and offers Cancel; the computer restarts
-when the update ends, and the package is whole after the start.
+when the update ends, and the package is whole after the start. Installed
+again, a child's own PowerOff is refused while dpkg runs, and a restart
+asked of systemd itself, which stops the job's unit, waits for the step it
+is on: the package is whole after the start.
 """
 
 import time
@@ -143,6 +146,27 @@ def held_restart(machine: Machine) -> None:
            restarted(before, SLOW_SECONDS + 300), root(f"tail -3 {AUDIT}").stdout)
     report("with the package whole after the start", slow_installed("1.1"),
            root("dpkg --audit; dpkg-query -W kidux-test-slow").stdout)
+
+
+def stopped_job(machine: Machine) -> None:
+    """The panel's job is not cut (D130, T3)."""
+    report("installed again", slow_update("1.1", "1.2"), root(f"tail -3 {AUDIT}").stdout)
+    uid = root(f"id -u {CHILD}").stdout.strip()
+    refused = root(f"runuser -u {CHILD} -- env XDG_RUNTIME_DIR=/run/user/{uid} busctl call "
+                   "org.freedesktop.login1 /org/freedesktop/login1 "
+                   "org.freedesktop.login1.Manager PowerOff b false 2>&1")
+    report("a child's own PowerOff is refused while dpkg runs",
+           refused.returncode != 0 and "denied" in refused.stdout.lower(), refused.stdout)
+    before = boot_id()
+    root("systemctl start --no-block reboot.target")
+    report("a restart asked of systemd itself waits for the step the job is on",
+           restarted(before, SLOW_SECONDS + 300), root("journalctl -b -1 -u kidux-update "
+                                                       "-o cat --no-pager | tail -5").stdout)
+    report("and the package is whole after the start", slow_installed("1.2"),
+           root("dpkg --audit; dpkg-query -W kidux-test-slow; "
+                f"cat {SLOW_MARK}").stdout)
+    root("dpkg --purge kidux-test-slow; rm -rf /var/tmp/slow "
+         "/etc/apt/sources.list.d/kidux-test-slow.list")
 
 
 def audit_line(action: str, outcome: str) -> bool:
@@ -370,3 +394,4 @@ def run(machine: Machine) -> None:
     suspending(machine)
     daily_upgrade(machine)
     held_restart(machine)
+    stopped_job(machine)

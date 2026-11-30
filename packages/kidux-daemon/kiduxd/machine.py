@@ -11,8 +11,8 @@ from . import drives
 from .errors import Busy, Failed
 from .locker import LOCK_VT
 from .tools import CONSOLE_VT, FILES, UNITS
-from .updates import (DAILY, RUNNING, SCRIPT, STATUS, UNIT, UNIT_GONE, UNIT_RUNNING,
-                      UNIT_UNKNOWN)
+from .updates import (DAILY, RUNNING, SCRIPT, STATUS, STOP_SECONDS, UNIT, UNIT_GONE,
+                      UNIT_RUNNING, UNIT_UNKNOWN)
 
 SYSTEMD = "org.freedesktop.systemd1"
 SYSTEMD_PATH = "/org/freedesktop/systemd1"
@@ -172,6 +172,11 @@ class SystemMachine:
                                                     + ([package] if package else []), False)])),
             ("Environment", GLib.Variant("as", [f"KIDUX_UPDATE_STATUS={STATUS}"])),
             ("CollectMode", GLib.Variant("s", "inactive-or-failed")),
+            # A stop waits for the step running, as Debian's daily upgrade's
+            # does: SIGTERM to the script alone, which lets apt and dpkg end,
+            # and only after fifteen minutes the rest (D130).
+            ("KillMode", GLib.Variant("s", "mixed")),
+            ("TimeoutStopUSec", GLib.Variant("t", STOP_SECONDS * 1_000_000)),
         ]
         try:
             self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StartTransientUnit",

@@ -55,6 +55,9 @@ RUNNING = ("active", "activating", "deactivating", "reloading")
 #: update re-executes systemd itself, which says nothing about the job.
 UNIT_RUNNING, UNIT_GONE, UNIT_UNKNOWN = "running", "gone", "unknown"
 STATUS = Path(os.environ.get("KIDUX_UPDATE_STATUS", "/run/kidux/update.status"))
+#: How long a stop of the job waits for the step it is on before killing it,
+#: Debian's own figure for its daily upgrade (TimeoutStopSec).
+STOP_SECONDS = 900
 
 JOBS = {"check": "checking", "apply": "applying", "install": "installing",
         "remove": "removing"}

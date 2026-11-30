@@ -16,6 +16,13 @@
 # apt's own progress lines, and one verdict line of ours at the end. It always
 # exits 0, so that the unit never lingers as failed and blocks the next job;
 # a failure is the verdict line saying so.
+#
+# A stop, a restart asked of systemd itself, say, never cuts dpkg half-way
+# (D130): the unit sends SIGTERM to this script alone (KillMode=mixed) and
+# waits up to fifteen minutes for it; the trap below runs once the step
+# running has ended, as the shell runs a trap only between commands, and
+# no further step starts. APT holds logind's shutdown off while dpkg runs;
+# the script's own dpkg runs hold it with systemd-inhibit.
 
 set -u
 
@@ -29,6 +36,8 @@ exec 3>>"$STATUS"
 say() {
     printf 'kidux:%s\n' "$1" >&3
 }
+
+trap 'say "failed:stopped before it was done"; exit 0' TERM
 
 fail() {
     say "failed:$(printf '%s' "$1" | tr '\n' ' ' | cut -c1-200)"
@@ -75,6 +84,14 @@ packaged() {
 # Keep every configuration file an administrator edited.
 KEEP_CONFIG="-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 
+# What dpkg left half done, configured, with logind's shutdown held off as
+# APT holds it for its own runs of dpkg.
+finish_dpkg() {
+    systemd-inhibit --what=shutdown --mode=block --who=Kidux \
+        --why="Kidux is finishing an installation" \
+        dpkg --force-confdef --force-confold --configure -a >/dev/null 2>&1
+}
+
 kind="${1:-}"
 say "job:$kind"
 
@@ -89,7 +106,7 @@ case "$kind" in
     apply)
         # A power cut in an earlier update leaves dpkg half done; finish that
         # before starting anything new.
-        dpkg --configure -a >/dev/null 2>&1
+        finish_dpkg
         out="$(apt-get $LOCK -o APT::Status-Fd=3 update 2>&1)" \
             || fail "$(last_error "$out")"
         count="$(pending | grep -c .)"
@@ -107,7 +124,7 @@ case "$kind" in
         package="${2:-}"
         is_module "$package" || fail "not a module"
         say "module:$package"
-        dpkg --configure -a >/dev/null 2>&1
+        finish_dpkg
         if [ "$kind" = install ]; then
             out="$(apt-get $LOCK -o APT::Status-Fd=3 update 2>&1)" \
                 || fail "$(last_error "$out")"
