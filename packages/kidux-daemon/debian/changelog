@@ -6,6 +6,9 @@ kidux-daemon (0.3.41) trixie; urgency=medium
     is left alone or the power button is pressed.
   * The adult panel can open a text login for the administrator; the
     power button brings the sign-in screen back from it.
+  * A child or the adult can take a USB stick or a card out: the daemon
+    writes it out and unmounts it, and says so when a program still uses
+    it, leaving it as it was.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
 

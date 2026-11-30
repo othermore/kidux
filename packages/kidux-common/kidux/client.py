@@ -29,6 +29,9 @@ _log = get_logger("client")
 #: enough for a slow machine waking a disk, short enough that a screen a child
 #: is looking at never appears frozen.
 DEFAULT_TIMEOUT_MS = 10_000
+#: How long a drive may take to be written out and unmounted: the daemon
+#: gives its unit 150 seconds.
+TAKE_OUT_TIMEOUT_MS = 160_000
 
 
 class DaemonError(Exception):
@@ -41,6 +44,11 @@ class DaemonUnavailableError(DaemonError):
     Usually means the machine is still starting. Screens should say so and
     offer to wait, never show an error a child cannot act on.
     """
+
+
+class BusyError(DaemonError):
+    """What was asked is under way already, or what it was asked of is in
+    use: a drive a program still holds a file of."""
 
 
 class PermissionDeniedError(DaemonError):
@@ -434,6 +442,15 @@ class Client:
         reply = self.call("Tools1", "LastClosed", None, GLib.VariantType("(ss)"))
         return reply[0], reply[1]
 
+    # --- the drives (daemon.md section 18) -----------------------------------
+
+    def take_out_drive(self, name: str) -> None:
+        """The drive at /media/`name` written out and unmounted, ready to be
+        pulled out; BusyError while a program holds a file of it open, which
+        leaves it as it was. It waits as long as the drive takes."""
+        self.call("Drives1", "TakeOut", GLib.Variant("(s)", (name,)),
+                  timeout_ms=TAKE_OUT_TIMEOUT_MS)
+
 
 def _variants(values: dict[str, Any]) -> dict[str, GLib.Variant]:
     """A dict of plain values as the a{sv} D-Bus wants."""
@@ -465,6 +482,8 @@ def _translate_error(error: GLib.Error, method: str) -> DaemonError:
             return DaemonUnavailableError(f"the daemon is not running ({method})")
         if "AccessDenied" in remote or "NotAuthorized" in remote:
             return PermissionDeniedError(f"{method} was refused: {message}")
+        if remote == paths.BUS_NAME + ".Error.Busy":
+            return BusyError(f"{method} failed: {message}")
 
     _log.debug("%s failed: %s", method, message)
     return DaemonError(f"{method} failed: {message}")

@@ -51,6 +51,7 @@ def build(connection: Gio.DBusConnection, accounts=None, logind=None, authority=
         network=Network(audit=log.audit),
         kidux_packages=machine.kidux_packages,
         tools_machine=machine,
+        take_out_drive=machine.take_out_drive,
     )
     bus_object = BusObject(connection, service)
     return service, bus_object

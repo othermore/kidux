@@ -231,3 +231,9 @@ def test_the_client_speaks_every_call_the_panel_makes(system_bus, daemon):
     panel.delete_child(token, "marta", False)
     assert "marta" not in {c["username"] for c in panel.list_children()}
     panel.lock(token)
+
+    # A drive is named as /media names it; one Kidux did not mount is refused
+    # by the method itself, which proves it is there with its argument.
+    from kidux.client import DaemonError
+    with pytest.raises(DaemonError, match="InvalidArgument"):
+        panel.take_out_drive("not a drive")

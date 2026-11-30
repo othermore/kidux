@@ -39,6 +39,9 @@ class FakeMachine:
         return ("Package: kidux-module-hello\n"
                 "Description: Kidux learning module: Hello, a first page to read\n\n", "")
 
+    def take_out_drive(self, device):
+        return 0
+
     def update_unit(self):
         return "gone"
 

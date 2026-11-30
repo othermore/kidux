@@ -1,9 +1,11 @@
 """systemd and logind, as the lock needs them (the real `locker.Machine`)."""
 
 import subprocess
+import time
 
 from gi.repository import Gio, GLib
 
+from . import drives
 from .errors import Busy, Failed
 from .locker import LOCK_VT
 from .tools import CONSOLE_VT, FILES, UNITS
@@ -33,6 +35,10 @@ TIMEOUT_MS = 10_000
 WATCH_TIMEOUT_MS = 1_000
 #: The one answer that says a unit is gone, as against not answering.
 NO_SUCH_UNIT = "org.freedesktop.systemd1.NoSuchUnit"
+#: How long a drive is given to be written out and unmounted, a little more
+#: than its unit's own TimeoutStartSec, and how often it is asked about.
+TAKE_OUT_SECONDS = 150
+TAKE_OUT_POLL_SECONDS = 0.1
 
 
 def locker_unit(username: str) -> str:
@@ -247,6 +253,38 @@ class SystemMachine:
         except Failed as error:
             return False if getattr(error, "remote", "") == NO_SUCH_UNIT else None
         return state in RUNNING
+
+    # --- the drives (drives.py, D129) ---------------------------------------------
+
+    def take_out_drive(self, device: str) -> int | None:
+        """Run `kidux-drive-out@<device>.service` and wait for it: the
+        status of `kidux-drive take-out`, or None when it did not run to
+        its end. Asked from a thread of its own (service.Later). systemd
+        unloads an inactive unit as soon as nothing refers to it, and its
+        status with it, so the unit is referred to (Unit.Ref) from before
+        it starts until its status is read."""
+        unit = drives.UNIT.format(device=device)
+        path = self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "LoadUnit",
+                          GLib.Variant("(s)", (unit,)), "(o)")[0]
+        self._call(SYSTEMD, path, "org.freedesktop.systemd1.Unit", "Ref")
+        try:
+            before = self._unit_property(path, "Service", "ExecMainExitTimestampMonotonic")
+            self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StartUnit",
+                       GLib.Variant("(ss)", (unit, "replace")), "(o)")
+            deadline = time.monotonic() + TAKE_OUT_SECONDS
+            while self._unit_property(path, "Unit", "Job")[0] != 0:
+                if time.monotonic() > deadline:
+                    raise Failed(f"{unit} did not end")
+                time.sleep(TAKE_OUT_POLL_SECONDS)
+            ended = self._unit_property(path, "Service", "ExecMainExitTimestampMonotonic")
+            result = self._unit_property(path, "Service", "Result")
+            status = self._unit_property(path, "Service", "ExecMainStatus")
+        finally:
+            try:
+                self._call(SYSTEMD, path, "org.freedesktop.systemd1.Unit", "Unref")
+            except Failed:
+                pass
+        return int(status) if result == "success" and ended > before else None
 
     def modules_offered(self) -> tuple[str, str]:
         """What apt's lists and dpkg say about the module packages, for

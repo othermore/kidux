@@ -280,4 +280,9 @@
       <arg name="reason" type="s"/>
     </signal>
   </interface>
+  <interface name="org.kidux.Daemon1.Drives1">
+    <method name="TakeOut">
+      <arg name="name" type="s" direction="in"/>
+    </method>
+  </interface>
 </node>

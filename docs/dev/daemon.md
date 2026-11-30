@@ -40,6 +40,7 @@ kiduxd/
   updates.py     the update job and its status file (section 13)
   tools.py       the adult's tools: the files and the text console (section 17)
   files.py       kidux-files, the view of the children's folders (section 17)
+  drives.py      the drives, taken out on purpose (section 18)
   logind.py      logind: sessions, power off, reboot (sections 8, 12)
   machine.py     systemd and logind as the lock needs them (section 10)
   pamcheck.py    a child's own password, through PAM (section 2)
@@ -80,8 +81,8 @@ is `PAM`, a C binding with a conversation callback, not the pure-Python `pam`.
 | Action | Grants |
 |---|---|
 | `org.kidux.daemon.manage` | Changing configuration: `Parental1.*`, `Daemon1.SetConfig`, `Children1.Create/Delete/SetProfile/SetChildPassword`, `Access1.SetPolicy/Grant/SetTimeLeft`, `Modules1.SetEnabled/Settings/SetSetting`, `System1.CheckUpdates/ApplyUpdates`, `Tools1.OpenFiles`. |
-| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State/LastClosed`. |
-| `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`. |
+| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State/LastClosed`, and `Drives1.TakeOut` as `self` grants it. |
+| `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`, `Drives1.TakeOut`. |
 
 The rules, in `/usr/share/polkit-1/rules.d/50-kidux.rules`:
 
@@ -1218,7 +1219,42 @@ after a lock (section 10), emits `Closed("console", …)` and audits
 `console closed`. A child's session locked under the lock screen stays
 frozen through it and counts no time.
 
-## 18. Testing
+## 18. Drives
+
+A USB stick, a USB disk or a card is mounted at `/media/<its name>` by
+kidux-session, for everyone (D126; session.md, section 7), which
+remembers in `/run/kidux-drives/<device>` the directory it made for each
+device. The daemon takes one out on purpose (D129), from the child's bar
+and the panel's Files page; `drives.py` holds what it reads of those
+records.
+
+`org.kidux.Daemon1.Drives1`:
+
+- **`TakeOut(name)`**, `self`: a child's session, the trusted screens and
+  the administrator. `name` is a drive's name under `/media`; the daemon
+  finds its device among kidux-drive's records, so that only a drive
+  Kidux mounted is ever named, or `InvalidArgument`. Any child may take
+  out any drive: the drives are everyone's (D126). The answer takes time
+  (`Later`): in a thread of its own the daemon has systemd start
+  `kidux-drive-out@<device>.service`, whose program writes the drive out
+  and unmounts it in the system's own mount namespace (the daemon's,
+  under `ProtectSystem=strict`, is not), and waits for its job to end,
+  150 seconds at most. It answers nothing when the drive may go, `Busy`
+  when a program holds a file of it open, which leaves it mounted as it
+  was, `InvalidArgument` when it was gone meanwhile, and `Failed`
+  otherwise; and audits `drive taken out` with the caller, the drive's
+  name, its device and the outcome (`ok`, `busy`, `not a drive`,
+  `failed`).
+
+systemd unloads an inactive unit as soon as nothing refers to it, and
+what its program said with it, so the daemon refers to the unit
+(`Unit.Ref`) from before it starts until its status is read
+(`ExecMainStatus`, with `Result` `success` and an exit time later than
+the one before it started), then lets it go (`Unref`). The unit counts
+the statuses 3 and 4 as success (`SuccessExitStatus`), so that a drive
+in use is not a failed unit.
+
+## 19. Testing
 
 Three layers, and a change is not done until all three pass.
 

@@ -29,10 +29,11 @@ from .access import (
 )
 from .adults import AdultPassword
 from .advanced import check_flags, write_flags, write_input
-from . import power, statistics
+from . import drives, power, statistics
 from .children import Children
 from .config import Config
 from .errors import (
+    Busy,
     Failed,
     InvalidArgument,
     NoSession,
@@ -132,6 +133,7 @@ class Service:
         network: Network | None = None,
         kidux_packages: Callable[[], str] | None = None,
         tools_machine=None,
+        take_out_drive: Callable[[str], int | None] | None = None,
     ) -> None:
         config = Config.load()
         self.gate = gate
@@ -195,6 +197,11 @@ class Service:
         #: Whether a display of the trusted screens' cage is there, by its
         #: socket in their runtime directory; replaced in the tests.
         self.greeter_display_exists = greeter_display_exists
+        #: Takes a drive out by its device and says how it went, the status
+        #: of `kidux-drive take-out` (Machine.take_out_drive); None on a
+        #: daemon that cannot. Where kidux-drive remembers the drives.
+        self.take_out_drive = take_out_drive
+        self.drives_state = drives.STATE
 
     # --- the way in ----------------------------------------------------------
 
@@ -1197,6 +1204,34 @@ class Service:
         closed: back to its page, or, when the reason took the token,
         closed itself."""
         return self.tools.last if self.tools is not None else ("", "")
+
+    # --- Drives1: a drive taken out (drives.py, D129) ---------------------------
+
+    def Drives1_TakeOut(self, caller: Caller, name: str) -> Later:
+        """The drive Kidux mounted at /media/`name` written out and
+        unmounted, so that it can be pulled out: answered when it is done,
+        Busy while a program holds a file of it open, which leaves it as it
+        was. Any child may take out any drive: the drives are everyone's
+        (D126)."""
+        device = drives.device_of(name, self.drives_state)
+        if device is None:
+            raise InvalidArgument(f"{name!r} is not a drive Kidux mounted")
+        if self.take_out_drive is None:
+            raise Failed("this daemon cannot take a drive out")
+        take_out, who = self.take_out_drive, self._who(caller)
+
+        def work() -> None:
+            status = take_out(device)
+            outcome = {drives.TAKEN_OUT: "ok", drives.BUSY: "busy",
+                       drives.NOT_A_DRIVE: "not a drive"}.get(status, "failed")
+            self._audit("drive taken out", outcome, caller=who, drive=name, device=device)
+            if status == drives.BUSY:
+                raise Busy(f"{name} is still in use")
+            if status == drives.NOT_A_DRIVE:
+                raise InvalidArgument(f"{name!r} is not a drive Kidux mounted")
+            if status != drives.TAKEN_OUT:
+                raise Failed(f"{name} could not be taken out")
+        return Later(work)
 
     def close_tool(self, reason: str) -> None:
         """Close the adult's tool that is open, if one is."""

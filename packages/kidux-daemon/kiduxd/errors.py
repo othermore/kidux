@@ -74,7 +74,8 @@ class InvalidArgument(DaemonError):
 
 
 class Busy(DaemonError):
-    """An update job is already running."""
+    """What is asked for is under way already, an update job or an adult's
+    tool, or what it is asked of is in use: a drive a program holds."""
 
     name = "Busy"
 

@@ -1,7 +1,7 @@
 kidux-common (0.1.62) trixie; urgency=medium
 
   * The words of the bubble that says a USB stick or a card is
-    connected.
+    connected, and the way every screen asks for one to be taken out.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
 
