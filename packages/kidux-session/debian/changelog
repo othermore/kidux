@@ -5,6 +5,9 @@ kidux-session (0.5.22) trixie; urgency=medium
     modules' Open and Save windows; a file saved there is on it as soon as
     the module has finished saving. The computer's own disk is never
     offered.
+  * A drive can be taken out on purpose: what is waiting is written to it
+    and it is left clean, ready to be pulled out; a drive a program still
+    uses stays as it was.
   * The file manager the adult panel opens over the children's files,
     which no child's session can start.
   * A text login for the administrator, opened from the adult panel on a

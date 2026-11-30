@@ -1,0 +1,16 @@
+# A drive taken out on purpose (D129; docs/dev/session.md, section 7,
+# Drives): what is waiting written to it, and the drive unmounted, never
+# lazily. The daemon starts it when a child or the adult asks
+# (Drives1.TakeOut) and reads its status: 0 the drive may go, 4 it is still
+# in use and nothing changed, 3 it is no drive Kidux mounted. It runs in the
+# system's own mount namespace, which the daemon's walls are not.
+[Unit]
+Description=Kidux: the drive on /dev/%I taken out
+After=kidux-drive@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/kidux/kidux-drive take-out %I
+SuccessExitStatus=3 4
+TimeoutStartSec=2min
+SyslogIdentifier=kidux-drive

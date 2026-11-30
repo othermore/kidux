@@ -252,6 +252,18 @@ class Machine:
         del self.mounted[directory]
         return ""
 
+    #: What detach answers: "" or "busy".
+    held = ""
+
+    def write_out(self, directory):
+        self.written = directory
+
+    def detach(self, directory):
+        if self.held:
+            return self.held
+        del self.mounted[directory]
+        return ""
+
 
 def test_mount_makes_the_directory_and_unmount_takes_it_away(tmp_path, capsys):
     media, state = tmp_path / "media", tmp_path / "state"
@@ -291,6 +303,41 @@ def test_unmount_of_a_drive_already_unmounted_takes_the_directory_away(tmp_path)
     assert not (media / "KIDUXFAT").exists()
 
 
+def test_take_out_writes_the_drive_out_unmounts_it_and_takes_its_directory_away(
+        tmp_path, capsys):
+    media, state = tmp_path / "media", tmp_path / "state"
+    machine = Machine(STICK)
+    drive.mount("sdb", machine, media, state)
+    assert drive.take_out("sdb", machine, state) == drive.TAKEN_OUT
+    assert machine.written == media / "KIDUXFAT" and not machine.mounted
+    assert not (media / "KIDUXFAT").exists() and not (state / "sdb").exists()
+    assert "sdb taken out of" in capsys.readouterr().err
+
+
+def test_a_drive_in_use_is_not_taken_out_and_nothing_changes(tmp_path, capsys):
+    media, state = tmp_path / "media", tmp_path / "state"
+    machine = Machine(STICK)
+    drive.mount("sdb", machine, media, state)
+    machine.held = "busy"
+    assert drive.take_out("sdb", machine, state) == drive.BUSY
+    assert media / "KIDUXFAT" in machine.mounted
+    assert (media / "KIDUXFAT").is_dir() and (state / "sdb").exists()
+    assert "still in use" in capsys.readouterr().err
+    machine.held = "Invalid argument"
+    assert drive.take_out("sdb", machine, state) == 1
+    assert (state / "sdb").exists()
+
+
+def test_only_a_drive_kidux_mounted_is_taken_out(tmp_path):
+    media, state = tmp_path / "media", tmp_path / "state"
+    machine = Machine(STICK)
+    assert drive.take_out("sdb", machine, state) == drive.NOT_A_DRIVE
+    drive.mount("sdb", machine, media, state)
+    machine.mounted.clear()        # pulled out, or taken out already
+    assert drive.take_out("sdb", machine, state) == drive.NOT_A_DRIVE
+
+
 def test_the_program_takes_a_device_name_and_nothing_else():
     assert drive.main(["mount", "../sda"]) == 2
     assert drive.main(["eject", "sdb"]) == 2
+    assert drive.main(["take-out", "sdb/.."]) == 2

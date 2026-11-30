@@ -4,11 +4,16 @@ section 7, *Drives*).
 
     kidux-drive mount <device>     decide, make /media/<name>, mount, and remember
     kidux-drive unmount <device>   unmount what `mount` mounted, and take its directory away
+    kidux-drive take-out <device>  write out what is waiting, unmount, never lazily
 
-Run as root by kidux-drive@<device>.service, which 72-kidux-drives.rules
-asks for when a filesystem appears on a drive that can be taken out, and
-which stops with the device: pulling the drive out is what unmounts it.
-`<device>` is the kernel's name, `sdb1`.
+Run as root: `mount` and `unmount` by kidux-drive@<device>.service, which
+72-kidux-drives.rules asks for when a filesystem appears on a drive that
+can be taken out, and which stops with the device: pulling the drive out
+is what unmounts it. `take-out` by kidux-drive-out@<device>.service, which
+the daemon starts when a child or the adult asks for the drive to be
+taken out (D129): it says by its status whether the drive may go now
+(TAKEN_OUT), is still in use and stays as it was (BUSY), or is no drive
+Kidux mounted (NOT_A_DRIVE). `<device>` is the kernel's name, `sdb1`.
 
 A USB stick, a USB disk or an SD card is mounted at /media/<its label>,
 whoever is at the computer, and every user reads and writes it. The
@@ -20,6 +25,8 @@ The decisions are functions of what udev and the kernel say, without a
 machine under them, for the tests; `Machine` reads the real one.
 """
 
+import ctypes
+import errno
 import fcntl
 import os
 import re
@@ -57,6 +64,11 @@ OPTIONS = {
 EFI_SYSTEM = {"c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "0xef"}
 #: The longest name a drive's directory gets.
 NAME_LENGTH = 40
+#: What `take-out` says by its status: the drive may go, it is no drive
+#: Kidux mounted, it is still in use. Anything else is a failure.
+TAKEN_OUT, NOT_A_DRIVE, BUSY = 0, 3, 4
+#: umount2's flag that never follows a symbolic link at the mount point.
+UMOUNT_NOFOLLOW = 8
 
 
 def decode(text: str) -> str:
@@ -263,6 +275,27 @@ class Machine:
                               text=True, timeout=60)
         return "lazily" if lazy.returncode == 0 else (lazy.stderr.strip() or "failed")
 
+    def write_out(self, directory: Path) -> None:
+        """Everything waiting to be written to the drive under `directory`
+        written now (syncfs)."""
+        libc = ctypes.CDLL(None, use_errno=True)
+        descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            libc.syncfs(descriptor)
+        finally:
+            os.close(descriptor)
+
+    def detach(self, directory: Path) -> str:
+        """Unmount `directory` now or not at all: "" when done, "busy" when
+        a program holds something of it open, the kernel's word otherwise.
+        The kernel's own answer, umount2's, which a lazy unmount never
+        gives: so a drive taken out is one nothing holds."""
+        libc = ctypes.CDLL(None, use_errno=True)
+        if libc.umount2(os.fsencode(directory), UMOUNT_NOFOLLOW) == 0:
+            return ""
+        number = ctypes.get_errno()
+        return "busy" if number == errno.EBUSY else os.strerror(number)
+
 
 def say(text: str) -> None:
     print(text, file=sys.stderr, flush=True)
@@ -343,12 +376,46 @@ def unmount(device: str, machine=None, state: Path = STATE) -> int:
     return 0
 
 
+def take_out(device: str, machine=None, state: Path = STATE) -> int:
+    """The drive `mount` mounted for `device` written out and unmounted, its
+    directory and its record taken away: TAKEN_OUT. BUSY, with nothing
+    changed, while a program holds a file of it open; NOT_A_DRIVE when
+    nothing is mounted for it here. The device stays, unmounted, until it
+    is pulled out: its kidux-drive@ unit is still up, so nothing mounts it
+    again until it is plugged in again."""
+    machine = machine or Machine()
+    record = state / device
+    directory = Path(machine.read(record).strip()) if record.exists() else None
+    if directory is None or not str(directory).startswith("/") \
+            or not machine.is_mount(directory):
+        say(f"{device}: no drive of Kidux's to take out")
+        return NOT_A_DRIVE
+    machine.write_out(directory)
+    why = machine.detach(directory)
+    if why == "busy":
+        say(f"{device} not taken out of {directory}: still in use")
+        return BUSY
+    if why:
+        say(f"{device} not taken out of {directory}: {why}")
+        return 1
+    try:
+        directory.rmdir()
+    except OSError as error:
+        say(f"{device}: {directory} left: {error.strerror}")
+    record.unlink(missing_ok=True)
+    say(f"{device} taken out of {directory}: it may go")
+    return TAKEN_OUT
+
+
+COMMANDS = {"mount": mount, "unmount": unmount, "take-out": take_out}
+
+
 def main(args: list[str]) -> int:
-    if len(args) != 2 or args[0] not in ("mount", "unmount") \
+    if len(args) != 2 or args[0] not in COMMANDS \
             or not re.fullmatch(r"[A-Za-z0-9._-]+", args[1]):
         print(__doc__, file=sys.stderr)
         return 2
-    return mount(args[1]) if args[0] == "mount" else unmount(args[1])
+    return COMMANDS[args[0]](args[1])
 
 
 if __name__ == "__main__":

@@ -567,10 +567,25 @@ it did nothing:
   unmounts a filesystem whose device has gone, which `unmount` finds
   done.
 
-There is no button to take a drive out: what a program has finished
-writing is on it, and the user guide says to wait for the program to
-finish. A FAT stick pulled out is left marked as not cleanly unmounted,
-which the next computer's check mends.
+**Taking a drive out** (D129). Nothing has to be pressed before a drive
+is pulled out: what a program has finished writing is on it, and the
+user guide says to wait for the program to finish; a FAT stick pulled
+out so is left marked as not cleanly unmounted, which the next
+computer's check mends. A drive can also be taken out on purpose, from
+the child's bar or the panel's Files page, through the daemon
+(daemon.md, section 18), which starts `kidux-drive-out@<device>.service`:
+`Type=oneshot`, `kidux-drive take-out <device>`, in the system's own
+mount namespace, which the daemon's is not. `take-out` writes out what
+is waiting (`syncfs`) and unmounts the drive with `umount2`, never
+lazily: a drive a program still holds a file of answers `EBUSY`, and
+`take-out` leaves it as it was and ends with status 4; one taken out
+ends with 0, its directory and its record gone, and a FAT stick clean;
+a device with no record, or whose directory is no longer a mount point,
+ends with 3, no drive of Kidux's. The unit's `SuccessExitStatus=3 4`
+keeps those from counting as its failure; the daemon reads the status
+(`ExecMainStatus`). A drive taken out stays plugged in, unmounted, while
+its `kidux-drive@` unit stays up, so that nothing mounts it again until
+it is pulled out and plugged in again.
 
 A drive is one more place in a module's own *Open* and *Save* windows:
 GTK's, which Chromium and Electron use, lists every mount under `/media`
