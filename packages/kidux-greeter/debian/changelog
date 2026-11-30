@@ -1,9 +1,10 @@
 kidux-greeter (0.2.61) trixie; urgency=medium
 
-  * The adult panel has a Files page: it says which USB sticks and cards
-    are connected, and opens every child's files and the sticks in a file
-    manager, to copy a saved game, a drawing or a project from one to the
-    other, or to delete what is no longer wanted.
+  * The adult panel has a Files page: it lists the USB sticks and cards
+    connected, each with a button that takes it out, and opens every
+    child's files and the sticks in a file manager, to copy a saved game,
+    a drawing or a project from one to the other, or to delete what is no
+    longer wanted. The panel closes when the computer goes to sleep.
   * The Advanced page opens a text console, for the administrator's own
     name and password, for repairs.
 

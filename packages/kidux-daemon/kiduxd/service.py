@@ -1045,9 +1045,14 @@ class Service:
         return action
 
     def going_to_sleep(self) -> None:
-        """The computer is about to sleep, whatever asked it to: every
-        unlocked child's session locks first, so that a closed lid is never
-        a way out of a time limit."""
+        """The computer is about to sleep, whatever asked it to: an adult's
+        tool open closes, as `locked`, and every adult's token dies, so that
+        neither the files nor the panel are there for whoever opens the lid;
+        and every unlocked child's session locks, so that a closed lid is
+        never a way out of a time limit."""
+        self.close_tool(LOCKED)
+        for uid in self.tokens.revoke_all():
+            self._audit("panel locked", "ok", reason="sleep", uid=uid)
         for tracked in list(self.timekeeper.sessions.values()):
             if not tracked.locked:
                 try:

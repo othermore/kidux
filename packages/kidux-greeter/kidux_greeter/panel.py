@@ -401,6 +401,9 @@ class Panel(_NewChild):
         #: The module the adult asked to install, whose row shows how far it
         #: has got while the job runs.
         self._installing: str | None = None
+        #: What the Files page last said of a drive taken out: the word, with
+        #: `{name}` in it, and the drive's name; kept while the drives change.
+        self._drives_said: dict | None = None
         self.exit_requested = False
         #: A setting the screen takes only when it starts, the size, the
         #: language or the keyboard, changed from the sign-in screen: closing
@@ -1161,13 +1164,34 @@ class Panel(_NewChild):
     # --- the files (D127, daemon.md section 17) -------------------------------
 
     def files(self, notice: str | None = None) -> Screen:
-        """The Files page: what it is for, the drives plugged in now, and
-        *Open the files*."""
-        return self._screen("panel_files", notice, drives=drives.connected())
+        """The Files page: what it is for, the drives plugged in now, each
+        with *Take out*, and *Open the files*."""
+        self._drives_said = None
+        return self._files_page(notice)
 
     def drives_changed(self) -> Screen:
-        """A drive was plugged in or pulled out while the page is shown."""
-        return self.files()
+        """A drive was plugged in, pulled out or taken out while the page is
+        shown: what *Take out* said stays."""
+        return self._files_page()
+
+    def _files_page(self, notice: str | None = None) -> Screen:
+        return self._screen("panel_files", notice, drives=drives.connected(),
+                            said=self._drives_said)
+
+    def take_out(self, name: str) -> Screen:
+        """*Take out* beside a drive (D129): the daemon writes it out and
+        unmounts it, and the page says it may go, or that it is in use,
+        which the adult's files may be."""
+        try:
+            self._daemon.take_out_drive(name)
+        except Busy:
+            self._drives_said = {"word": drives.IN_USE_FILES, "name": name}
+            return self._files_page()
+        except (DaemonUnavailableError, DaemonError):
+            self._drives_said = None
+            return self._files_page(words.SOMETHING_WENT_WRONG)
+        self._drives_said = {"word": drives.TAKEN_OUT, "name": name}
+        return self._files_page()
 
     def open_files(self) -> Screen:
         """The file manager over the panel, on this screen's own display;
@@ -1261,7 +1285,7 @@ PANEL_ACTIONS = {
     "panel_modules": ("set_module", "install_module", "ask_remove_module", "remove_module",
                       "look_for_modules", "poll_modules", "module_settings", "tab", "close"),
     "panel_module_settings": ("set_module_setting", "back", "tab", "close"),
-    "panel_files": ("open_files", "drives_changed", "tab", "close"),
+    "panel_files": ("open_files", "take_out", "drives_changed", "tab", "close"),
     "panel_files_open": ("close_files", "poll_files", "close"),
     "panel_system": ("show_recovery", "save_adult_password", "set_language_keyboard",
                      "set_scale", "set_idle", "look_for_updates", "install_updates",

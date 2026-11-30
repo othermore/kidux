@@ -11,7 +11,8 @@ import pytest
 
 from kidux import vocabulary
 from kidux_greeter import words
-from kidux_greeter.daemon import Busy, DaemonUnavailableError, Invalid, NotUnlocked, SessionActive
+from kidux_greeter.daemon import (Busy, DaemonError, DaemonUnavailableError, Invalid, NotUnlocked,
+                                  SessionActive)
 from kidux_greeter.flow import FINAL, Lock, SignIn
 from kidux_greeter.panel import (PANEL_ACTIONS, WIZARD_ACTIONS, access_of, parse_access,
                                  username_for)
@@ -267,6 +268,14 @@ class ManagedDaemon(FakeDaemon):
 
     def tool_state(self):
         return self.tool
+
+    #: What Drives1.TakeOut answers: None, or the error it raises.
+    take_out_answer = None
+
+    def take_out_drive(self, name):
+        self.calls.append(("take_out_drive", name))
+        if self.take_out_answer is not None:
+            raise self.take_out_answer
 
     def last_closed(self):
         return self.closed_last
@@ -1573,6 +1582,40 @@ def test_open_already_the_page_waits_for_them_and_a_lost_token_closes_the_panel(
     assert panel.open_files().name == "panel_files_open"
     daemon.tools_busy, daemon.token_valid = False, False
     assert panel.open_files().owner != "panel"
+
+
+def test_take_out_beside_a_drive_takes_it_out_and_says_it_may_go(panel, daemon,
+                                                                    drives_plugged):
+    from kidux import drives
+
+    assert "take_out" in PANEL_ACTIONS["panel_files"]
+    panel.tab("files")
+    drives_plugged.remove("KIDUX")                 # unmounted by the daemon
+    screen = panel.take_out("KIDUX")
+    assert ("take_out_drive", "KIDUX") in daemon.calls
+    assert screen.name == "panel_files" and screen.data["drives"] == ["Fotos de María"]
+    assert screen.data["said"] == {"word": drives.TAKEN_OUT, "name": "KIDUX"}
+    # The mount table changes after the answer: what it said stays.
+    assert panel.drives_changed().data["said"] == {"word": drives.TAKEN_OUT, "name": "KIDUX"}
+    # Back on the page from another, it is forgotten.
+    assert panel.files().data["said"] is None
+
+
+def test_a_drive_in_use_stays_and_the_page_says_why(panel, daemon, drives_plugged):
+    from kidux import drives
+
+    daemon.take_out_answer = Busy("org.kidux.Daemon1.Error.Busy")
+    screen = panel.take_out("Fotos de María")
+    assert screen.data["drives"] == ["KIDUX", "Fotos de María"]
+    assert screen.data["said"] == {"word": drives.IN_USE_FILES, "name": "Fotos de María"}
+
+
+def test_a_drive_the_daemon_could_not_take_out_says_something_went_wrong(panel, daemon,
+                                                                       drives_plugged):
+    daemon.take_out_answer = DaemonError("org.kidux.Daemon1.Error.Failed")
+    screen = panel.take_out("KIDUX")
+    assert (screen.name, screen.notice, screen.data["said"]) == (
+        "panel_files", words.SOMETHING_WENT_WRONG, None)
 
 
 # --- the text console (D128) ------------------------------------------------------

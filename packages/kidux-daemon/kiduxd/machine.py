@@ -5,6 +5,8 @@ import time
 
 from gi.repository import Gio, GLib
 
+from kidux import paths
+
 from . import drives
 from .errors import Busy, Failed
 from .locker import LOCK_VT
@@ -188,11 +190,21 @@ class SystemMachine:
         walls leave a command typed into the file manager's *Open with* no
         more than the file manager itself can do: the system read-only but
         for the drives and the homes the view shows, no network, no system
-        bus, and no other process to see or signal."""
+        bus, no other process to see or signal, and in the trusted screens'
+        user's runtime directory the display's socket and nothing else, so
+        that neither their session bus nor their systemd can be asked to
+        start a program outside the walls. `arguments` are kidux-files':
+        the display, the machine's language, the children."""
         if tool != FILES:
             self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StartUnit",
                        GLib.Variant("(ss)", (UNITS[tool], "fail")), "(o)")
             return
+        import pwd
+
+        from . import files
+
+        runtime = f"/run/user/{pwd.getpwnam(paths.GREETER_USER).pw_uid}"
+        display = f"{runtime}/{arguments[0]}"
         program = "/usr/libexec/kidux-files"
         properties = [
             ("Description", GLib.Variant("s", "Kidux: the adult's files")),
@@ -207,7 +219,10 @@ class SystemMachine:
             # kidux-files gives the drives already mounted their writing back.
             ("ReadWritePaths", GLib.Variant("as", ["/home"])),
             ("InaccessiblePaths", GLib.Variant("as", ["/run/dbus/system_bus_socket"])),
-            ("RuntimeDirectory", GLib.Variant("as", ["kidux-files"])),
+            ("TemporaryFileSystem", GLib.Variant("a(ss)", [(runtime, "mode=0755")])),
+            ("BindReadOnlyPaths", GLib.Variant("a(ssbt)", [(display, display, False, 0)])),
+            # The view, under /run by the name a person reads (files.py).
+            ("RuntimeDirectory", GLib.Variant("as", [files.view_name(arguments[1])])),
             ("CollectMode", GLib.Variant("s", "inactive-or-failed")),
         ]
         try:

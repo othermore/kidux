@@ -1158,7 +1158,9 @@ whose program is `/usr/libexec/kidux-files <display> <language>
 <username>=<name>...`, the machine's language and every child with the
 name a person reads (`kiduxd/files.py`). In the unit's own mount namespace
 (`PrivateMounts=yes`), where a drive mounted later still appears, it
-mounts a tmpfs at `/run/kidux-files`, the unit's runtime directory, with a
+mounts a tmpfs at `/run/<Children>`, the unit's runtime directory, named
+*Children* in the machine's language (`/run/Niños`) so that Thunar's
+title and path say that, with a
 folder for each child named as a person reads the name (` 2` for a second
 child of one name), on which the child's home is mounted with the child's
 uid and gid mapped to the trusted screens' user's
@@ -1168,7 +1170,12 @@ administrator's home and a child's home under its real owner are not
 there. The program's home and runtime directory are in the unit's own
 `/tmp`: GTK's bookmarks, every child's folder and `/media` as *USB sticks
 and cards*, and Thunar's settings (the home and the whole system hidden
-from its side pane, no thumbnails, no volume management). Empty tmpfs go
+from its side pane, no thumbnails, no volume management, and under
+`hidden-devices` each drive plugged in when the files open, whose entry
+under *Devices* has an eject that cannot work here: Thunar knows a mount
+with no volume by its name, the folder's under `/media`; a drive plugged
+in while the files are open shows there until they are opened again, and
+the bookmark is the way to every drive). Empty tmpfs go
 over what the file manager would offer and must not: the programs of
 *Open with* (`/usr/share/applications`), its plugins
 (`/usr/lib/*/thunarx-3`, whose custom actions bring *Open Terminal Here*,
@@ -1191,9 +1198,20 @@ a child to another is the second child's. The unit's walls leave a command
 typed into Thunar's *Open with*, which no setting takes away, no more than
 the file manager can do itself: `ProtectSystem=strict` with only `/media`
 and `/home` (under the tmpfs) writable, `PrivateTmp`, `PrivateNetwork`, the
-system bus's socket inaccessible, and `PrivatePIDs`, so that no other
-process, the trusted screens' among them, can be seen or signalled. The
-unit ends when Thunar's window closes, and the namespace with it.
+system bus's socket inaccessible; in the trusted screens' user's runtime
+directory, a tmpfs (`TemporaryFileSystem=`) with the display's socket
+bound back read-only (`BindReadOnlyPaths=`) and nothing else, so that
+their session bus and their systemd (`bus`, `systemd/private`), which
+could start a program outside every wall that outlives the files, are not
+there; and `PrivatePIDs`, so that no other process, the trusted screens'
+among them, can be seen or signalled. With it systemd says, as the unit
+starts, *Supervising process N which is not our child. We'll most likely
+not notice when it exits.*: the program is the namespace's first process
+under a process of systemd's; the unit still ends when it does, by its
+control group. The unit ends when Thunar's window closes, and the
+namespace with it. A drive taken out while the files are open
+(section 18) goes from their namespace too, by mount propagation, and one
+the file manager holds a file of answers busy there as anywhere.
 
 **The text console** (D128) is `kidux-console.service` of kidux-session:
 `agetty` on terminal 9, as `getty@.service` runs it but without its

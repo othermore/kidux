@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 16:22+0100\n"
+"POT-Creation-Date: 2026-11-29 17:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,6 @@ msgid "Folders do not open here. To find a file, use Open in a module."
 msgstr ""
 
 #: packages/kidux-common/kidux/drives.py:17
-#: packages/kidux-daemon/kiduxd/files.py:52
 msgid "USB sticks and cards"
 msgstr ""
 
@@ -213,7 +212,12 @@ msgstr ""
 msgid "The computer is being updated. Wait a moment and try again."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1854
+#: packages/kidux-daemon/kiduxd/files.py:48
+#: packages/kidux-greeter/kidux_greeter/words.py:75
+msgid "Children"
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/view.py:1867
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -397,10 +401,6 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:71
 msgid "English (UK)"
-msgstr ""
-
-#: packages/kidux-greeter/kidux_greeter/words.py:75
-msgid "Children"
 msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:76
@@ -1058,43 +1058,38 @@ msgid ""
 "longer wanted."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:305
-#, python-brace-format
-msgid "Connected now: {names}."
-msgstr ""
-
-#: packages/kidux-greeter/kidux_greeter/words.py:306
+#: packages/kidux-greeter/kidux_greeter/words.py:304
 msgid "No USB stick or card is connected."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:307
+#: packages/kidux-greeter/kidux_greeter/words.py:305
 msgid "What is deleted here cannot be recovered."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:308
+#: packages/kidux-greeter/kidux_greeter/words.py:306
 msgid "Open the files"
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:309
+#: packages/kidux-greeter/kidux_greeter/words.py:307
 msgid "The files are open. Close their window to come back here."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:310
+#: packages/kidux-greeter/kidux_greeter/words.py:308
 msgid "Close the files"
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:313
+#: packages/kidux-greeter/kidux_greeter/words.py:311
 msgid "Text console"
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:315
+#: packages/kidux-greeter/kidux_greeter/words.py:313
 msgid ""
 "For repairs, by someone who knows Linux. It asks for the user name and "
 "password of the administrator, the account created when Kidux was installed, "
 "not the adult password. Type exit to come back."
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/words.py:318
+#: packages/kidux-greeter/kidux_greeter/words.py:316
 msgid "Open"
 msgstr ""
 

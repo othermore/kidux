@@ -256,6 +256,24 @@ def test_turning_the_computer_off_or_the_daemon_stopping_closes_them(machine):
     assert closed(machine) == [("files", "locked")]
 
 
+def test_before_a_sleep_they_close_and_every_adults_token_dies(machine):
+    opened(machine)
+    other = machine.service.dispatch(ADMIN, "Parental1", "Unlock", ADULT_PASSWORD)
+    machine.service.going_to_sleep()
+
+    assert closed(machine) == [("files", "locked")]
+    assert not still_unlocked(machine)
+    with pytest.raises(NotUnlocked):
+        machine.service.tokens.check(other, ADMIN.unique_name, ADMIN.uid)
+    assert ("panel locked", "ok", {"reason": "sleep", "uid": ADMIN.uid}) in machine.audit
+
+
+def test_before_a_sleep_with_nothing_open_the_panel_locks_all_the_same(machine):
+    machine.service.going_to_sleep()
+    assert closed(machine) == []
+    assert not still_unlocked(machine)
+
+
 def test_nothing_open_closes_quietly(machine):
     machine.call(GREETER, "Tools1", "Close", "asked")
     machine.service.attention("power_button")
@@ -292,13 +310,29 @@ def test_two_children_of_one_name_and_odd_names_get_folders_of_their_own():
 
 
 def test_the_bookmarks_are_every_childs_folder_and_the_drives():
-    text = files.bookmarks(Path("/run/kidux-files"), ["Ana", "Luis Ángel"],
+    text = files.bookmarks(Path("/run/Niños"), ["Ana", "Luis Ángel"],
                            "Memorias USB y tarjetas")
     assert text.splitlines() == [
-        "file:///run/kidux-files/Ana Ana",
-        "file:///run/kidux-files/Luis%20%C3%81ngel Luis Ángel",
+        "file:///run/Ni%C3%B1os/Ana Ana",
+        "file:///run/Ni%C3%B1os/Luis%20%C3%81ngel Luis Ángel",
         "file:///media Memorias USB y tarjetas",
     ]
+
+
+def test_the_view_is_named_children_as_a_folder_may_be(monkeypatch):
+    assert files.view_name("en_US.UTF-8") == "Children"
+    assert files.view_of("en_US.UTF-8") == Path("/run/Children")
+
+    class Said:
+        def __init__(self, word):
+            self.word = word
+
+        def gettext(self, _message):
+            return self.word
+
+    for word, name in (("Niños", "Niños"), ("../Kinder/", "Kinder"), ("  ", "Children")):
+        monkeypatch.setattr(files.i18n, "translations", lambda language, w=word: Said(w))
+        assert files.view_name("xx") == name
 
 
 def test_the_file_managers_settings_hide_the_system_and_its_home():
@@ -307,6 +341,14 @@ def test_the_file_managers_settings_hide_the_system_and_its_home():
     assert '<value type="string" value="file:///tmp/home"/>' in text
     assert 'name="misc-thumbnail-mode" type="string" value="THUNAR_THUMBNAIL_MODE_NEVER"' in text
     assert 'name="misc-volume-management" type="bool" value="false"' in text
+    assert "hidden-devices" not in text
+
+
+def test_the_drives_plugged_in_are_hidden_from_its_devices():
+    text = files.thunar_settings(Path("/tmp/home"), ["KIDUX", "Fotos de Ana & Luis"])
+    assert '<property name="hidden-devices" type="array">' in text
+    assert '<value type="string" value="KIDUX"/>' in text
+    assert '<value type="string" value="Fotos de Ana &amp; Luis"/>' in text
 
 
 def test_a_childs_ids_come_first_in_the_mapping():

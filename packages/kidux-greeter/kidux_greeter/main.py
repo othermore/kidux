@@ -89,7 +89,7 @@ def build(arguments: argparse.Namespace):
             window.add_css_class("kidux-roomy")
         screen = view_module.View(window, flow, lock=bool(arguments.lock),
                                   on_exit=finished)
-        daemon.subscribe(screen.attention, screen.children_changed)
+        daemon.subscribe(screen.attention, screen.children_changed, screen.going_to_sleep)
         # Something to draw from the first frame, while the daemon is asked
         # what the first screen is.
         window.set_content(view_module.spinner())

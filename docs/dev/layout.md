@@ -100,7 +100,8 @@ Nothing a person types is on the `PATH`.
 starts it through systemd, and its status file is
 `/run/kidux/update.status`, in the daemon's runtime directory.
 `kidux-files.service` exists only while the adult's files are open, and
-its view of the children's folders is `/run/kidux-files`, in its own mount
+its view of the children's folders is `/run/<Children>`, the word in the
+machine's language (`/run/Niños`), in its own mount
 namespace (daemon.md section 17).
 
 ### Configuration our packages install

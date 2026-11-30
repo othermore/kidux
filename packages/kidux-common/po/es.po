@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 16:22+0100\n"
+"POT-Creation-Date: 2026-11-29 17:09+0100\n"
 "PO-Revision-Date: 2026-10-03 18:28+0200\n"
 "Last-Translator: Antonio Morales Garcia <info@kidux.org>\n"
 "Language-Team: Spanish\n"
@@ -27,7 +27,6 @@ msgstr ""
 "módulo."
 
 #: packages/kidux-common/kidux/drives.py:17
-#: packages/kidux-daemon/kiduxd/files.py:52
 msgid "USB sticks and cards"
 msgstr "Memorias USB y tarjetas"
 
@@ -44,12 +43,15 @@ msgstr "Ya puedes sacar «{name}»."
 #, python-brace-format
 msgid ""
 "«{name}» is still being used. Close its files in your modules and try again."
-msgstr "«{name}» todavía se está usando. Cierra sus archivos en los módulos y prueba otra vez."
+msgstr ""
+"«{name}» todavía se está usando. Cierra sus archivos en los módulos y prueba "
+"otra vez."
 
 #: packages/kidux-common/kidux/drives.py:25
 #, python-brace-format
 msgid "«{name}» is still being used. Close the files and try again."
-msgstr "«{name}» todavía se está usando. Cierra los archivos y prueba otra vez."
+msgstr ""
+"«{name}» todavía se está usando. Cierra los archivos y prueba otra vez."
 
 #: packages/kidux-common/kidux/drives.py:27
 #, python-brace-format
@@ -216,7 +218,12 @@ msgid "The computer is being updated. Wait a moment and try again."
 msgstr ""
 "El ordenador se está actualizando. Espera un momento y vuelve a intentarlo."
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1854
+#: packages/kidux-daemon/kiduxd/files.py:48
+#: packages/kidux-greeter/kidux_greeter/words.py:75
+msgid "Children"
+msgstr "Niños"
+
+#: packages/kidux-greeter/kidux_greeter/view.py:1867
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -416,10 +423,6 @@ msgstr "Inglés (EE. UU.)"
 #: packages/kidux-greeter/kidux_greeter/words.py:71
 msgid "English (UK)"
 msgstr "Inglés (Reino Unido)"
-
-#: packages/kidux-greeter/kidux_greeter/words.py:75
-msgid "Children"
-msgstr "Niños"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:76
 msgid "Modules"
@@ -1115,36 +1118,31 @@ msgstr ""
 "desde ellas: una partida guardada, un dibujo, un proyecto. También puedes "
 "borrar lo que ya no haga falta."
 
-#: packages/kidux-greeter/kidux_greeter/words.py:305
-#, python-brace-format
-msgid "Connected now: {names}."
-msgstr "Conectado ahora: {names}."
-
-#: packages/kidux-greeter/kidux_greeter/words.py:306
+#: packages/kidux-greeter/kidux_greeter/words.py:304
 msgid "No USB stick or card is connected."
 msgstr "No hay ninguna memoria USB ni tarjeta conectada."
 
-#: packages/kidux-greeter/kidux_greeter/words.py:307
+#: packages/kidux-greeter/kidux_greeter/words.py:305
 msgid "What is deleted here cannot be recovered."
 msgstr "Lo que se borra aquí no se puede recuperar."
 
-#: packages/kidux-greeter/kidux_greeter/words.py:308
+#: packages/kidux-greeter/kidux_greeter/words.py:306
 msgid "Open the files"
 msgstr "Abrir los archivos"
 
-#: packages/kidux-greeter/kidux_greeter/words.py:309
+#: packages/kidux-greeter/kidux_greeter/words.py:307
 msgid "The files are open. Close their window to come back here."
 msgstr "Los archivos están abiertos. Cierra su ventana para volver aquí."
 
-#: packages/kidux-greeter/kidux_greeter/words.py:310
+#: packages/kidux-greeter/kidux_greeter/words.py:308
 msgid "Close the files"
 msgstr "Cerrar los archivos"
 
-#: packages/kidux-greeter/kidux_greeter/words.py:313
+#: packages/kidux-greeter/kidux_greeter/words.py:311
 msgid "Text console"
 msgstr "Consola de texto"
 
-#: packages/kidux-greeter/kidux_greeter/words.py:315
+#: packages/kidux-greeter/kidux_greeter/words.py:313
 msgid ""
 "For repairs, by someone who knows Linux. It asks for the user name and "
 "password of the administrator, the account created when Kidux was installed, "
@@ -1154,7 +1152,7 @@ msgstr ""
 "contraseña del administrador, la cuenta creada al instalar Kidux, no la "
 "contraseña de adulto. Escribe exit para volver."
 
-#: packages/kidux-greeter/kidux_greeter/words.py:318
+#: packages/kidux-greeter/kidux_greeter/words.py:316
 msgid "Open"
 msgstr "Abrir"
 
@@ -1269,6 +1267,10 @@ msgid ""
 msgstr ""
 "Para abrir uno de sus archivos, o guardar uno ahí, usa Abrir o Guardar en un "
 "módulo y elige «{name}»."
+
+#, python-brace-format
+#~ msgid "Connected now: {names}."
+#~ msgstr "Conectado ahora: {names}."
 
 #, python-brace-format
 #~ msgid "First: {modules}"

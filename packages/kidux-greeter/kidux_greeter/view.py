@@ -23,6 +23,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from kidux import avatars, i18n, paths, scroll, vocabulary  # noqa: E402
+from kidux import drives as kidux_drives  # noqa: E402
 from kidux import screen as kidux_screen  # noqa: E402
 from kidux.corner import CSS as CORNER_CSS, Corner  # noqa: E402
 
@@ -72,6 +73,9 @@ FOCUS_MARGIN = 24
 #: kept is taken as it is (keep_place), in milliseconds.
 SETTLE_MS = 200
 AVATAR_SIZE_SMALL = 96
+#: How tall the Files page's drives may stand before they scroll: three
+#: rows, so that the page fits 1280x800 with any number plugged in.
+DRIVE_ROWS_HEIGHT = 210
 
 CSS = """
 window.kidux {
@@ -142,6 +146,7 @@ window.kidux .kidux-adult entry, window.kidux .kidux-adult passwordentry {
 window.kidux .kidux-adult .kidux-title { font-size: 24px; }
 window.kidux .kidux-adult .kidux-notice { font-size: 16px; padding: 6px 14px; }
 window.kidux .kidux-field-label { color: #7a6a60; }
+window.kidux .kidux-drive-name { font-size: 20px; font-weight: bold; }
 window.kidux .kidux-module-name { font-weight: bold; }
 window.kidux .kidux-module-suits { font-size: smaller; }
 window.kidux .kidux-version { font-size: 13px; color: #7a6a60; }
@@ -453,6 +458,14 @@ class View:
         """The power button, with nobody signed in."""
         if not self._lock and not getattr(self._flow, "session_started", False):
             self.run("attention", owner="")
+
+    def going_to_sleep(self) -> None:
+        """The computer is about to sleep: a panel open closes, as one left
+        alone does, so that whoever opens the lid does not find it; the
+        daemon has taken its token and closed the adult's files (power.md
+        section 5)."""
+        if self._screen is not None and self._screen.owner == "panel":
+            self.run("idle")
 
     def children_changed(self) -> None:
         if self._lock:
@@ -2156,31 +2169,54 @@ class View:
         return box
 
     def _draw_panel_files(self, screen, page, middle, bottom):
-        """The Files page (D127): what the files are for, the drives
-        plugged in now, which a drive plugged in or pulled out redraws,
-        that a delete is for good, and *Open the files*."""
+        """The Files page (D127): what the files are for; the drives plugged
+        in now, each with *Take out* (D129), which a drive plugged in,
+        pulled out or taken out redraws, and what *Take out* last said; that
+        a delete is for good; and *Open the files*."""
         self._adult(page)
         self._tab_bar(page, bottom, "files")
         middle.append(self._title(words.FILES))
-        for said, css in ((self._(words.FILES_EXPLAINED), None),
-                          (self._connected(screen.data.get("drives") or []), None),
-                          (self._(words.FILES_FOR_GOOD), "kidux-field-label")):
-            label = Gtk.Label(label=said, wrap=True, max_width_chars=60,
-                              justify=Gtk.Justification.CENTER)
-            if css:
-                label.add_css_class(css)
-            middle.append(label)
+        said = screen.data.get("said")
+        if said:
+            notice = Gtk.Label(label=self._(said["word"]).format(name=said["name"]), wrap=True,
+                               max_width_chars=60, justify=Gtk.Justification.CENTER)
+            notice.add_css_class("kidux-notice")
+            middle.append(notice)
+        middle.append(Gtk.Label(label=self._(words.FILES_EXPLAINED), wrap=True,
+                                max_width_chars=60, justify=Gtk.Justification.CENTER))
+        middle.append(self._drive_rows(screen.data.get("drives") or []))
+        for_good = Gtk.Label(label=self._(words.FILES_FOR_GOOD), wrap=True, max_width_chars=60,
+                             justify=Gtk.Justification.CENTER)
+        for_good.add_css_class("kidux-field-label")
+        middle.append(for_good)
         opening = self._button(words.OPEN_FILES, self._ask("open_files"), suggested=True)
         opening.set_halign(Gtk.Align.CENTER)
         middle.append(opening)
         self._focus = opening
         self._watch_mounts()
 
-    def _connected(self, drives: list) -> str:
-        """The drives plugged in, in a sentence, or that there are none."""
-        if not drives:
-            return self._(words.FILES_NO_DRIVE)
-        return self._(words.FILES_CONNECTED).format(names=", ".join(f"«{d}»" for d in drives))
+    def _drive_rows(self, names: list) -> Gtk.Widget:
+        """A row for each drive plugged in, its name and *Take out*, in a
+        room that scrolls past three so that the page fits 1280x800; or
+        that there is none."""
+        if not names:
+            return Gtk.Label(label=self._(words.FILES_NO_DRIVE), wrap=True, max_width_chars=60,
+                             justify=Gtk.Justification.CENTER)
+        rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        for name in names:
+            row = Gtk.Box(spacing=16)
+            label = Gtk.Label(label=name, xalign=0, hexpand=True, max_width_chars=30,
+                              ellipsize=Pango.EllipsizeMode.END)
+            label.add_css_class("kidux-drive-name")
+            row.append(label)
+            row.append(self._button(kidux_drives.TAKE_OUT, self._ask("take_out", name)))
+            rows.append(row)
+        room = scroll.scroller(rows, horizontal=False, expand=False)
+        room.set_propagate_natural_height(True)
+        room.set_max_content_height(DRIVE_ROWS_HEIGHT)
+        room.set_size_request(520, -1)
+        room.set_halign(Gtk.Align.CENTER)
+        return room
 
     def _watch_mounts(self) -> None:
         """A drive plugged in or pulled out redraws the Files page, once

@@ -12,7 +12,9 @@ when any of these happens (D6, D26):
   left open in a living room is open to whoever walks past, unless it is
   held: an adult's tool opened with it is open (tools.py), which closes
   for being left alone itself;
-- the same connection unlocks again: one token per connection.
+- the same connection unlocks again: one token per connection;
+- the computer is about to sleep: whoever opens the lid finds no panel
+  unlocked (power.md section 5).
 """
 
 import secrets
@@ -97,6 +99,12 @@ class Tokens:
     def revoke_name(self, unique_name: str) -> bool:
         """The connection left the bus. True if it held a token."""
         return self._by_name.pop(unique_name, None) is not None
+
+    def revoke_all(self) -> list[int]:
+        """Every token dies, held or not; the uids they belonged to."""
+        uids = [token.uid for token in self._by_name.values()]
+        self._by_name.clear()
+        return uids
 
     def expire(self) -> list[int]:
         """Drop every token idle for too long; return the uids they belonged to."""

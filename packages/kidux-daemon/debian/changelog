@@ -9,6 +9,11 @@ kidux-daemon (0.3.41) trixie; urgency=medium
   * A child or the adult can take a USB stick or a card out: the daemon
     writes it out and unmounts it, and says so when a program still uses
     it, leaving it as it was.
+  * Before the computer sleeps, the adult's files or text console close
+    and the adult panel locks, so that they are not there when the lid
+    opens. The children's files open in a folder named Children in the
+    computer's language, and the file manager can reach nothing of the
+    sign-in screen's but its display.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
 

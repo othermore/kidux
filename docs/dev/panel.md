@@ -245,11 +245,21 @@ have logged out.*
 file manager the panel opens over itself (daemon.md section 17). The page
 says what it is for, *See each child's files, and copy them to or from a
 USB stick or a memory card: a saved game, a drawing, a project. You can
-also delete what is no longer wanted.*; which drives are plugged in now,
-*Connected now: «KIDUX».* or *No USB stick or card is connected.*, read
-from the mount table (`kidux.drives`) and drawn again when GIO's own
-monitor says a drive came or went; *What is deleted here cannot be
+also delete what is no longer wanted.*; the drives plugged in now, a row
+for each with its name and *Take out* (D129), or *No USB stick or card is
+connected.*, read from the mount table (`kidux.drives`) and drawn again
+when GIO's own monitor says a drive came or went; past three rows they
+scroll, so that the page fits 1280x800; *What is deleted here cannot be
 recovered.*; and *Open the files*, which has the focus.
+
+*Take out* calls `Drives1.TakeOut` (daemon.md section 18), which needs no
+token, and the page says at its top *You can take «KIDUX» out now.*,
+or, when a program holds a file of the drive, which here is the file
+manager, *«KIDUX» is still being used. Close the files and try again.*,
+the drive staying in its row; any other answer is *Something went wrong.
+Try again, or turn the computer off.*
+What it said stays while the mount table changes, as it does when the
+drive is unmounted, and goes when the page is left.
 
 *Open the files* calls `Tools1.OpenFiles` with the token and the screen's
 own `WAYLAND_DISPLAY`, and the panel shows a screen of its own under the
@@ -450,8 +460,8 @@ The update calls, `System1.CheckUpdates`, `ApplyUpdates` and `UpdateState`,
 are designed in daemon.md section 13, the module calls,
 `Modules1.Available`, `Install` and `Remove`, in section 9, and the network
 calls, `Network1.GetNetwork`, `Check`, `ConnectWifi` and `ForgetWifi`, in
-section 16, and the adult's tools', `Tools1.OpenFiles`, `Close`, `State`
-and `LastClosed`, in section 17.
+section 16, the adult's tools', `Tools1.OpenFiles`, `Close`, `State`
+and `LastClosed`, in section 17, and `Drives1.TakeOut` in section 18.
 `kidux.client.Client` has a method for every call.
 
 ## 6. What stays out
@@ -481,7 +491,9 @@ and `LastClosed`, in section 17.
   place and joined, one too short marked without asking the daemon, a
   wrong one asked again, another failure with NetworkManager's sentence,
   Forget asking once, a busy network, a lost token closing the panel.
-- The Files page, against a fake daemon: the drives plugged in, the files
+- The Files page, against a fake daemon: the drives plugged in, *Take
+  out* and each of its answers, what it said kept while the drives change
+  and forgotten when the page is left, the files
   opened on the screen's own display, the screen under them asking until
   they close, back to the page when their window or *Close the files*
   closed them, the panel closed when what closed them took the token, and

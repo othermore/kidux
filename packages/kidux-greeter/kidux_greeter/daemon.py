@@ -100,6 +100,7 @@ class Daemon(Protocol):
     def close_tool(self, reason: str) -> None: ...
     def tool_state(self) -> str: ...
     def last_closed(self) -> tuple[str, str]: ...
+    def take_out_drive(self, name: str) -> None: ...
 
 
 class SystemDaemon:
@@ -273,6 +274,9 @@ class SystemDaemon:
     def last_closed(self):
         return self._manage("last_closed")
 
+    def take_out_drive(self, name):
+        self._manage("take_out_drive", name)
+
     def shutdown(self):
         self._client.shutdown()
 
@@ -281,9 +285,10 @@ class SystemDaemon:
 
     # --- signals -------------------------------------------------------------
 
-    def subscribe(self, on_attention, on_children_changed) -> bool:
+    def subscribe(self, on_attention, on_children_changed, on_sleep=None) -> bool:
         """Call back when the power button is pressed with nobody signed in
-        (D16), and when a child is added, changed or removed.
+        (D16), when a child is added, changed or removed, and, from logind,
+        when the computer is about to sleep (power.md section 5).
 
         The callbacks run on the main loop of the thread that subscribed.
         False if the bus cannot be reached, in which case the screen works on
@@ -302,4 +307,12 @@ class SystemDaemon:
                 Gio.DBusSignalFlags.NONE,
                 lambda *_args, callback=callback: callback(),
             )
+        if on_sleep is not None:
+            def prepare(_connection, _sender, _path, _interface, _name, parameters):
+                if parameters.unpack()[0]:
+                    on_sleep()
+
+            connection.signal_subscribe(
+                "org.freedesktop.login1", "org.freedesktop.login1.Manager", "PrepareForSleep",
+                "/org/freedesktop/login1", None, Gio.DBusSignalFlags.NONE, prepare)
         return True

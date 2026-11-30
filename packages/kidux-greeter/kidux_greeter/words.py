@@ -301,8 +301,6 @@ FILES = N_("Files")
 FILES_EXPLAINED = N_(
     "See each child's files, and copy them to or from a USB stick or a memory card: a "
     "saved game, a drawing, a project. You can also delete what is no longer wanted.")
-#: {names}: the drives plugged in, each between «».
-FILES_CONNECTED = N_("Connected now: {names}.")
 FILES_NO_DRIVE = N_("No USB stick or card is connected.")
 FILES_FOR_GOOD = N_("What is deleted here cannot be recovered.")
 OPEN_FILES = N_("Open the files")

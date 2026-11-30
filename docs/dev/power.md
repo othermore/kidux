@@ -109,9 +109,14 @@ there.
 Closing the lid must never be a way out of a time limit (D67). The daemon
 holds a delay inhibitor on sleep (`kiduxd.logind.SleepGuard`); when logind
 signals `PrepareForSleep(true)`, for the lid, idleness, a key or anything
-else, it locks every unlocked child's session with reason `sleep`, the
-lock of daemon.md section 10, and lets the inhibitor go, and takes a new
-one at `PrepareForSleep(false)`. `kidux-session`'s logind drop-in sets
+else, it closes the adult's tool that is open, the files or the text
+console, as `locked`, and lets every adult's token die (audited `panel
+locked`, reason `sleep`), so that neither the files nor the panel are
+there for whoever opens the lid; it locks every unlocked child's session
+with reason `sleep`, the lock of daemon.md section 10; and it lets the
+inhibitor go, and takes a new one at `PrepareForSleep(false)`. The trusted
+screens hear `PrepareForSleep(true)` too, and a panel on screen closes as
+one left alone does. `kidux-session`'s logind drop-in sets
 `InhibitDelayMaxSec=15`, as long as a lock can take: the lock screen's
 start and the switch to it. A locked session is not counted, so nothing is
 spent while the computer sleeps; the launcher's own lock for the lid

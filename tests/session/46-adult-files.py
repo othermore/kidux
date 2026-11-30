@@ -6,13 +6,18 @@ opens the file manager over the panel, in its unit, as the trusted
 screens' user with no capability, in a namespace of its own where /home
 holds nothing and the children's folders are a view in which they are its
 own: a file it makes in Leo's folder is Leo's on the disk, and one it
-copies from Leo's to Marta's is Marta's. Its walls leave it no network, no
-system bus and no other process to see. With the keyboard the adult
+copies from Leo's to Marta's is Marta's; the view is a folder named
+*Children* in the machine's language, which the window's title says. Its
+walls leave it no network, no system bus, a process namespace of its own,
+and in the trusted screens' user's runtime directory the display's socket
+alone: not their session bus, not their systemd. With the keyboard the adult
 copies the saved game from the stick into Nora's folder, where it is
 Nora's. Closed, the file manager ends its unit, and the panel is back on
 its Files page. Left alone for the panel's minute, the file manager and
 the panel close. Opened by a client of the daemon's, as the panel does,
-it closes when that client leaves the bus.
+it closes when that client leaves the bus. On the Files page, *Take out*
+beside the stick, with the keyboard, says it is in use while a program
+holds a file of it, which stays, and then takes it out (D129).
 """
 
 import subprocess
@@ -65,6 +70,10 @@ loop.run()
 """
 CLIENT_PATH = "/usr/local/lib/kidux-tests/open-files.py"
 UNIT = "kidux-tests-open-files"
+#: A program that holds a file of the stick open.
+HOLDER = "kidux-tests-holder"
+#: The view's folder, by the machine's language.
+CHILDREN = {"es": "Niños", "en": "Children"}
 
 
 def stick() -> Path:
@@ -117,6 +126,18 @@ def open_the_files(machine: Machine) -> bool:
     return opened
 
 
+def taken_out(outcome: str) -> int:
+    """How many times the audit trail says a drive was taken out, with
+    `outcome`."""
+    return int(root("grep -c '\"action\": \"drive taken out\".*\"outcome\": "
+                    f"\"{outcome}\"' /home/.kidux/state/audit.log || true").stdout.strip() or 0)
+
+
+def language() -> str:
+    """The machine's language, as the panel has it: `es_ES.UTF-8`."""
+    return root(f"{AS} get-config default_language").stdout.strip().strip('"')
+
+
 def client_said(text: str) -> bool:
     return text in root(f"journalctl -u {UNIT} -o cat --no-pager").stdout
 
@@ -143,11 +164,15 @@ def run(machine: Machine) -> None:
            pid != "" and "Uid:\t" + root("id -u _greetd").stdout.strip() in status
            and "CapEff:\t0000000000000000" in status and "CapBnd:\t0000000000000000" in status
            and "NoNewPrivs:\t1" in status, status)
-    folders = inside("ls /run/kidux-files").split()
-    report("its view holds a folder for each child, by name", folders == ["Leo", "Marta", "Nora"],
-           folders)
-    inside("echo from the adult > /run/kidux-files/Leo/from-the-adult.txt && "
-           "cp /run/kidux-files/Leo/from-the-adult.txt /run/kidux-files/Marta/")
+    name = root("systemctl show -P RuntimeDirectory kidux-files").stdout.strip()
+    view = f"/run/{name}"
+    folders = inside(f"ls '{view}'").splitlines()
+    report("its view, a folder named Children in the machine's language, holds a folder for "
+           "each child, by name, which the file manager's title says",
+           name == CHILDREN[language()[:2]] and folders == ["Leo", "Marta", "Nora"],
+           f"{name}: {folders}")
+    inside(f"echo from the adult > '{view}/Leo/from-the-adult.txt' && "
+           f"cp '{view}/Leo/from-the-adult.txt' '{view}/Marta/'")
     owners = root(f"stat -c %U /home/{CHILD}/from-the-adult.txt /home/marta/from-the-adult.txt"
                   ).stdout.split()
     report("a file it makes in Leo's folder is Leo's, and its copy in Marta's is Marta's",
@@ -165,11 +190,30 @@ def run(machine: Machine) -> None:
     report("and no network, no system bus, few processes to see, a system it cannot write, "
            "and the stick it can", lines[:1] == ["lo"] and "bus" not in lines
            and int(lines[1]) < 20 and "Read-only" in walls and "drive-writable" in walls, walls)
+    settings = inside("cat /tmp/home/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml")
+    report("the stick is hidden from its Devices, whose eject cannot work, the drives' "
+           "bookmark being the way to it",
+           '<property name="hidden-devices" type="array">' in settings
+           and '<value type="string" value="KIDUX"/>' in settings, settings)
+    uid = root("id -u _greetd").stdout.strip()
+    runtime = inside(f"ls -A /run/user/{uid}").split()
+    first = inside("cat /proc/1/comm").strip()
+    report("in its runtime directory the display's socket alone, no session bus and no "
+           "systemd, and its processes in a namespace of their own",
+           runtime == ["wayland-0"] and first not in ("", "systemd")
+           and inside("readlink /proc/self/ns/pid") != root("readlink /proc/1/ns/pid").stdout,
+           f"{runtime} {first} " + root(f"ls -A /run/user/{uid}").stdout)
 
-    # With the keyboard: to the side pane, its last place, the stick, which
-    # opens in the list; every file on it copied; back to the side pane, and
-    # down from its top past Places to Leo, Marta and Nora; pasted there.
+    # With the keyboard: to the side pane, its last place, the bookmark of
+    # the drives, which opens /media in the list (the stick itself is hidden
+    # from Devices); out to the toolbar and back to the list, its first
+    # folder, the stick, opened; every file on it copied; back to the side
+    # pane, and down from its top past Places to Leo, Marta and Nora;
+    # pasted there.
     for key in ("shift-tab", "end", "ret"):
+        machine.key(key)
+    time.sleep(1)
+    for key in ("tab", "shift-tab", "home", "ret"):
         machine.key(key)
     time.sleep(1)
     for key in ("ctrl-a", "ctrl-c", "shift-tab", "home", "down", "down", "down", "ret"):
@@ -216,6 +260,31 @@ def run(machine: Machine) -> None:
            wait(lambda: client_said("opened") and running(), 30, 0.5))
     root(f"systemctl stop {UNIT}")
     report("they close when the client leaves the bus", wait(lambda: not running(), 15))
+
+    # Take out, beside the stick on the Files page: from Open the files,
+    # which has the focus, back to the last row's button.
+    root(f"systemctl stop {HOLDER} 2>/dev/null; systemctl reset-failed {HOLDER} 2>/dev/null")
+    root(f"systemd-run --quiet --unit={HOLDER} sh -c 'exec sleep 300 < /media/KIDUX/partida.txt'")
+    report("the adult opens the panel's Files page again", open_panel(machine)
+           and to_the_files_page(machine), greeter_log())
+    busy = taken_out("busy")
+    again = machine.mark()
+    machine.key("shift-tab")
+    machine.key("ret")
+    report("Take out beside a stick a program holds a file of says it is in use, and the stick "
+           "stays", wait(lambda: taken_out("busy") > busy, 20)
+           and machine.shown("panel_files", again, 10)
+           and root("findmnt /media/KIDUX").returncode == 0, greeter_log())
+    machine.screenshot("panel-files-in-use")
+    root(f"systemctl stop {HOLDER}")
+    done = taken_out("ok")
+    again = machine.mark()
+    machine.key("shift-tab")
+    machine.key("ret")
+    report("let go, Take out takes it out", wait(lambda: taken_out("ok") > done, 20)
+           and machine.shown("panel_files", again, 10)
+           and root("findmnt /media/KIDUX").returncode != 0, greeter_log())
+    machine.key("esc")
 
     machine.unplug("files")
     image.unlink(missing_ok=True)

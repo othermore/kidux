@@ -5,16 +5,20 @@ and the drives (D127; daemon.md section 17).
 transient unit `Tools1.OpenFiles` starts, in a mount namespace of its own
 (`PrivateMounts=yes`), so that drives plugged in later still appear in it:
 
-1. a tmpfs at /run/kidux-files with a folder for each child, named as a
-   person reads the child's name, on which the child's home is mounted with
-   the child's uid and gid mapped to the trusted screens' user's
-   (`X-mount.idmap`, the child's ids first: files-plan.md, section 1);
+1. a tmpfs at /run/<Children>, the unit's runtime directory, named in the
+   machine's language so that the file manager's title and path say it,
+   with a folder for each child, named as a person reads the child's name,
+   on which the child's home is mounted with the child's uid and gid
+   mapped to the trusted screens' user's (`X-mount.idmap`, the child's ids
+   first: files-plan.md, section 1);
 2. a tmpfs over /home, so that /home/.kidux, the administrator's home and a
    child's home under its real owner are not there, and the drives already
    plugged in writable again in a system the unit makes read-only;
 3. a home for the program in the unit's own /tmp, with its bookmarks, every
    child's folder and /media, and its settings: no thumbnails, no volume
-   management, the home and the whole system hidden from its side pane;
+   management, the home and the whole system hidden from its side pane,
+   and so is each drive plugged in now under *Devices*, whose eject
+   cannot work here (a drive plugged in later is not);
 4. tmpfs over what the file manager would offer and must not: the programs
    of *Open with* (`/usr/share/applications`), its plugins, whose custom
    actions bring *Open Terminal Here*, and *Send to*'s programs;
@@ -30,16 +34,18 @@ its own: a file it puts in a child's folder is that child's on the disk.
 
 import grp
 import os
+import shlex
 import pwd
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-from kidux import i18n, paths
+from kidux import drives as kidux_drives, i18n, paths
 
-#: Where the view is, the unit's runtime directory.
-VIEW = Path("/run/kidux-files")
+#: The view's folder, the unit's runtime directory under /run, as a person
+#: reads it in the machine's language.
+CHILDREN = i18n.N_("Children")
 #: The program's home and runtime directory, in the unit's own /tmp.
 HOME = Path("/tmp/home")
 RUNTIME = Path("/tmp/runtime")
@@ -49,8 +55,20 @@ LABWC = Path("/usr/share/kidux/labwc/files")
 HIDDEN = ("/usr/share/applications", "/usr/share/Thunar/sendto")
 PLUGINS = "/usr/lib/*/thunarx-3"
 #: The bookmark of every drive's folder.
-DRIVES = i18n.N_("USB sticks and cards")
+DRIVES = kidux_drives.DRIVES
 NAME_LENGTH = 40
+
+
+def view_name(language: str) -> str:
+    """The view's folder under /run: *Children* in `language`, as a folder
+    may be named, or `Children` when nothing is left."""
+    said = i18n.translations(language).gettext(CHILDREN)
+    kept = "".join(c for c in said if c != "/" and ord(c) >= 32 and c != "\x7f")
+    return kept.strip().lstrip(".").strip()[:NAME_LENGTH] or "Children"
+
+
+def view_of(language: str) -> Path:
+    return Path("/run") / view_name(language)
 
 
 def folder_names(children: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -86,16 +104,25 @@ def bookmarks(view: Path, folders: list[str], drives: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def thunar_settings(home: Path) -> str:
+def thunar_settings(home: Path, drives: list[str] = ()) -> str:
     """Thunar's settings, as xfconfd reads them: the home and the whole
     system hidden from its side pane, which is wide enough for the drives'
-    bookmark, no thumbnails, no volume management."""
+    bookmark, and each of `drives` hidden from its *Devices*, whose eject
+    cannot work behind the unit's walls: Thunar knows a mount with no
+    volume by its name, the folder's under /media (files-plan.md, F8);
+    no thumbnails, no volume management."""
+    from xml.sax.saxutils import quoteattr
+
+    hidden = "".join(f'    <value type="string" value={quoteattr(name)}/>\n' for name in drives)
+    devices = ('  <property name="hidden-devices" type="array">\n' + hidden + '  </property>\n'
+               if drives else '')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<channel name="thunar" version="1.0">\n'
             '  <property name="hidden-bookmarks" type="array">\n'
             '    <value type="string" value="file:///"/>\n'
-            f'    <value type="string" value="{uri(home)}"/>\n'
+            f'    <value type="string" value={quoteattr(uri(home))}/>\n'
             '  </property>\n'
+            + devices +
             '  <property name="misc-thumbnail-mode" type="string" '
             'value="THUNAR_THUMBNAIL_MODE_NEVER"/>\n'
             '  <property name="misc-volume-management" type="bool" value="false"/>\n'
@@ -141,8 +168,9 @@ def main(args: list[str]) -> int:
         return 2
     greeter = pwd.getpwnam(paths.GREETER_USER)
     uid, gid = greeter.pw_uid, greeter.pw_gid
+    view = view_of(language)
 
-    run("mount", "-t", "tmpfs", "-o", "mode=0755,size=1m", "kidux-files", str(VIEW))
+    run("mount", "-t", "tmpfs", "-o", "mode=0755,size=1m", "kidux-files", str(view))
     folders = []
     for username, folder in folder_names(children):
         try:
@@ -152,18 +180,19 @@ def main(args: list[str]) -> int:
         home = Path(child.pw_dir)
         if not home.is_dir():
             continue
-        (VIEW / folder).mkdir()
+        (view / folder).mkdir()
         if run("mount", "--bind", "-o", idmap(child.pw_uid, child.pw_gid, uid, gid),
-               str(home), str(VIEW / folder)):
+               str(home), str(view / folder)):
             folders.append(folder)
             say(f"{username}'s folder is {folder}")
         else:
-            (VIEW / folder).rmdir()
+            (view / folder).rmdir()
     run("mount", "-t", "tmpfs", "-o", "mode=0755,size=1m", "kidux-files-home", "/home")
     # The unit's system is read-only, the drives mounted before it started
     # with it; a drive plugged in later comes as it was mounted.
     from kidux import drives
-    for name in drives.connected():
+    plugged = drives.connected()
+    for name in plugged:
         run("mount", "-o", "remount,bind,rw", f"{drives.MEDIA}/{name}")
 
     words = i18n.translations(language)
@@ -172,9 +201,9 @@ def main(args: list[str]) -> int:
                       RUNTIME):
         directory.mkdir(parents=True, exist_ok=True)
     (HOME / ".config" / "gtk-3.0" / "bookmarks").write_text(
-        bookmarks(VIEW, folders, words.gettext(DRIVES)))
+        bookmarks(view, folders, words.gettext(DRIVES)))
     (HOME / ".config" / "xfce4" / "xfconf" / "xfce-perchannel-xml" / "thunar.xml").write_text(
-        thunar_settings(HOME))
+        thunar_settings(HOME, plugged))
     for path in (HOME, *HOME.rglob("*"), RUNTIME):
         os.chown(path, uid, gid)
     RUNTIME.chmod(0o700)
@@ -201,7 +230,7 @@ def main(args: list[str]) -> int:
                "--inh-caps=-all", "--bounding-set=-all", "--no-new-privs",
                "env", "-i", *(f"{key}={value}" for key, value in environment.items()),
                "dbus-run-session", "--",
-               "labwc", "-C", str(LABWC), "-S", f"thunar {VIEW}"]
+               "labwc", "-C", str(LABWC), "-S", f"thunar {shlex.quote(str(view))}"]
     say(f"the files open for {', '.join(folders) or 'no child'}, in {language}")
     os.execvp(command[0], command)
     return 1
