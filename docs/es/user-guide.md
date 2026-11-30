@@ -567,6 +567,21 @@ los módulos con la sesión, así que conviene guardar antes.
 
 ![Salir pregunta antes](../images/es/log-out.png)
 
+Una memoria USB o la tarjeta de una cámara conectada al ordenador está
+lista en unos segundos, lo esté usando quien lo esté usando. Un aviso le
+dice al niño su nombre. Sus archivos están en las ventanas **Abrir** y
+**Guardar** de todos los módulos, con el nombre de la memoria, para todos
+los niños: una partida guardada en otro ordenador se abre desde ahí, y un
+dibujo guardado ahí se va a casa en la memoria. En Kig, Kalzium y Step
+está en **media** y luego el nombre de la memoria. No hay que pulsar nada
+antes de sacarla: cuando el módulo ha terminado de guardar, la memoria se
+puede quitar sin más. Nada de lo que hay en una memoria se ejecuta como
+un programa en el ordenador.
+
+![Una memoria conectada: el aviso que lo dice](../images/es/drive-connected.png)
+
+![La ventana Guardar de un módulo, con las memorias en su lateral](../images/es/drive-save-window.png)
+
 ### Cuando el tiempo está a punto de acabarse
 
 Diez, cinco y un minuto antes de que se le acabe el tiempo, una burbuja
@@ -657,8 +672,8 @@ haya estado usando el ordenador. El botón de encendido siempre hace
 aparecer la pantalla de bloqueo, que es de Kidux. Así, la pantalla en la
 que escribes nunca es algo que haya dibujado un programa de un niño.
 
-El panel tiene cuatro páginas: **Niños**, **Módulos**, **Sistema** y
-**Red**. Cada página cabe en una sola pantalla, y todo se cambia en el
+El panel tiene cinco páginas: **Niños**, **Módulos**, **Archivos**,
+**Sistema** y **Red**. Cada página cabe en una sola pantalla, y todo se cambia en el
 sitio, sin ir de una pantalla a otra.
 
 Cuando una página tiene más de lo que cabe en la pantalla, con muchos
@@ -783,6 +798,26 @@ de su sesión, para que nada de lo que esté usando cambie mientras tanto.
 
 ![Módulos de aprendizaje para añadir](../images/es/panel-modules-available.png)
 
+### Archivos
+
+La página **Archivos** es para los archivos de cada niño y las memorias
+USB y tarjetas conectadas: copiar una partida guardada, un dibujo o un
+proyecto de una memoria a un niño, de un niño a una memoria o de un niño
+a otro, y borrar lo que ya no haga falta. Dice qué memorias hay
+conectadas ahora. **Abrir los archivos** abre un explorador de archivos
+encima del panel, con la carpeta de cada niño por su nombre y las
+memorias. Un archivo copiado en la carpeta de un niño es de ese niño,
+como si lo hubiera hecho él. Cierra su ventana para volver a la página.
+
+Lo que se borra ahí no se puede recuperar: no hay papelera. El explorador
+se cierra con el panel, solo tras los mismos minutos sin tocarlo, o con
+el botón de encendido del ordenador. No enseña nada del ordenador aparte
+de las carpetas de los niños y las memorias.
+
+![La página Archivos](../images/es/panel-files.png)
+
+![Las carpetas de los niños y una memoria](../images/es/adult-files.png)
+
 ### Sistema
 
 La página **Sistema** contiene, de arriba abajo:
@@ -862,6 +897,14 @@ salvo que sepas qué opción necesita tu ordenador: vacío es lo que Kidux
 hace por su cuenta.
 
 ![Avanzado: el puntero y las opciones de Chromium](../images/es/panel-system-advanced.png)
+
+**Consola de texto**, al final de la página, es para reparaciones, por
+alguien que sepa Linux. **Abrir** hace aparecer un inicio de sesión de
+texto en una pantalla propia y cierra el panel. Pide el nombre y la
+contraseña del administrador, la cuenta creada al instalar Kidux, no la
+contraseña de adulto. Escribe `exit` para volver. Un inicio de sesión que
+nadie contesta se va a los dos minutos, y el botón de encendido del
+ordenador siempre devuelve la pantalla de inicio.
 
 ### Suspensión
 
@@ -1452,8 +1495,13 @@ Alguien que conozca Debian puede entonces ver qué ha pasado.
 ### Un administrador necesita una consola de texto
 
 Kidux desactiva las consolas de texto, porque una pantalla de inicio de
-sesión en el ordenador de un niño es una puerta. Para recuperar una y
-hacer una reparación:
+sesión en el ordenador de un niño es una puerta. El panel de adulto abre
+una para el administrador: en la página **Sistema**, **Avanzado**, luego
+**Consola de texto** y **Abrir** (sección 8). Pide el nombre y la
+contraseña del propio administrador.
+
+En un ordenador en el que no se puede llegar al panel de adulto,
+recupera una desde el menú de arranque, para hacer una reparación:
 
 1. Llega al menú como arriba.
 2. Pulsa `e` sobre la entrada **Kidux**.

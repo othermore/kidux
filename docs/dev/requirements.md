@@ -42,6 +42,10 @@ and built so that any further language is a translation, not a development task.
 - A child can never reach anything their own account is not allowed to reach. The
   restriction is enforced by the system itself, not only by the launcher.
 - The child can power the machine off and on without help.
+- A USB stick, a USB disk or a memory card plugged in is there in every module's
+  *Open* and *Save* windows, for every child, within seconds, with nothing to press
+  before taking it out; nothing on it runs, and the computer's own disk is never
+  offered (D126).
 
 ### 3.3 Access control and time limits
 - Each child is in one of three modes, chosen by an adult: **unlimited**, a **daily
@@ -84,6 +88,13 @@ and built so that any further language is a translation, not a development task.
   a default that works on most machines and a plain explanation, so that
   whoever installs Kidux on their own computer can make it work there
   without touching a file.
+- The adult's files: every child's folders and the drives plugged in, in a file
+  manager opened from the panel, to copy a file between a drive and a child or
+  from one child to another, and to delete one; it reaches nothing else of the
+  computer, and closes with the panel (D127).
+- A text console for the administrator, opened from the panel, which asks for the
+  administrator's own name and password; the adult password alone opens no shell
+  (D128).
 - Closing the panel locks it again; it cannot be left open by accident.
 - (Future) configure web browsing restriction levels.
 - (Future) view each child's activity and progress per module.

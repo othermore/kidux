@@ -57,6 +57,7 @@ From the panel, an adult can:
 - Enable or disable windowed mode independently for each child.
 - Set idle timeout thresholds for automatically locking the screen and turning off the display to save energy.
 - Install and remove learning modules, and enable or disable each activity according to each child's maturity and interests.
+- Copy each child's files to or from a USB stick or a memory card, or from one child to another, and delete what is no longer wanted.
 
 ![A child, in the adult panel](docs/images/en/panel-children.png)
 

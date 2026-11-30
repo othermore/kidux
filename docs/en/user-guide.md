@@ -549,6 +549,20 @@ the session, so it is worth saving first.
 
 ![Log out asks first](../images/en/log-out.png)
 
+A USB stick or a camera's card plugged into the computer is ready in a
+few seconds, whoever is using it. A bubble tells the child its name. Its
+files are in the **Open** and **Save** windows of every module, under the
+stick's name, for every child: a saved game from another computer opens
+from there, and a drawing saved there goes home on the stick. In Kig,
+Kalzium and Step it is under **media**, then the stick's name. There is
+nothing to press before taking it out: once the module has finished
+saving, the stick can simply be pulled out. Nothing on a stick runs as a
+program on the computer.
+
+![A stick plugged in: the bubble that says so](../images/en/drive-connected.png)
+
+![A module's Save window, with the sticks in its side pane](../images/en/drive-save-window.png)
+
 ### When time is about to run out
 
 Ten, five and one minute before the child's time runs out, a bubble from
@@ -636,8 +650,8 @@ The power button always brings up the lock screen, which is Kidux's own.
 So the screen you then type on is never something a child's program has
 drawn.
 
-The panel has four pages: **Children**, **Modules**, **System** and
-**Network**. Each page fits on one screen, and everything is changed in
+The panel has five pages: **Children**, **Modules**, **Files**,
+**System** and **Network**. Each page fits on one screen, and everything is changed in
 place, without going from one screen to another.
 
 When a page holds more than the screen does, with many children or many
@@ -757,6 +771,26 @@ that nothing a child is using changes under them.
 
 ![Learning modules to add](../images/en/panel-modules-available.png)
 
+### Files
+
+The **Files** page is for each child's files and the USB sticks and cards
+plugged in: copying a saved game, a drawing or a project from a stick to
+a child, from a child to a stick or from one child to another, and
+deleting what is no longer wanted. It says which sticks are connected
+now. **Open the files** opens a file manager over the panel, with each
+child's folder by name and the sticks. A file copied into a child's
+folder is that child's, as if they had made it. Close its window to come
+back to the page.
+
+What is deleted there cannot be recovered: there is no wastebasket. The
+file manager closes with the panel, by itself after the same minutes
+without a touch, or with the computer's power button. It shows nothing
+of the computer but the children's folders and the sticks.
+
+![The Files page](../images/en/panel-files.png)
+
+![The children's folders and a stick](../images/en/adult-files.png)
+
 ### System
 
 The **System** page holds, from top to bottom:
@@ -830,6 +864,14 @@ them into the box. Leave the box empty unless you know which option your
 computer needs: empty is what Kidux does on its own.
 
 ![Advanced: the pointer and Chromium's options](../images/en/panel-system-advanced.png)
+
+**Text console**, at the end of the page, is for repairs by someone who
+knows Linux. **Open** brings up a text login on a screen of its own and
+closes the panel. It asks for the user name and password of the
+administrator, the account created when Kidux was installed, not the
+adult password. Type `exit` to come back. A login nobody answers goes
+away after two minutes, and the computer's power button always brings
+the sign-in screen back.
 
 ### Suspending the computer
 
@@ -1402,7 +1444,12 @@ who knows Debian can then look at what went wrong.
 ### An administrator needs a text login
 
 Kidux switches the text logins off, because a login prompt on a child's
-computer is a door. To get one back for a repair:
+computer is a door. The adult panel opens one for the administrator: on
+the **System** page, **Advanced**, then **Text console** and **Open**
+(section 8). It asks for the administrator's own name and password.
+
+On a computer whose adult panel cannot be reached, get one back from the
+boot menu, for a repair:
 
 1. Reach the menu as above.
 2. Press `e` on the **Kidux** entry.

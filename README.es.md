@@ -57,6 +57,7 @@ Desde el panel, un adulto puede:
 - Activar o desactivar el modo ventanas de forma individual para cada hijo.
 - Configurar tras cuántos minutos de inactividad se bloquea la sesión y tras cuántos se apaga la pantalla para ahorrar energía.
 - Instalar y desinstalar módulos de aprendizaje, y habilitar o deshabilitar cada uno según la edad y madurez de cada niño.
+- Copiar los archivos de cada niño a una memoria USB o una tarjeta, o desde ellas, o de un niño a otro, y borrar lo que ya no haga falta.
 
 ![Un niño, en el panel de adulto](docs/images/es/panel-children.png)
 

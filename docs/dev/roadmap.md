@@ -219,6 +219,13 @@ can. Each phase assumes what it builds on is reasonably stable.
       panel say when updates wait, and when one has been installed and
       needs a restart, without the adult having to look for them; the
       machine looks by itself.
+- [x] A USB stick or a card mounts itself for everyone, in every
+      module's Open and Save windows, and the child is told (files-plan.md,
+      D126).
+- [x] The adult's files: the children's folders and the drives in a file
+      manager opened from the panel (files-plan.md, D127).
+- [x] A text console for the administrator, opened from the panel
+      (files-plan.md, D128).
 - [ ] Tests on 3+ machines with different hardware (UEFI, BIOS, low RAM).
 - [ ] The user guide complete in both languages, with final screenshots.
 - [x] Public name and visual identity (`branding/`).

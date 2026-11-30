@@ -178,7 +178,10 @@ daemon never puts a child in `sudo`.
 **The Adult is a password, not an account.** It lives hashed in
 `/home/.kidux/adults.toml` and is verified by the daemon. There is no adult session,
 no adult desktop and no adult login; "Exit to desktop" is deliberately out of scope
-(D7).
+(D7). The adult's files are the trusted screens' user's, `_greetd`'s, over a view in
+which each child's folder is its own, never root's (D127); the text login the panel
+opens is the administrator's, with the administrator's own name and password (D128):
+the adult password alone is a key to neither root nor a shell.
 
 ### Login and sessions
 
@@ -261,7 +264,9 @@ Escape hatches closed, all shipped as packaged drop-ins in `kidux-session`:
 - Extra virtual terminals disabled (`NAutoVTs=0`, `ReserveVT=0`, and every
   `getty@tty*` conditional on `kidux.console` being on the kernel command line,
   which only the GRUB menu behind the recovery password can add);
-  `ctrl-alt-del.target` masked; `kernel.sysrq=0`.
+  `ctrl-alt-del.target` masked; `kernel.sysrq=0`. The one text login otherwise is
+  the administrator's, on terminal 9, which only the daemon starts, from the adult
+  panel (D128), and from which no key leads to another terminal.
 - `KillUserProcesses=yes`, so a child's processes cannot outlive their session, and
   `kernel.yama.ptrace_scope=2`, so one process of the child cannot read or control
   another. Both override a trixie default that is too permissive for us.
@@ -270,7 +275,12 @@ Escape hatches closed, all shipped as packaged drop-ins in `kidux-session`:
   lets an inactive session activate itself — is explicitly denied to `kidux-children`.
 - Child users: no `sudo`, shell `/usr/sbin/nologin`, `DenyGroups kidux-children` in
   sshd, and polkit denying everything except powering off, rebooting and mounting
-  removable media (needed for micro:bit).
+  removable media (needed for micro:bit). The system mounts a drive that can be
+  taken out for everyone, with nothing on it to run (D126); the computer's own disk
+  is never one of them.
+- The file manager is the adult's alone: its program is `root:_greetd`, `0750`, and a
+  folder asked for in a child's session opens nothing (D127). The adult's files run as
+  the trusted screens' user, never root, behind a unit's walls.
 - GRUB: a single unrestricted Kidux entry, menu hidden behind a one-second timeout,
   and a superuser password on every other entry and on the editor and shell (D25). The
   recovery password is generated at first boot and written to `/home/.kidux/adults.toml`
@@ -2196,3 +2206,62 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   `tests/project/docs.sh` holds the four pages to it, in both languages.
   This overturns that part of D86, D105 and D121. Mail's description
   keeps *IMAP*, as the owner left it.
+
+- **D126 — A drive that can be taken out mounts itself, for everyone.**
+  Decided 2026-11-29 by the owner, on files-plan.md. A USB stick, a USB
+  disk or an SD card is mounted at `/media/<its name>` when it is plugged
+  in, by the system and not by a session, so that it is there on the
+  sign-in screen, in every child's session and in the adult's files
+  alike, read and written by all. No switch turns it off for a child: a
+  family that carries files to a child's computer wants them reached, and
+  a child who brings a file in could bring it by mail or by a web module.
+  No child gets a file manager for it (requirements.md 3.2): a drive is
+  one more place in each module's own *Open* and *Save* windows, and a
+  bubble says so. A program on a drive does not run, and a page is never
+  opened from one. Nothing is pressed to take a drive out: a file is
+  written to it as soon as the program finishes, `flush` on FAT and `sync`
+  on exFAT, NTFS and ext, which each held a stick pulled out five seconds
+  after a copy (files-plan.md, section 1), at the price of slower writing.
+  The computer's own disk is never offered, even when it is a USB disk or
+  a card. FAT, exFAT and NTFS are everyone's; an ext filesystem keeps its
+  own owners; an encrypted drive is left alone. The alternative, udisks
+  with a mounter in each session, mounts a drive for one user and
+  unmounts it when they leave, which is the opposite of what was asked.
+
+- **D127 — The adult's files are a file manager of Debian's, run as the
+  trusted screens' user over a view of the children's folders.** Decided
+  2026-11-29 by the owner, on files-plan.md and on F1's report. Opened
+  from the panel, it shows each child's home, under the child's name, and
+  the drives, and reads and writes them; `/home/.kidux`, the
+  administrator's home and the system are not its to change. It is not
+  root's: each child's home is mounted for it with the child's owner
+  mapped to its own, so that what it writes belongs to the child without
+  anything to mend afterwards, and a mistake in it or in the adult's
+  hands costs a child's file and never the system. It lives as long as
+  the adult's unlock and closes with the panel, left alone or not. A
+  delete there is final: there is no trash. The file manager is closed
+  to a child's session. The file manager is Thunar, and it runs inside a
+  labwc of its own, a program of the trusted screen's cage: cage 0.2
+  never shows a program's second window, so under cage alone Thunar's and
+  pcmanfm-qt's questions, names and progress windows were made and never
+  shown; the owner chose the nested labwc on F1's report. Thunar's *Open
+  with* keeps a field for any command, which no setting takes away, so
+  its unit has walls that leave such a command no more than the file
+  manager can do: the system read-only but for the drives and the view,
+  no network, no system bus, a process namespace of its own (daemon.md
+  section 17). A page of Kidux's own that copied files through the daemon
+  was the alternative: more code to keep for less than a file manager
+  does.
+
+- **D128 — A text login opens from the adult panel, for the
+  administrator.** Decided 2026-11-29 by the owner, on files-plan.md. The
+  adult password opens the door, a login prompt on a terminal of its own;
+  the administrator's own name and password get through it, as over SSH.
+  The panel locks as the console opens, the prompt goes after two
+  minutes, no key leads from the console to another terminal, since the
+  text terminals' keymap loses its keys to other terminals while it runs
+  (`VT_LOCKSWITCH` would also stop logind's own switch: files-plan.md,
+  section 1), and the power button brings the trusted screen back. The
+  boot menu's `kidux.console` stays, for a computer whose panel cannot be
+  reached. A terminal that was root's with the adult password alone was
+  declined by the owner.
