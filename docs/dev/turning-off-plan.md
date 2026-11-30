@@ -58,7 +58,96 @@ Read from the tree:
   kernel by its version, and is written again when a kernel's package is
   configured.
 
-Found by step T1: *to be confirmed*.
+Found by step T1, on the session machine (systemd 257, APT 3.0.4,
+unattended-upgrades, GRUB 2.12, OVMF), 2026-11-29, with a test package
+whose postinst waits a minute and Debian's linux-image-6.16.12 from
+trixie-backports installed over 6.12.118:
+
+- **APT holds every turning off while dpkg runs.** APT takes logind's
+  `shutdown` lock in `block` mode, *APT is installing or removing
+  packages*, for as long as it runs dpkg, the panel's job's apt-get and
+  unattended-upgrades alike, and on systemd 257 logind refuses everyone
+  while one is held: a child's `PowerOff` and `Reboot` (*Access denied*;
+  `CanReboot` answers `no`), the daemon's `Reboot(false)` (*Access denied
+  due to active block inhibitor*), root's `systemctl reboot` over SSH
+  (*Access denied*) and on a terminal (*Operation inhibited by "APT"*),
+  and `systemctl reboot -i` (*Interactive authentication required*). So
+  nothing asked of logind cuts dpkg. Today the daemon audits `reboot ok`
+  before asking, logind refuses, the sign-in screen goes to its waiting
+  screen, and after the installation the computer stays on.
+- **What cuts the panel's job is a stop asked of systemd itself**,
+  `systemctl start reboot.target`, which does not ask logind:
+  `kidux-update.service` is stopped at once, SIGTERM to its whole control
+  group, apt, dpkg and the postinst, and gone in 20 ms; the package is left
+  half configured (`dpkg --audit` names it; `/var/lib/dpkg/updates` holds
+  dpkg's journal); the computer starts, the sign-in screen is there, and
+  nothing finishes dpkg's work until the panel's next *Install*.
+- **Debian's daily upgrade is not cut so**: `apt-daily-upgrade.service`
+  (`KillMode=process`) stops at once and leaves its processes running,
+  and `unattended-upgrades.service`, whose stop waits for unattended-upgrades
+  to end, held the shutdown 57 seconds, to the end of the package; dpkg
+  whole after.
+- **A kernel caught half-way.** Cut by the daemon's `Reboot`: refused, and
+  installed whole. Cut by `reboot.target`, and by a power cut (`sysrq b`, a
+  restart with nothing written out, as QEMU's `system_reset`): while it
+  unpacks, the package is `iHR`, to be reinstalled, with
+  `vmlinuz-….dpkg-new` left; while its initramfs is made, the new kernel's
+  file is there and its initrd is not (`.new`, empty, or gone), the package
+  `iF`; while `update-grub` runs, the initrd is whole, the package `iF`. A
+  file copied to the machine three seconds before a power cut is gone
+  after it. In every case `grub.cfg` still names the kernel before, which
+  starts: Debian's `zz-update-grub` runs last and writes `grub.cfg` whole
+  or not at all. A clean restart a second after the installation ends
+  starts the new kernel. A power cut a second after it ends starts the
+  kernel before all the same, from the `grub.cfg` before: GRUB reads ext4
+  without replaying its journal, so after a power cut it sees the disk as
+  it was last written out, until Linux mounts it; the start after that has
+  the new one. `update-initramfs` keeps the initrd before as `.dpkg-bak`
+  until it is done: an initrd rebuilt and cut by power a second later
+  started as before.
+- **No cut left a computer that does not start.** What would: a `grub.cfg`
+  naming a kernel that is not whole, which `update-grub` writes only once
+  the kernel is, unless another run of it comes while the kernel is half
+  configured, another package's or kidux-session's own: `09_kidux` takes
+  the newest kernel's file that is not dpkg's leftover, with its initrd or
+  without.
+- **The test machine that came back with *invalid magic number*.** That is
+  GRUB's word for a kernel's file of the right size with no kernel in it
+  (filled with zeros here); an empty one is *premature end of file*, one
+  cut short *cannot load image*. None of T1's cuts made one, and none of
+  the session tests' restarts is a power cut under an installation:
+  `sessionlib.reboot` and `vm up`'s restart after taking packages are
+  `systemctl reboot`, which logind refuses while dpkg runs;
+  `keep_snapshot`'s power-off kills QEMU only after three minutes; `vm
+  down` and the end of a run quit QEMU and delete its disk. **So T1 does
+  not explain it.** What could make one is a power cut after a kernel's
+  file was replaced, GRUB reading through the old view an inode whose
+  blocks were since used again; that machine's restart was a clean one.
+- **GRUB and a kernel it cannot load**, with a second entry, *Kidux prev*,
+  for the kernel before, and `set fallback`. An empty or a zero-filled
+  kernel: GRUB says why and goes on to the second entry by itself, within
+  seconds, nothing pressed. `set fallback` must name the entry by its
+  number, `"1"`: by its id GRUB 2.12 says *Failed to boot both default and
+  fallback entries* and stops at its menu. A kernel cut short: OVMF stops
+  with a *General Protection* fault on the fallback, as on the second
+  entry chosen by hand after the failure in the same start; without
+  `fallback`, GRUB shows its menu after the error; a new start, with Esc
+  and the second line, starts. A kernel without its
+  initrd loads, and panics (*VFS: Unable to mount root fs*): no fallback
+  helps. At the next start one Esc in its first second shows the menu,
+  and the second line starts; a further Esc on the menu asks for the
+  recovery password's user name, which only a restart leaves.
+
+What the steps take from it. T2 holds a turning off while the daemon's
+job or Debian's daily upgrade installs, and also while logind holds a
+block on shutdown, an apt run by hand among them, which logind would
+refuse anyway. T3 keeps a stop asked of systemd itself from cutting the
+job: `KillMode=mixed`, `TimeoutStopSec=900` and the script letting its
+step end; logind's block is APT's own while dpkg runs, which already
+refuses a child's own `PowerOff`, and the script takes one for its own
+`dpkg --configure -a`. T4 sets `fallback` by number, which turns an empty
+or a zero-filled kernel into a second's delay, and chooses for *Kidux*
+only a whole kernel; the guide says to press Esc once.
 
 ## 2. Steps
 
