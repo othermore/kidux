@@ -100,7 +100,12 @@ instead, in English and Spanish.
 - [files-plan.md](files-plan.md): a USB stick or a card that mounts
   itself for everyone (D126), the adult's files, a file manager opened
   from the panel over the children's folders and the drives (D127), and
-  a text login for the administrator opened from the panel (D128), built.
+  a text login for the administrator opened from the panel (D128), built;
+  a drive taken out from the bar (D129).
+- [turning-off-plan.md](turning-off-plan.md): the computer never turned
+  off or restarted in the middle of an installation (D130), dpkg mended
+  at the next start after a cut, and a second boot entry that asks for
+  no password (D131).
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs

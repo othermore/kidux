@@ -203,10 +203,12 @@ drive in Qt's window.
 | F5 | The panel: the Files page, and what a tool open does to the panel's idle lock | M |
 | F6 | The text login: its unit, the daemon's part, the panel's row | M |
 | F7 | The documents, in both languages, and closing | M |
+| F8 | A drive is taken out from the bar, and what the review of F1 to F7 sends back | M |
 
 F1 decides the details of the others and is done first; nothing is
 committed before it but this plan. F2 and F3 stand on their own: once
 they are built, the owner's case, a saved game carried on a stick, works.
+F1 to F7 are built; F8 is to be built.
 
 ### F1 — Found on the machine first
 
@@ -307,9 +309,10 @@ trimmed to 40 characters; without a label, `USB`, or `SD` for a card; a
 name already taken gets ` 2`, ` 3`. Options: `nosuid,nodev,noexec,noatime`
 for every type; `uid=0,gid=0,fmask=0111,dmask=0000` and UTF-8 names for
 FAT, exFAT and NTFS, which is `ntfs-3g`'s (`kidux-session` depends on
-`ntfs-3g`); what F1 found to put a file on the drive soonest (`flush` or
-`sync`); `ro` for `iso9660` and `udf`. An ext filesystem keeps its own
-owners and modes. There is no button to take a drive out: what a program
+`ntfs-3g`); `flush` on FAT and `sync` on exFAT, NTFS and ext, which F1
+found to put a file on the drive at once; `ro` for `iso9660` and `udf`.
+An ext filesystem keeps its own owners and modes. Nothing has to be
+pressed to take a drive out (F8 offers it all the same): what a program
 has finished writing is on the drive within the seconds F1 measured, and
 the documents say to wait for the program to finish.
 
@@ -322,7 +325,7 @@ with `RemainAfterExit=yes`: `ExecStart=/usr/lib/kidux/kidux-drive mount
 %I`, `ExecStop=/usr/lib/kidux/kidux-drive unmount %I`. `kidux-drive`, in
 Python, reads the device's properties from udev's database, decides by
 the rules above, makes the directory, mounts, and records under
-`/run/kidux/drives/` which directory it made for which device; `unmount`
+`/run/kidux-drives/` which directory it made for which device; `unmount`
 unmounts lazily and removes the directory. A drive pulled out stops its
 unit, which is how the directory goes. What it decides, the name and the
 options are functions without a machine under them, in
@@ -410,7 +413,7 @@ later still appear):
 
 1. takes the children from the daemon's own list, each one's Unix name
    and the name a person reads;
-2. makes a tmpfs at `/run/kidux/files` with a directory for each child,
+2. makes a tmpfs at `/run/kidux-files` with a directory for each child,
    named as a person reads it (two children of one name get ` 2`), and
    mounts on each the child's home, with the child's uid and gid mapped
    to `_greetd`'s, by F1's option;
@@ -422,8 +425,10 @@ later still appear):
    asks first, no thumbnails' service, what F1 found it needs);
 5. drops to `_greetd` with no capability and `no_new_privs`
    (`setpriv`), `LANG` the machine's, `WAYLAND_DISPLAY` and
-   `XDG_RUNTIME_DIR` the caller's, and runs the file manager at
-   `/run/kidux/files`.
+   the caller's display, and runs, on a session bus of its own, a labwc
+   of the files' own, a program of the trusted screen's `cage`, with the
+   file manager in it at `/run/kidux-files` (section 1: `cage` shows no
+   program's second window).
 
 So the file manager is not root's: it is the trusted screens' user, who
 writes nowhere on the system, looking at the children's folders through
@@ -500,7 +505,8 @@ doors.
   `Restart=no`, `Conflicts=getty@tty9.service`, `TTYVTDisallocate=yes`,
   so that nothing typed there is left on the terminal. Before it starts,
   the keys that lead from a text console to another terminal are taken
-  away, and given back when it ends, by the way F1 found; on a screen
+  away, and given back when it ends, through the text terminals' keymap
+  (`kidux-console-keys`, section 1); on a screen
   wider than 2000 pixels the console gets a font of 32 pixels
   (`setfont`), if F1 found it small.
 - **`Tools1.OpenConsole(token)`**: the token; `Busy` while a tool is
@@ -579,6 +585,106 @@ Then the last message, for the owner, in Spanish: what was built, step
 by step with its commit; what F1 found; what the owner should try by
 hand (section 7); and the prompt for the designer, in English.
 
+### F8 — A drive is taken out from the bar
+
+`kidux-session`, `kidux-daemon`, `kidux-launcher`, `kidux-greeter`, each
+at its next version. Asked for by the owner on trying the build: a drive
+written at once still wants a way to be told *you may go*, as every other
+computer has, and FAT is left clean by it.
+
+**`kidux-drive take-out <device>`**, in `kidux-session`: the drive's
+writing flushed (`syncfs`), then unmounted, **never lazily**: a drive in
+use answers *busy*, with a status of its own, and nothing is changed. On
+success the directory and the record go, as `unmount` leaves them.
+`unmount`, the unit's `ExecStop`, keeps its lazy way for a drive already
+pulled out. A unit of its own, `kidux-drive-out@.service`, runs it: the
+daemon's own mount namespace (`ProtectSystem=strict`) is not the
+system's, so the daemon unmounts nothing itself. A drive taken out stays
+plugged in and is not mounted again until it is plugged in again.
+
+**`org.kidux.Daemon1.Drives1`**, in the daemon:
+
+- **`TakeOut(name)`**: for a child's session, of the class `Access1.Lock`
+  has, and for the trusted screens. `name` is a drive's name under
+  `/media`; the daemon finds its device in `/run/kidux-drives`, so that
+  only a drive Kidux mounted is ever named (D27), or `InvalidArgument`.
+  It starts the unit and answers when the unit has ended, as an answer
+  that takes time (`Later`), so that the daemon goes on answering:
+  nothing on success, `Busy` when the drive is in use, `Failed`
+  otherwise. Audited as `drive taken out`, with who asked, the name and
+  the outcome.
+
+**The bar**, in `kidux-launcher`: a button with a drive's icon, drawn in
+the bar's own style, at the right before the bell, there only while a
+drive is mounted and whatever is on screen; a screen reader hears *USB
+sticks and cards*. A tap opens a popover above it, as the bell's does,
+with a row for each drive: its name and *Take out*. On success the row
+goes, the button with the last of them, and a bubble says the drive can
+be taken out; on `Busy` a bubble says that it is still in use (section
+6's words). `Drives` (drives.py) tells of a drive that goes as of one
+that comes. The button is its icon alone, so that *Lock* stays whole on
+a 1280-pixel screen with a module open (`16-module-open.py`).
+
+**The eject button GTK draws beside a drive** in a module's *Open* and
+*Save* windows runs a program as the child, which fails. F8 looks at
+which one (`umount` or `eject`, found through `PATH`); if a program of
+Kidux's under that name, first in the session's `PATH`, can ask the
+daemon for the same `TakeOut` and run the real one for anything else,
+the button works as the bar's does. If it cannot be done in a few lines,
+it is left, and the report says so.
+
+**The Files page**, in `kidux-greeter`: each drive connected is a row,
+its name and *Take out*, in place of the sentence that names them; with
+more than three, the page scrolls its rows and still fits 1280x800. In
+the file manager, the drives' own entry under *Devices*, whose eject
+cannot work behind the unit's walls, is hidden if Thunar's settings can
+(`hidden-devices`), the bookmark *USB sticks and cards* being the way to
+them; if they cannot, it is left and the guide does not mention it.
+
+**What the review of F1 to F7 sends back**, in the same commits or one
+of their own:
+
+- *The walls of the files' unit.* The trusted screens' user has a
+  session bus and a systemd of its own (`/run/user/<uid>/bus`,
+  `systemd/private`), reachable from inside the unit as it is: a command
+  typed into *Open with* can ask them to start a program outside every
+  wall, which outlives the files. Inside the unit, the user's runtime
+  directory holds the display's socket and nothing else
+  (`TemporaryFileSystem=` over it and `BindReadOnlyPaths=` of the
+  socket, or what does the same). `46-adult-files.py` checks, from
+  inside the unit as `_greetd`, that the bus and systemd's socket are
+  not there and that the file manager still draws. If `PrivatePIDs` is
+  what the journal's warning is about, the warning is quoted in the
+  report and the test checks that the unit's processes are in a process
+  namespace of their own.
+- *A sleep.* Before the computer sleeps (the daemon's delay lock,
+  power.md section 5), a tool open closes, as `locked`, and every
+  adult's token dies: neither the files nor the panel are there for
+  whoever opens the lid.
+- *The file manager's window.* The view's directory has a name a person
+  reads, *Children* in the machine's language, so that the title bar and
+  the path say that and not `kidux-files`.
+
+**Tests.** Unit: `take-out`'s three ends (done, busy, not a drive of
+Kidux's); the daemon's gate for `TakeOut` (a child, a trusted screen, a
+name that is not a drive, `Busy`); the launcher's button (there with a
+drive, gone with the last, each answer's bubble); the panel's rows; a
+sleep with a tool open. On a machine: `45-drives.py` takes a drive out
+from the bar with the pointer, finds it unmounted, clean (`fsck.vfat -n`
+on the image from the host) and its button gone; with a file of the
+drive held open by a program, *Take out* answers that it is in use and
+the drive stays; plugged in again, it is mounted again. It photographs
+the bar's button with its popover for the guide. `46-adult-files.py`
+takes a drive out from the Files page.
+
+**Documents.** D129 in architecture.md's log, refining D126;
+session.md's *Drives*; daemon.md, a section for `Drives1`, and section
+17's walls; launcher.md's bar; panel.md. The user guide in both
+languages (D125): section 5, that the drive's button in the bar takes it
+out, and that waiting for the module to finish is still enough; section
+8's *Files*. `requirements.md` 3.2. The roadmap's line, ticked at the
+end; `docs/dev/README.md` says *built* of the whole plan again.
+
 ## 3. Packages and versions
 
 Each at its next version at its first change, dated by `ci/hours.py
@@ -608,6 +714,10 @@ By the owner, 2026-11-29:
 - A text console opens from the panel and asks for the administrator's
   name and password; the adult password alone gives no shell.
 
+- A drive can be taken out from the bar, by a button that is there
+  while a drive is, though writing at once is kept and nothing has to be
+  pressed (said on trying the build).
+
 Taken by the plan, for the owner to overturn:
 
 - **D126 — A drive that can be taken out mounts itself, for everyone.**
@@ -620,8 +730,8 @@ Taken by the plan, for the owner to overturn:
   mail or by a web module. No child gets a file manager for it
   (requirements.md 3.2): a drive is one more place in each module's own
   *Open* and *Save* windows, and a bubble says so. A program on a drive
-  does not run, and a page is never opened from one. Nothing is pressed
-  to take a drive out: a file is written to it as soon as the program
+  does not run, and a page is never opened from one. Nothing has to be
+  pressed to take a drive out (D129 offers it): a file is written to it as soon as the program
   finishes, at the price of slower writing. The computer's own disk is
   never offered, even when it is a USB disk or a card. FAT, exFAT and
   NTFS are everyone's; an ext filesystem keeps its own owners; an
@@ -651,6 +761,16 @@ Taken by the plan, for the owner to overturn:
   The boot menu's `kidux.console` stays, for a computer whose panel
   cannot be reached. A terminal that was root's with the adult password
   alone was declined by the owner.
+- **D129 — A drive is taken out from the bar, and nothing makes it
+  necessary.** Refines D126. While a drive is mounted the child's bar
+  has a button for it, whose popover takes each drive out: its writing
+  flushed, the drive unmounted and left clean, and a bubble that says it
+  can go. The adult has the same on the panel's Files page. A drive in
+  use is not taken out, and the child is told. Writing at once stays
+  (`flush`, `sync`), so that a stick pulled out without the button, as
+  children will, keeps its files. Any child takes out any drive: the
+  drives are everyone's (D126). The daemon does it, for a drive Kidux
+  mounted and no other, through a unit in the system's own namespace.
 
 ## 5. What can go wrong
 
@@ -662,7 +782,7 @@ Taken by the plan, for the owner to overturn:
 | `cage` shows a question or a progress window of the file manager's full screen, or hides the panel's *Close the files* for good | F1 looks at each window. The panel's screen is under it, not beside it; Escape and the window's own close are the ways out, and the power button always is |
 | The file manager brings a terminal, a desktop's programs or a hundred packages | F1 lists what it pulls in; `kidux-session` conflicts with every terminal already; the dependency is the program, not its recommendations |
 | A child starts the file manager: by `xdg-open`, by Chromium's *Show in folder* through D-Bus, by a module that runs a command | Its program is `root:_greetd` `0750`, and `05-doors.py` tries the three ways |
-| A drive pulled out while a file is being written loses the file, or dirties the filesystem | Writing goes out at once (`flush` or `sync`, as F1 measured); the guide says to wait for the module to finish; FAT's dirty mark is mended by the next computer that asks. No eject button is offered for what one cannot be made to mean |
+| A drive pulled out while a file is being written loses the file, or dirties the filesystem | Writing goes out at once (`flush` or `sync`, as F1 measured); the guide says to wait for the module to finish; FAT's dirty mark is mended by the next computer that asks, and a drive taken out from the bar (F8) is left clean |
 | `sync` makes writing a large file very slow, or wears a cheap stick | F1 measures it; `flush` on FAT if it holds the five seconds' test; exFAT and NTFS with what holds it |
 | The computer's own disk is offered as a drive: Kidux on a USB disk, on a card, a live system's stick | The drive is left alone when any of its partitions is one the system runs from or names, and nothing is mounted in a live system; the unit tests hold the table |
 | A label that is a path, starts with a dot, or is one a drive already has | The name is made safe and numbered; unit tests |
@@ -676,6 +796,12 @@ Taken by the plan, for the owner to overturn:
 | A machine with no administrator, or whose administrator's password is forgotten | The prompt goes after two minutes and the screen is back; the guide says whose password it asks for. Nothing of Kidux's sets that password |
 | The session tests' machine with a USB controller changes its snapshots or a test's pictures | The controller is added to `Machine.boot` for every run; a new snapshot is made once, as for any change to the base |
 | `44-purge.py` renumbered breaks what names it | `grep` for the number first: `KIDUX_VM_STOP_AFTER`, `tests/README.md`, the battery's lists |
+| *Take out* says a drive may go while a program still writes to it | It is never a lazy unmount: a drive in use answers `Busy` and stays mounted; the test holds a file open and tries |
+| A child takes a drive out under a sibling's, or the adult's, hands | They share one screen: whoever is at the computer is the one using the drive. A drive in use is refused |
+| The drive's button pushes *Lock* off a narrow bar | It is an icon alone; `16-module-open.py` checks *Lock* whole at 1280 pixels with a drive in |
+| A drive taken out is asked for again without being unplugged | It is not mounted again until it is plugged in again; the bubble says it can be taken out, and the guide says to plug it in again |
+| A `umount` of Kidux's first in the session's `PATH` breaks a program that runs the real one | It hands on to the real one whatever is not a drive of Kidux's; left out if it is more than a few lines |
+| The files' unit loses its display with its runtime directory hidden | Only the display's socket is bound back; `46-adult-files.py` photographs the file manager drawn |
 | The other development machine has work on one of these packages | Each changelog is read on `origin/main` before its version is taken; the work starts with `git pull --rebase origin main` |
 | Something is pushed, released or published before the owner's yes | Never: nothing is released as part of this plan |
 
@@ -721,6 +847,19 @@ Spanish beside each is the catalogue's.
   la contraseña de adulto. Escribe exit para volver.*
 - Button: *Open* · *Abrir*
 
+**Taking a drive out** (F8), to the child and on the Files page:
+
+- The bar's button, for a screen reader: *USB sticks and cards* ·
+  *Memorias USB y tarjetas*
+- Each row's button: *Take out* · *Sacar*
+- *You can take «{name}» out now.* · *Ya puedes sacar «{name}».*
+- *«{name}» is still being used. Close its files in your modules and
+  try again.* · *«{name}» todavía se está usando. Cierra sus archivos
+  en los módulos y prueba otra vez.*
+- On the Files page, in use: *«{name}» is still being used. Close the
+  files and try again.* · *«{name}» todavía se está usando. Cierra los
+  archivos y prueba otra vez.*
+
 **The guide**, section 5, to start from: *A USB stick or a camera's card
 plugged into the computer is ready in a few seconds. Its files are in
 the Open and Save windows of every module, under the stick's name, for
@@ -734,7 +873,9 @@ On the MacBook, after the designer's review:
 - a real USB stick and a card in the reader: a saved game of Kydux
   written on another computer, opened from Kydux in a child's session;
   a file saved to the stick from a module, read on another computer;
-- the stick pulled out a moment after saving, and read elsewhere;
+- the stick pulled out a moment after saving, and read elsewhere; the
+  stick taken out with the bar's button, and with a file of it still
+  open in a module;
 - the Files page: a file from the stick into the youngest child's
   folder, one from a child to another, one deleted; the children's own
   folders looked at for anything shown as nobody's;
