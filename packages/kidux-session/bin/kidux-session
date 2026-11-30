@@ -30,6 +30,11 @@ export MOZ_ENABLE_WAYLAND=1
 export GDK_BACKEND=wayland
 export QT_QPA_PLATFORM=wayland
 export SDL_VIDEODRIVER=wayland
+# The drives plugged in, as GIO's own monitor of the mount table lists them
+# in a module's Open and Save windows: each under its folder's name in
+# /media, as the launcher's bubble names it (D126), and not as udisks,
+# whatever gvfs is installed, names a volume, by its label or its size.
+export GIO_USE_VOLUME_MONITOR=unix
 # A web page or a link a program asks the desktop to open goes to
 # kidux-closed, which says in a bubble that the internet is closed here and
 # opens nothing (D107): its mimeapps.list and desktop file come first in
