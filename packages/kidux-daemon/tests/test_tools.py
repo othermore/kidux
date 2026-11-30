@@ -53,8 +53,18 @@ class ToolsMachine:
     def tool_running(self, tool):
         return self.running
 
+    front = 7
+    switched: list = []
+    went_back: list = []
+
+    def active_vt(self):
+        return self.front
+
+    def to_console(self):
+        self.switched = self.switched + [9]
+
     def back_from_console(self, terminal):
-        pass
+        self.went_back = self.went_back + [terminal]
 
 
 @pytest.fixture
@@ -309,3 +319,61 @@ def test_kidux_files_takes_a_display_a_language_and_children():
     for wrong in (["x", "es"], ["wayland-0"], ["wayland-0", "es", "../root=x"]):
         with pytest.raises(ValueError):
             files.parse(wrong)
+
+
+# --- the text console (D128) ------------------------------------------------------
+
+def test_the_console_opens_on_terminal_9_and_locks_the_panel(machine):
+    machine.call(GREETER, "Tools1", "OpenConsole", machine.token)
+
+    assert machine.tools.started == [("console", [])]
+    assert machine.tools.switched == [9]
+    assert machine.call(GREETER, "Tools1", "State") == "console"
+    assert not still_unlocked(machine)
+    actions = [action for action, _outcome, _fields in machine.audit]
+    assert "panel locked" in actions and "console opened" in actions
+
+
+def test_the_console_takes_the_token_and_a_trusted_screens_connection(machine):
+    with pytest.raises(NotUnlocked):
+        machine.call(GREETER, "Tools1", "OpenConsole", "not the token")
+    with pytest.raises(AccessDenied):
+        machine.call(ANA, "Tools1", "OpenConsole", machine.token)
+    assert machine.tools.started == []
+
+
+def test_the_console_waits_while_the_files_are_open(machine):
+    machine.call(GREETER, "Tools1", "OpenFiles", machine.token, "wayland-0")
+    with pytest.raises(Busy):
+        machine.call(GREETER, "Tools1", "OpenConsole", machine.token)
+
+
+def test_leaving_the_console_goes_back_to_the_terminal_it_came_from(machine):
+    machine.tools.front = 8
+    machine.call(GREETER, "Tools1", "OpenConsole", machine.token)
+    machine.emitted.clear()
+    machine.tools.running = False
+
+    assert not machine.service.poll_tool()
+    assert machine.tools.went_back == [8]
+    assert closed(machine) == [("console", "closed")]
+    assert machine.call(GREETER, "Tools1", "LastClosed") == ("console", "closed")
+
+
+def test_the_power_button_at_the_console_closes_it_and_goes_back(machine):
+    machine.call(GREETER, "Tools1", "OpenConsole", machine.token)
+    machine.emitted.clear()
+    machine.service.attention("ctrl_alt_escape")
+
+    assert machine.tools.stopped == ["console"]
+    assert machine.tools.went_back == [7]
+    assert closed(machine) == [("console", "attention")]
+    assert ("Daemon1", "AttentionRequested", "(s)", ("ctrl_alt_escape",)) in machine.emitted
+
+
+def test_the_console_outlives_the_panel(machine):
+    machine.call(GREETER, "Tools1", "OpenConsole", machine.token)
+    machine.call(GREETER, "Parental1", "Lock", machine.token)
+    machine.service.connection_closed(GREETER.unique_name)
+    assert machine.call(GREETER, "Tools1", "State") == "console"
+    assert machine.tools.stopped == []

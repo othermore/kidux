@@ -416,6 +416,11 @@ class Client:
         the trusted screen whose display is `display`."""
         self.call("Tools1", "OpenFiles", GLib.Variant("(ss)", (token, display)))
 
+    def open_console(self, token: str) -> None:
+        """A text login for the administrator on terminal 9; the panel's
+        token dies with it."""
+        self.call("Tools1", "OpenConsole", GLib.Variant("(s)", (token,)))
+
     def close_tool(self, reason: str) -> None:
         """Close the adult's tool that is open: "asked" or "idle"."""
         self.call("Tools1", "Close", GLib.Variant("(s)", (reason,)))

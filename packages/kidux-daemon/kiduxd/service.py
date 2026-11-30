@@ -48,7 +48,7 @@ from .logind import Logind
 from .network import Network
 from .sessions import Timekeeper, Tracked
 from .tokens import Tokens
-from .tools import ATTENTION, CLOSE_REASONS, FILES, LOCKED, Tools
+from .tools import ATTENTION, CLOSE_REASONS, CONSOLE, FILES, LOCKED, Tools
 from .updates import Updates
 
 _log = log.get_logger("service")
@@ -1163,6 +1163,24 @@ class Service:
         self._tools().start(FILES, caller.unique_name, token,
                             [display, str(config.default_language), *children])
         self._audit("files opened", "ok", caller=self._who(caller))
+        self.on_tool_started()
+
+    def Tools1_OpenConsole(self, caller: Caller, token: str) -> None:
+        """A text login for the administrator on terminal 9 (D128): its
+        unit started and the terminal in front, the one in front before
+        noted to go back to; and the panel locked, since the console needs
+        nothing of it and outlives it."""
+        self._require_token(caller, token)
+        tools = self._tools()
+        back_to = tools.machine_active_vt()
+        tools.start(CONSOLE, "", "", [], back_to=back_to)
+        try:
+            tools.to_console()
+        except Failed:
+            _log.warning("could not switch to the console", exc_info=True)
+        if self.tokens.revoke(token, caller.unique_name):
+            self._audit("panel locked", "ok", caller=self._who(caller), reason="console opened")
+        self._audit("console opened", "ok", caller=self._who(caller), back_to=back_to)
         self.on_tool_started()
 
     def Tools1_Close(self, caller: Caller, reason: str) -> None:

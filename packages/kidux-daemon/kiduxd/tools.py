@@ -24,6 +24,8 @@ from .errors import Busy, Failed
 _log = get_logger("tools")
 
 FILES, CONSOLE = "files", "console"
+#: The text console's terminal.
+CONSOLE_VT = 9
 UNITS = {FILES: "kidux-files.service", CONSOLE: "kidux-console.service"}
 #: Why a tool closed, as `Closed` says it: its program ended, the panel asked,
 #: the unlock ended, the screen was left alone, the power button or
@@ -56,6 +58,12 @@ class Tools:
         #: finding it closed: ("", "") until one has.
         self.last: tuple[str, str] = ("", "")
 
+    def machine_active_vt(self) -> int:
+        return self._machine.active_vt()
+
+    def to_console(self) -> None:
+        self._machine.to_console()
+
     def state(self) -> str:
         return self.open.tool if self.open is not None else "none"
 
@@ -67,7 +75,8 @@ class Tools:
             raise Busy(f"a tool is open: {self.open.tool}")
         self._machine.start_tool(tool, arguments)
         self.open = Open(tool, unique_name, token, back_to)
-        self._tokens.hold(unique_name)
+        if unique_name:
+            self._tokens.hold(unique_name)
 
     def close(self, reason: str) -> bool:
         """Close the tool that is open, if one is, for `reason`: its unit
@@ -93,18 +102,25 @@ class Tools:
         return True
 
     def closes_with(self, unique_name: str) -> bool:
-        """Whether the tool open was opened by the panel on `unique_name`."""
-        return self.open is not None and self.open.unique_name == unique_name
+        """Whether the tool open was opened by the panel on `unique_name`
+        and lives as long as its unlock: the files. The console is the
+        administrator's from the moment it opens, and outlives the panel."""
+        return (self.open is not None and bool(unique_name)
+                and self.open.unique_name == unique_name)
 
     def _finish(self, reason: str) -> None:
         was, self.open = self.open, None
         self.last = (was.tool, reason)
-        if reason in TAKE_THE_TOKEN:
+        # The console took no token: the panel locked as it opened.
+        if was.unique_name and reason in TAKE_THE_TOKEN:
             if self._tokens.revoke_name(was.unique_name):
                 self._audit("panel locked", "ok", reason=f"{was.tool} {reason}")
-        else:
+        elif was.unique_name:
             self._tokens.release(was.unique_name)
         if was.tool == CONSOLE:
-            self._machine.back_from_console(was.back_to)
+            try:
+                self._machine.back_from_console(was.back_to)
+            except Exception:  # noqa: BLE001 — the power button still brings a screen
+                _log.warning("could not go back to terminal %s", was.back_to, exc_info=True)
         self._audit(f"{was.tool} closed", "ok", reason=reason)
         self._emit("Tools1", "Closed", "(ss)", (was.tool, reason))

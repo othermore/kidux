@@ -1,0 +1,49 @@
+#!/bin/sh
+# The text consoles' keys to another terminal, taken away while the
+# administrator's text login is open on terminal 9, and given back after it
+# (D128; docs/dev/daemon.md, section 17).
+#
+#   kidux-console-keys off   save the keymap, and load it without Console_1
+#                            to Console_63, Incr_Console, Decr_Console and
+#                            Last_Console; on a screen wider than 2000
+#                            pixels, a font of 32 pixels on terminal 9
+#   kidux-console-keys on    load the saved keymap again
+#
+# Run as root by kidux-console.service. The keymap is the kernel's, shared
+# by every text terminal and read by none of the compositors, which read the
+# keyboard themselves: so the trusted screens and a child's session keep
+# every key. VT_LOCKSWITCH would hold the keys too, but it also stops
+# logind's own switch, which the daemon uses to go back (files-plan.md,
+# section 1). A restart loads the kernel's keymap again whatever happened.
+
+set -u
+
+SAVED=/run/kidux-console.keymap
+FONT=/usr/share/consolefonts/Uni2-Terminus32x16.psf.gz
+
+case "${1:-}" in
+    off)
+        # A keymap saved by an `off` that no `on` followed is the one to
+        # keep: the keymap now may be the closed one.
+        if [ ! -s "$SAVED" ]; then
+            dumpkeys --full-table > "$SAVED.part" && mv "$SAVED.part" "$SAVED" || exit 1
+        fi
+        sed -E 's/\b(Console_[0-9]+|Incr_Console|Decr_Console|Last_Console)\b/VoidSymbol/g' \
+            "$SAVED" > "$SAVED.closed" || exit 1
+        loadkeys "$SAVED.closed" >/dev/null || exit 1
+        rm -f "$SAVED.closed"
+        width=$(cut -d, -f1 /sys/class/graphics/fb0/virtual_size 2>/dev/null || echo 0)
+        if [ "${width:-0}" -gt 2000 ] && [ -r "$FONT" ]; then
+            setfont -C /dev/tty9 "$FONT" || true
+        fi
+        ;;
+    on)
+        if [ -r "$SAVED" ]; then
+            loadkeys "$SAVED" >/dev/null && rm -f "$SAVED"
+        fi
+        ;;
+    *)
+        echo "usage: kidux-console-keys off | on" >&2
+        exit 2
+        ;;
+esac

@@ -719,6 +719,11 @@ with `Gio.File.monitor_directory` so a keyboard plugged in later is picked up.
 - The lock screen itself, on these keys, does nothing: it is already the
   trusted screen.
 
+With one of the adult's tools open (section 17), these keys close it
+first, with the reason `attention`, and then do what they do: from the text
+console, the terminal that was in front before it comes back, so that the
+screen that follows is a trusted one.
+
 logind gets `HandlePowerKey=ignore` from `kidux-session`, so it does not power
 off before the daemon sees the key. The daemon works without that drop-in; the
 guarantee needs it. A firmware long-press power-off cannot be intercepted by
@@ -1114,6 +1119,11 @@ unit of its own that systemd runs, never a process of the daemon's.
   socket in the trusted screens' user's runtime directory, or
   `InvalidArgument`. `Busy` while a tool is open. Starts
   `kidux-files.service` and audits `files opened`.
+- **`OpenConsole(token)`**, `manage`: the token; `Busy` while a tool is
+  open. Notes the terminal in front (`/sys/class/tty/tty0/active`), starts
+  `kidux-console.service`, switches to terminal 9 through logind, **locks
+  the panel**, since the console needs nothing of it, and audits `console
+  opened` with the terminal it came from.
 - **`Close(reason)`**, `screens`, and only the trusted screens' user or
   root, else `NotAuthorized`; no token, since closing takes access away
   and gives none. `reason` is `asked`, the panel's *Close the files*, or
@@ -1183,6 +1193,30 @@ and `/home` (under the tmpfs) writable, `PrivateTmp`, `PrivateNetwork`, the
 system bus's socket inaccessible, and `PrivatePIDs`, so that no other
 process, the trusted screens' among them, can be seen or signalled. The
 unit ends when Thunar's window closes, and the namespace with it.
+
+**The text console** (D128) is `kidux-console.service` of kidux-session:
+`agetty` on terminal 9, as `getty@.service` runs it but without its
+condition and as `Type=simple`, since `Type=idle` would leave the terminal
+black for up to five seconds; `--timeout 120`, so that a prompt nobody
+answers goes, `Restart=no`, and `TTYVTDisallocate=yes`, so that nothing
+typed there stays on the terminal. Before it starts, `kidux-console-keys
+off` saves the kernel's keymap and loads it again without its
+`Console_1` to `Console_63`, `Incr_Console`, `Decr_Console` and
+`Last_Console`, so that no key leads from the console to another terminal,
+and on a screen wider than 2000 pixels gives terminal 9 a font of 32
+pixels; after it, however it ends, `kidux-console-keys on` loads the saved
+keymap. The keymap is the text terminals' alone: a compositor reads the
+keyboard itself, so the trusted screens and a child's session keep every
+key. `VT_LOCKSWITCH` would hold the keys too, but it also holds logind's
+own switch, which answers yes and switches nothing (files-plan.md,
+section 1). The console is the administrator's from the moment the prompt
+shows: it does not close with the panel, whose token died as it opened,
+and outlives it. When its unit ends, by `exit`, by the prompt's two
+minutes, or by the power button or Ctrl+Alt+Escape (`attention`), the
+daemon switches back to the terminal it noted, wakes the input devices as
+after a lock (section 10), emits `Closed("console", …)` and audits
+`console closed`. A child's session locked under the lock screen stays
+frozen through it and counts no time.
 
 ## 18. Testing
 

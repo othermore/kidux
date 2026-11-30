@@ -7,6 +7,9 @@ kidux-session (0.5.22) trixie; urgency=medium
     offered.
   * The file manager the adult panel opens over the children's files,
     which no child's session can start.
+  * A text login for the administrator, opened from the adult panel on a
+    terminal of its own, with no key that leads from it to a child's
+    session.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:12:51 +0100
 

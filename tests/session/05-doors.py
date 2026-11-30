@@ -19,6 +19,12 @@ def run(machine: Machine) -> None:
     time.sleep(2)
     report("Ctrl+Alt+F2 does nothing", active_terminal() == "tty7", active_terminal())
     machine.screenshot("after-ctrl-alt-f2")
+    machine.key("ctrl-alt-f9")
+    time.sleep(2)
+    report("nor does Ctrl+Alt+F9, the administrator's text console's terminal",
+           active_terminal() == "tty7"
+           and root("systemctl is-active kidux-console").stdout.strip() != "active",
+           active_terminal())
 
     # The sign-in screen is GTK 4's, which opens its inspector on these
     # keys unless told not to; the inspector would be a window of its own.

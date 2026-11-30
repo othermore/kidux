@@ -16,6 +16,7 @@ Depends: ${misc:Depends},
          brightnessctl,
          cage,
          greetd,
+         kbd,
          kidux-daemon (>= 0.3.39~),
          kidux-greeter,
          kidux-launcher,
@@ -36,7 +37,8 @@ Depends: ${misc:Depends},
          wlr-randr,
          xdg-user-dirs,
          xwayland,
-Recommends: grub-common,
+Recommends: console-setup-linux,
+            grub-common,
 # Nothing a person types is installed on a child's computer: labwc suggests
 # a terminal, Chromium, for the web applications, has one among its
 # recommendations, and wmenu is a launcher's menu; the virtual package is

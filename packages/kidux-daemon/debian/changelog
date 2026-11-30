@@ -4,6 +4,8 @@ kidux-daemon (0.3.41) trixie; urgency=medium
     cards in a file manager, in which a file put in a child's folder is
     that child's; it closes with the panel, and the panel with it when it
     is left alone or the power button is pressed.
+  * The adult panel can open a text login for the administrator; the
+    power button brings the sign-in screen back from it.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
 

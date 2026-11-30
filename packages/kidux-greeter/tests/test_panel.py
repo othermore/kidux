@@ -255,6 +255,11 @@ class ManagedDaemon(FakeDaemon):
         self.calls.append(("open_files", display))
         self.tool = "files"
 
+    def open_console(self, token):
+        self._token(token)
+        self.calls.append(("open_console",))
+        self.token_valid = False
+
     def close_tool(self, reason):
         self.calls.append(("close_tool", reason))
         if self.tool != "none":
@@ -1568,3 +1573,22 @@ def test_open_already_the_page_waits_for_them_and_a_lost_token_closes_the_panel(
     assert panel.open_files().name == "panel_files_open"
     daemon.tools_busy, daemon.token_valid = False, False
     assert panel.open_files().owner != "panel"
+
+
+# --- the text console (D128) ------------------------------------------------------
+
+def test_the_text_console_opens_from_advanced_and_the_panel_closes(panel, daemon):
+    assert "open_console" in PANEL_ACTIONS["panel_advanced"]
+    panel.advanced()
+    screen = panel.open_console()
+    assert ("open_console",) in daemon.calls
+    assert screen.owner != "panel"
+
+
+def test_a_console_that_does_not_open_says_so_on_the_page(panel, daemon):
+    def refuse(token):
+        raise Busy("org.kidux.Daemon1.Error.Busy")
+
+    daemon.open_console = refuse
+    screen = panel.open_console()
+    assert (screen.name, screen.notice) == ("panel_advanced", words.SOMETHING_WENT_WRONG)

@@ -309,6 +309,17 @@ def spinner() -> Gtk.Widget:
     return widget
 
 
+
+class Copyable(Gtk.Label):
+    """A label the pointer selects, to copy what it says, and the keyboard
+    passes by: GTK's own label takes the focus on Tab once it is
+    selectable, whatever it is told, and Enter there would press the page's
+    default button."""
+
+    def do_focus(self, _direction) -> bool:
+        return False
+
+
 class View:
     """One window, redrawn whole for every screen."""
 
@@ -2255,7 +2266,7 @@ class View:
         """The settings that depend on the machine's hardware (D52), reached
         from the System page: the pointer's speed and the touchpad's scroll,
         each saved when it is chosen, and Chromium's options, one a line,
-        and Save."""
+        and Save; and the text console, Open (D128)."""
         self._adult(page)
         self._tab_bar(page, bottom, "system")
         middle.append(self._title(words.ADVANCED))
@@ -2309,8 +2320,8 @@ class View:
         # from the box to Save.
         options = Gtk.Grid(column_spacing=16, row_spacing=6)
         for row, (flag, meaning) in enumerate(words.CHROMIUM_OPTION_LIST):
-            typed = Gtk.Label(label=flag, xalign=0.0, yalign=0.0, selectable=True,
-                              focusable=False)
+            typed = Copyable(label=flag, xalign=0.0, yalign=0.0, selectable=True,
+                             focusable=False)
             typed.add_css_class("kidux-option")
             options.attach(typed, 0, row, 1, 1)
             options.attach(Gtk.Label(label=self._(meaning), xalign=0.0, yalign=0.0, wrap=True,
@@ -2318,5 +2329,11 @@ class View:
                            1, row, 1, 1)
         grid.attach(options, 1, grid.kidux_rows, 1, 1)
         grid.kidux_rows += 1
+        # A text login for the administrator (D128), at the end: it opens on
+        # a terminal of its own, and the panel locks as it does.
+        console = self._button(words.OPEN_CONSOLE, self._ask("open_console"),
+                               text=self._(words.OPEN_CONSOLE))
+        console.set_halign(Gtk.Align.START)
+        self._field(grid, words.TEXT_CONSOLE, console, hint=words.TEXT_CONSOLE_EXPLAINED)
         middle.append(grid)
         self._focus = first

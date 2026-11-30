@@ -353,6 +353,17 @@ the child's session stays frozen under it.
   locks it and turns the screen off. A value the page does not offer
   shows as *Suspend*.
 
+  At the end of the Advanced page, under Chromium's options, *Text
+  console* (D128): *Open*, and under it *For repairs, by someone who knows
+  Linux. It asks for the user name and password of the administrator, the
+  account created when Kidux was installed, not the adult password. Type
+  exit to come back.* *Open* calls `Tools1.OpenConsole` and closes the
+  panel, whose token the daemon has taken as it switched to the console's
+  terminal; when the console ends, the screen the panel was opened from
+  is back. The options' flags, selectable with the pointer, are labels
+  that pass the keyboard by (`view.Copyable`): Tab goes from *Save* to
+  *Open*.
+
 **Network** (D62). The machine's network, for the adult who wants to see
 it and fix it, `panel_network`, through `Network1` (daemon.md section 16):
 

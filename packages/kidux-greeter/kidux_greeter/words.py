@@ -308,3 +308,11 @@ FILES_FOR_GOOD = N_("What is deleted here cannot be recovered.")
 OPEN_FILES = N_("Open the files")
 FILES_OPEN = N_("The files are open. Close their window to come back here.")
 CLOSE_FILES = N_("Close the files")
+
+#: The text console's row on the Advanced page (D128).
+TEXT_CONSOLE = N_("Text console")
+TEXT_CONSOLE_EXPLAINED = N_(
+    "For repairs, by someone who knows Linux. It asks for the user name and password of "
+    "the administrator, the account created when Kidux was installed, not the adult "
+    "password. Type exit to come back.")
+OPEN_CONSOLE = N_("Open")

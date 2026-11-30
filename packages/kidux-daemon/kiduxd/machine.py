@@ -6,7 +6,7 @@ from gi.repository import Gio, GLib
 
 from .errors import Busy, Failed
 from .locker import LOCK_VT
-from .tools import FILES, UNITS
+from .tools import CONSOLE_VT, FILES, UNITS
 from .updates import (DAILY, RUNNING, SCRIPT, STATUS, UNIT, UNIT_GONE, UNIT_RUNNING,
                       UNIT_UNKNOWN)
 
@@ -212,6 +212,27 @@ class SystemMachine:
             if "exists" in str(error) or "already" in str(error):
                 raise Busy("the files are open already") from error
             raise
+
+    def active_vt(self) -> int:
+        """The terminal in front, from the kernel; 0 when it cannot be read."""
+        try:
+            with open("/sys/class/tty/tty0/active") as active:
+                return int(active.read().strip().removeprefix("tty"))
+        except (OSError, ValueError):
+            return 0
+
+    def to_console(self) -> None:
+        """The console's terminal in front, through logind, as the lock's."""
+        self.switch_to(CONSOLE_VT)
+
+    def back_from_console(self, vt: int) -> None:
+        """The terminal that was in front before the console, and its input
+        devices woken, as after a lock (section 10): a compositor given the
+        screen back otherwise loses the first key."""
+        self.switch_to(vt or 7)
+        import time
+        time.sleep(0.5)
+        self.wake_input()
 
     def stop_tool(self, tool: str) -> None:
         self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StopUnit",

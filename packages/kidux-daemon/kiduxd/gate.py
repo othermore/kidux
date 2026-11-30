@@ -78,6 +78,7 @@ ACTIONS: dict[tuple[str, str], str | None] = {
     ("Network1", "ConnectWifi"): MANAGE,
     ("Network1", "ForgetWifi"): MANAGE,
     ("Tools1", "OpenFiles"): MANAGE,
+    ("Tools1", "OpenConsole"): MANAGE,
     ("Tools1", "Close"): SCREENS,
     ("Tools1", "State"): SCREENS,
     ("Tools1", "LastClosed"): SCREENS,

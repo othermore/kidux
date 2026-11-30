@@ -262,6 +262,9 @@
       <arg name="token" type="s" direction="in"/>
       <arg name="display" type="s" direction="in"/>
     </method>
+    <method name="OpenConsole">
+      <arg name="token" type="s" direction="in"/>
+    </method>
     <method name="Close">
       <arg name="reason" type="s" direction="in"/>
     </method>

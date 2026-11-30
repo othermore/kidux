@@ -1214,6 +1214,20 @@ class Panel(_NewChild):
             pass
         return self.poll_files()
 
+    # --- the text console (D128, daemon.md section 17) -------------------------
+
+    def open_console(self) -> Screen:
+        """A text login for the administrator on a terminal of its own: the
+        daemon locks the panel as it opens it, and the screen the panel was
+        opened from is the one the console comes back to."""
+        try:
+            result = self._guard(lambda: self._daemon.open_console(self._token))
+        except (DaemonUnavailableError, DaemonError):
+            return self.advanced(words.SOMETHING_WENT_WRONG)
+        if isinstance(result, Screen):
+            return result
+        return self.close()
+
     def back(self, screen: str = "") -> Screen:
         """Escape and *Close*: the panel closes, and nothing unsaved is kept;
         from a module's settings, Back is the Modules page."""
@@ -1254,7 +1268,8 @@ PANEL_ACTIONS = {
                      "poll_updates",
                      "restart_now", "advanced", "power", "tab", "close"),
     "panel_power": ("set_lid", "set_idle_sleep", "tab", "close"),
-    "panel_advanced": ("save_chromium_flags", "set_pointer", "set_statistics", "tab", "close"),
+    "panel_advanced": ("save_chromium_flags", "set_pointer", "set_statistics", "open_console",
+                       "tab", "close"),
     "panel_network": ("refresh_network", "poll_network", "ask_wifi_password", "connect_wifi",
                       "ask_forget_wifi", "forget_wifi", "tab", "close"),
     "turning_off": (),

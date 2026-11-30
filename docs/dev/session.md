@@ -25,6 +25,8 @@ and D24, D25, D28 in `architecture.md`. The daemon it works with is in
 /usr/lib/kidux/kidux-lid-watch                   the lid on the trusted screens, section 5
 /usr/lib/kidux/kidux-idle                        a screen left alone, section 5
 /usr/lib/systemd/system/kidux-locker@.service
+/usr/lib/systemd/system/kidux-console.service    the administrator's text login, section 6
+/usr/lib/kidux/kidux-console-keys                its keys to other terminals, taken and given back
 /etc/pam.d/kidux-locker
 /usr/share/glib-2.0/schemas/90_kidux.gschema.override   GTK's inspector, section 6
 /usr/lib/systemd/logind.conf.d/kidux.conf        section 6
@@ -52,7 +54,7 @@ recommendations bring one), so
 that installing Kidux, or a module, with recommends leaves them out and a
 machine that has them removes them.
 
-Depends on `adduser`, `greetd`, `cage`, `labwc` (0.8 in trixie), `xwayland`, `swaybg`,
+Depends on `adduser`, `greetd`, `kbd`, `cage`, `labwc` (0.8 in trixie), `xwayland`, `swaybg`,
 `swayidle`, `wlopm`, `wlr-randr`, `xdg-user-dirs`, `brightnessctl`, `plymouth`,
 `plymouth-label`, `polkitd`, `ntfs-3g`, `thunar`,
 `pipewire-audio`, `python3-gi`, `kidux-daemon`, `kidux-greeter`,
@@ -474,7 +476,7 @@ and the machine is a Debian machine again. Nothing here is done by a
 
 | Door | Closed by | What it would have let a child do |
 |---|---|---|
-| Extra virtual terminals | `logind.conf.d`: `NAutoVTs=0`, `ReserveVT=0`; `getty@.service.d/kidux.conf` makes every text login on a virtual terminal conditional on `kidux.console` being on the kernel command line | Ctrl+Alt+F2 to a login prompt. There is no shell to log into, but a login prompt on a kiosk is a door with the lock removed. `kidux.console`, added from the GRUB menu with the recovery password, is the documented way back; the serial console is a different unit and is unaffected. |
+| Extra virtual terminals | `logind.conf.d`: `NAutoVTs=0`, `ReserveVT=0`; `getty@.service.d/kidux.conf` makes every text login on a virtual terminal conditional on `kidux.console` being on the kernel command line. The one text login there is otherwise is `kidux-console.service`, on terminal 9, which only the daemon starts, from the adult panel's Advanced page with the adult password (D128, daemon.md section 17): it asks for the administrator's own name and password, its prompt goes after two minutes, and while it runs the text terminals' keys for another terminal are taken out of their keymap (`kidux-console-keys`), so that no key leads from it to a child's session or the lock screen | Ctrl+Alt+F2 to a login prompt. There is no shell to log into, but a login prompt on a kiosk is a door with the lock removed. The panel's text console is the administrator's, as SSH is; `kidux.console`, added from the GRUB menu with the recovery password, is the way back on a computer whose panel cannot be reached; the serial console is a different unit and is unaffected. |
 | Ctrl+Alt+Delete | `ctrl-alt-del.target` masked with a `/dev/null` symlink in `/etc/systemd/system/` | Reboot from the keyboard, ending the session and everything unsaved in it — and, on a machine without a firmware password, a way to reach GRUB. |
 | SysRq | `sysctl.d`: `kernel.sysrq = 0` | Alt+SysRq+B reboots without asking anything; Alt+SysRq+K kills the session. |
 | Outliving the session | `logind.conf.d`: `KillUserProcesses=yes` (trixie default `no`) | A script started before logging out keeps running, and keeps counting for nothing — or keeps a listening socket open for the next session. |
@@ -572,8 +574,13 @@ which the next computer's check mends.
 
 A drive is one more place in a module's own *Open* and *Save* windows:
 GTK's, which Chromium and Electron use, lists every mount under `/media`
-by itself, by its name, with an eject button that cannot work, since
-there is no udisks and a user may not unmount. A page is never opened
+by itself, by its name, with an eject button that cannot work, since a
+user may not unmount what the system mounted. The child's session sets
+`GIO_USE_VOLUME_MONITOR=unix`, GIO's own monitor of the mount table, so
+that the name is the folder's, as the launcher's bubble says it, even
+where gvfs and udisks are installed, as Thunar's recommendations bring
+them, which would name a volume by its label or its size (`KIDUX` twice,
+`17 MB Volume`). A page is never opened
 from a drive: Chromium's policy blocks a `file:` address with every
 other (D36). `40-kidux-children.rules` still answers udisks's
 `filesystem-mount` with yes for a child: on a machine that has udisks,
@@ -777,7 +784,22 @@ and `kidux-launcher`, reboot, and then —
     the network in a connection file of root's, and Forget; then the same
     radio run as the Debian installer leaves a Wi-Fi, which the page
     names within five seconds;
-19. `apt purge kidux-session`, reboot, and Ctrl+Alt+F2 reaches a login
+19. drives (D126, `45-drives.py`): sticks made as images and plugged into
+    the machine's USB controller, mounted by themselves, a bubble for each,
+    nothing on them run, a page refused a `file:` address on them, a file
+    written by Leo on a stick pulled out with nothing unmounted, and no
+    file manager for a folder asked for in his session;
+20. the adult's files (D127, `46-adult-files.py`): opened from the panel's
+    Files page, as the trusted screens' user with no capability over a view
+    where a file put in a child's folder is the child's, a saved game copied
+    from a stick to a child with the keyboard, closed back to the page, and
+    closed with the panel when left alone;
+21. the administrator's text console (D128, `47-console.py`): opened from
+    the Advanced page on terminal 9, no key leading away from it, a login
+    and `exit` back to the sign-in screen, the prompt gone after two
+    minutes, Ctrl+Alt+Escape, and from the lock screen with a child's
+    session still frozen after it;
+22. `apt purge kidux-session`, reboot, and Ctrl+Alt+F2 reaches a login
     prompt: the machine is Debian again.
 
 Each step is a `PASS`/`FAIL` line and the whole thing is one command.

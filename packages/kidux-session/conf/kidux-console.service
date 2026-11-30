@@ -1,0 +1,30 @@
+# A text login for the administrator on terminal 9, opened from the adult
+# panel (D128; docs/dev/daemon.md, section 17). The daemon starts it and
+# switches to terminal 9 through logind; it ends when the administrator
+# leaves the login, when the prompt is left alone two minutes, or when the
+# daemon stops it for the power button. While it runs, the text consoles'
+# keys for another terminal are taken out of their keymap, so that no key
+# leads from it to a child's session or the lock screen; they are given back
+# however it ends. getty@.service's own lines, without its condition and
+# without Type=idle, whose wait leaves the terminal black for seconds.
+[Unit]
+Description=Kidux: a text login for the administrator, on terminal 9
+Conflicts=getty@tty9.service
+After=systemd-user-sessions.service
+
+[Service]
+ExecStartPre=/usr/lib/kidux/kidux-console-keys off
+ExecStart=-/sbin/agetty --timeout 120 -o '-- \\u' --noreset --noclear - linux
+ExecStopPost=/usr/lib/kidux/kidux-console-keys on
+Type=simple
+Restart=no
+UtmpIdentifier=tty9
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty9
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+SyslogIdentifier=kidux-console

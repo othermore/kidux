@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 13:20+0100\n"
+"POT-Creation-Date: 2026-11-29 14:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -187,7 +187,7 @@ msgstr ""
 msgid "USB sticks and cards"
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1843
+#: packages/kidux-greeter/kidux_greeter/view.py:1854
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -1055,6 +1055,21 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:310
 msgid "Close the files"
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/words.py:313
+msgid "Text console"
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/words.py:315
+msgid ""
+"For repairs, by someone who knows Linux. It asks for the user name and "
+"password of the administrator, the account created when Kidux was installed, "
+"not the adult password. Type exit to come back."
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/words.py:318
+msgid "Open"
 msgstr ""
 
 #: packages/kidux-launcher/kidux_launcher/model.py:61

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 13:20+0100\n"
+"POT-Creation-Date: 2026-11-29 14:08+0100\n"
 "PO-Revision-Date: 2026-10-03 18:28+0200\n"
 "Last-Translator: Antonio Morales Garcia <info@kidux.org>\n"
 "Language-Team: Spanish\n"
@@ -190,7 +190,7 @@ msgstr ""
 msgid "USB sticks and cards"
 msgstr "Memorias USB y tarjetas"
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1843
+#: packages/kidux-greeter/kidux_greeter/view.py:1854
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -1113,6 +1113,24 @@ msgstr "Los archivos están abiertos. Cierra su ventana para volver aquí."
 #: packages/kidux-greeter/kidux_greeter/words.py:310
 msgid "Close the files"
 msgstr "Cerrar los archivos"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:313
+msgid "Text console"
+msgstr "Consola de texto"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:315
+msgid ""
+"For repairs, by someone who knows Linux. It asks for the user name and "
+"password of the administrator, the account created when Kidux was installed, "
+"not the adult password. Type exit to come back."
+msgstr ""
+"Para reparaciones, por alguien que sepa Linux. Pide el nombre y la "
+"contraseña del administrador, la cuenta creada al instalar Kidux, no la "
+"contraseña de adulto. Escribe exit para volver."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:318
+msgid "Open"
+msgstr "Abrir"
 
 #: packages/kidux-launcher/kidux_launcher/model.py:61
 #, python-brace-format
