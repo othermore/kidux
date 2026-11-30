@@ -314,3 +314,9 @@ TEXT_CONSOLE_EXPLAINED = N_(
     "the administrator, the account created when Kidux was installed, not the adult "
     "password. Type exit to come back.")
 OPEN_CONSOLE = N_("Open")
+
+#: The turning off or restart held while an update installs (D130).
+POWER_HELD_OFF = N_("The computer is finishing an update. It will turn off by itself when it is "
+                    "done. Please leave it plugged in.")
+POWER_HELD_RESTART = N_("The computer is finishing an update. It will restart by itself when it "
+                        "is done. Please leave it plugged in.")

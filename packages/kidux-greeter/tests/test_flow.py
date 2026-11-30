@@ -101,11 +101,24 @@ class FakeDaemon:
         self._check()
         return dict(self.installed)
 
+    #: Whether the daemon holds a turning off, as while an update installs.
+    holds = False
+    held = ""
+
     def shutdown(self):
         self.calls.append(("shutdown",))
+        self.held = "shutdown" if self.holds else ""
 
     def reboot(self):
         self.calls.append(("reboot",))
+        self.held = "reboot" if self.holds else ""
+
+    def power_state(self):
+        return self.held, bool(self.held)
+
+    def cancel_power(self):
+        self.calls.append(("cancel_power",))
+        self.held = ""
 
 
 class FakeGreetd:
@@ -362,12 +375,43 @@ def test_the_power_button_asks_before_turning_off(signin, daemon):
     assert ("shutdown",) in daemon.calls
 
 
+def test_while_an_update_installs_the_screen_says_it_will_turn_off_by_itself(signin, daemon):
+    daemon.holds = True
+    signin.attention()
+    screen = signin.power("restart")
+    assert (screen.name, screen.data["action"], screen.data["poll"]) == (
+        "power_held", "reboot", "poll_power")
+    assert screen.data["polling"]
+    assert SIGN_IN_ACTIONS["power_held"] == ("cancel_power", "poll_power")
+    assert signin.poll_power().name == "power_held"
+
+    daemon.held = ""                     # the update has ended: it goes
+    assert signin.poll_power().name == "turning_off"
+
+
+def test_cancel_on_the_held_screen_keeps_the_computer_on(signin, daemon):
+    daemon.holds = True
+    signin.attention()
+    signin.power("off")
+    assert signin.cancel_power().name == "choose"
+    assert ("cancel_power",) in daemon.calls and daemon.held == ""
+
+
 # --- the lock screen --------------------------------------------------------------
 
 
 @pytest.fixture
 def lock(daemon):
     return Lock(daemon, "ana")
+
+
+def test_turning_off_from_the_lock_screen_waits_for_an_update_too(lock, daemon):
+    daemon.holds = True
+    lock.start()
+    screen = lock.power("off")
+    assert (screen.name, screen.data["action"]) == ("power_held", "shutdown")
+    assert LOCK_ACTIONS["power_held"] == ("cancel_power", "poll_power")
+    assert lock.cancel_power().name == "locked"
 
 
 def test_the_lock_screen_is_in_the_childs_language(lock):

@@ -2,6 +2,8 @@ kidux-common (0.1.62) trixie; urgency=medium
 
   * The words of the bubble that says a USB stick or a card is
     connected, and the way every screen asks for one to be taken out.
+  * The words of the screen that waits for an update before turning the
+    computer off.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:23:49 +0100
 

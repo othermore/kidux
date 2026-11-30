@@ -274,7 +274,36 @@ class SignIn:
                 return self.choose()
         except (DaemonUnavailableError, DaemonError):
             return self._waiting()
+        return self.poll_power()
+
+    def poll_power(self) -> Screen:
+        """While an update installs the daemon holds the turning off (D130):
+        a screen that says so, asked again every second, until it goes."""
+        held = held_power(self._daemon)
+        if held:
+            return Screen("power_held", self.default_language, power_held_data(held))
         return Screen("turning_off", self.default_language)
+
+    def cancel_power(self) -> Screen:
+        try:
+            self._daemon.cancel_power()
+        except (DaemonUnavailableError, DaemonError):
+            pass
+        return self.choose()
+
+
+def held_power(daemon) -> str:
+    """The action the daemon holds, "shutdown" or "reboot", or "" when it
+    holds none or cannot be asked."""
+    try:
+        action, held = daemon.power_state()
+    except (DaemonUnavailableError, DaemonError):
+        return ""
+    return action if held else ""
+
+
+def power_held_data(action: str) -> dict:
+    return {"action": action, "polling": True, "poll": "poll_power"}
 
 
 class Lock:
@@ -424,7 +453,20 @@ class Lock:
         try:
             if choice == "off":
                 self._daemon.shutdown()
-                return self._screen("turning_off")
+                return self.poll_power()
+        except (DaemonUnavailableError, DaemonError):
+            pass
+        return self.back()
+
+    def poll_power(self) -> Screen:
+        held = held_power(self._daemon)
+        if held:
+            return self._screen("power_held", **power_held_data(held))
+        return self._screen("turning_off")
+
+    def cancel_power(self) -> Screen:
+        try:
+            self._daemon.cancel_power()
         except (DaemonUnavailableError, DaemonError):
             pass
         return self.back()
@@ -441,6 +483,7 @@ SIGN_IN_ACTIONS: dict[str, tuple[str, ...]] = {
     "blocked": ("ask_adult", "back"),
     "adult": ("submit_adult_password", "back"),
     "power": ("power",),
+    "power_held": ("cancel_power", "poll_power"),
     "starting": (),
     "turning_off": (),
 }
@@ -451,6 +494,7 @@ LOCK_ACTIONS: dict[str, tuple[str, ...]] = {
     "adult_password": ("submit_adult_password", "back"),
     "adult_choice": ("adult_choice", "back"),
     "power": ("power",),
+    "power_held": ("cancel_power", "poll_power"),
     "unlocking": (),
     "ending": (),
     "turning_off": (),

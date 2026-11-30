@@ -11,6 +11,7 @@ from kidux import log, paths
 from .accounts import SystemAccounts
 from .attention import Chords, InputWatcher
 from .bus import BusObject
+from . import holding
 from .gate import Gate, PolkitAuthority
 from .locker import Locker
 from .logind import SessionWatcher, SleepGuard, SystemLogind
@@ -119,11 +120,35 @@ def serve(
                 running = True
             if not running:
                 watching["source"] = 0
+                # The job has ended: a turning off held for it goes now.
+                service.poll_power()
             return GLib.SOURCE_CONTINUE if running else GLib.SOURCE_REMOVE
 
         watching["source"] = GLib.timeout_add(500, poll)
 
     service.on_update_started = watch_update
+
+    # --- a turning off or a restart held while something installs (D130),
+    # asked about every two seconds until it goes or is cancelled.
+    power_watch = {"source": 0}
+
+    def watch_power() -> None:
+        if power_watch["source"]:
+            return
+
+        def poll() -> bool:
+            try:
+                held = service.poll_power()
+            except Exception:
+                logger.exception("could not ask whether the turning off may go")
+                held = True
+            if not held:
+                power_watch["source"] = 0
+            return GLib.SOURCE_CONTINUE if held else GLib.SOURCE_REMOVE
+
+        power_watch["source"] = GLib.timeout_add_seconds(holding.POLL_SECONDS, poll)
+
+    service.on_power_pending = watch_power
 
     # --- an adult's tool: its unit, asked about every second while it is open,
     # so that its program closed by the adult is seen (tools.py).
@@ -148,7 +173,8 @@ def serve(
     service.on_tool_started = watch_tool
     if service.updates is not None and service.updates.resume():
         watch_update()
-
+    if service.resume_power():
+        watch_power()
     # --- sessions, from logind -------------------------------------------------
     if watch_sessions:
         def appeared(info):

@@ -234,6 +234,14 @@
       <arg name="outcome" type="s"/>
       <arg name="detail" type="s"/>
     </signal>
+    <method name="PowerState">
+      <arg name="action" type="s" direction="out"/>
+      <arg name="held" type="b" direction="out"/>
+    </method>
+    <method name="CancelPower"/>
+    <signal name="PowerPending">
+      <arg name="action" type="s"/>
+    </signal>
   </interface>
 
   <interface name="org.kidux.Daemon1.Network1">

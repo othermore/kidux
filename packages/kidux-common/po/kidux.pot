@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 17:09+0100\n"
+"POT-Creation-Date: 2026-11-29 20:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,7 +217,7 @@ msgstr ""
 msgid "Children"
 msgstr ""
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1867
+#: packages/kidux-greeter/kidux_greeter/view.py:1888
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -1091,6 +1091,18 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:316
 msgid "Open"
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/words.py:319
+msgid ""
+"The computer is finishing an update. It will turn off by itself when it is "
+"done. Please leave it plugged in."
+msgstr ""
+
+#: packages/kidux-greeter/kidux_greeter/words.py:321
+msgid ""
+"The computer is finishing an update. It will restart by itself when it is "
+"done. Please leave it plugged in."
 msgstr ""
 
 #: packages/kidux-launcher/kidux_launcher/model.py:61

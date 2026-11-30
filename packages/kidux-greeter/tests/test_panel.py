@@ -141,6 +141,7 @@ class ManagedDaemon(FakeDaemon):
 
     def reboot(self):
         self.calls.append(("reboot",))
+        self.held = "reboot" if self.holds else ""
 
     #: Which modules are enabled for whom, as Modules1.List answers it.
     enabled = None
@@ -1157,6 +1158,8 @@ def test_every_panel_screen_has_a_way_forward(panel, daemon, with_settings):
                panel.look_for_updates(), panel.restart_now(), panel.advanced(), panel.power(),
                panel.tab("network"), panel.ask_wifi_password("Neighbours"),
                panel.ask_forget_wifi("Home")]
+    daemon.holds = True
+    screens.append(panel.restart_now())
     for screen in screens:
         check(screen, PANEL_ACTIONS)
     assert set(names(screens)) == set(PANEL_ACTIONS)
@@ -1616,6 +1619,19 @@ def test_a_drive_the_daemon_could_not_take_out_says_something_went_wrong(panel, 
     screen = panel.take_out("KIDUX")
     assert (screen.name, screen.notice, screen.data["said"]) == (
         "panel_files", words.SOMETHING_WENT_WRONG, None)
+
+
+# --- a restart held while an update installs (D130) ------------------------------
+
+def test_restart_now_waits_for_an_update_still_installing(panel, daemon):
+    daemon.holds = True
+    screen = panel.restart_now()
+    assert (screen.name, screen.owner, screen.data["action"]) == ("power_held", "panel",
+                                                                   "reboot")
+    assert PANEL_ACTIONS["power_held"] == ("cancel_power", "poll_power")
+    assert panel.cancel_power().name == "panel_system"
+    daemon.holds = False
+    assert panel.restart_now().name == "turning_off"
 
 
 # --- the text console (D128) ------------------------------------------------------

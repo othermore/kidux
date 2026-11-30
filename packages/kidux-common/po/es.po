@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 17:09+0100\n"
+"POT-Creation-Date: 2026-11-29 20:11+0100\n"
 "PO-Revision-Date: 2026-10-03 18:28+0200\n"
 "Last-Translator: Antonio Morales Garcia <info@kidux.org>\n"
 "Language-Team: Spanish\n"
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Children"
 msgstr "Niños"
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1867
+#: packages/kidux-greeter/kidux_greeter/view.py:1888
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -1155,6 +1155,22 @@ msgstr ""
 #: packages/kidux-greeter/kidux_greeter/words.py:316
 msgid "Open"
 msgstr "Abrir"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:319
+msgid ""
+"The computer is finishing an update. It will turn off by itself when it is "
+"done. Please leave it plugged in."
+msgstr ""
+"El ordenador está terminando una actualización. Se apagará solo cuando "
+"acabe. Déjalo enchufado."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:321
+msgid ""
+"The computer is finishing an update. It will restart by itself when it is "
+"done. Please leave it plugged in."
+msgstr ""
+"El ordenador está terminando una actualización. Se reiniciará solo cuando "
+"acabe. Déjalo enchufado."
 
 #: packages/kidux-launcher/kidux_launcher/model.py:61
 #, python-brace-format

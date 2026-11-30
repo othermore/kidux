@@ -101,6 +101,8 @@ class Daemon(Protocol):
     def tool_state(self) -> str: ...
     def last_closed(self) -> tuple[str, str]: ...
     def take_out_drive(self, name: str) -> None: ...
+    def power_state(self) -> tuple[str, bool]: ...
+    def cancel_power(self) -> None: ...
 
 
 class SystemDaemon:
@@ -282,6 +284,12 @@ class SystemDaemon:
 
     def reboot(self):
         self._client.reboot()
+
+    def power_state(self):
+        return self._client.power_state()
+
+    def cancel_power(self):
+        self._client.cancel_power()
 
     # --- signals -------------------------------------------------------------
 

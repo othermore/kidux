@@ -868,12 +868,28 @@ class Panel(_NewChild):
 
     def restart_now(self) -> Screen:
         """After an update that needs it. No child has a session: the update
-        could not have been installed otherwise."""
+        could not have been installed otherwise. While something still
+        installs, the daemon holds the restart (D130), and the panel says so."""
         try:
             self._daemon.reboot()
         except (DaemonUnavailableError, DaemonError):
             return self.system(words.SOMETHING_WENT_WRONG)
+        return self.poll_power()
+
+    def poll_power(self) -> Screen:
+        from .flow import held_power, power_held_data
+
+        held = held_power(self._daemon)
+        if held:
+            return self._screen("power_held", **power_held_data(held))
         return self._screen("turning_off")
+
+    def cancel_power(self) -> Screen:
+        try:
+            self._daemon.cancel_power()
+        except (DaemonUnavailableError, DaemonError):
+            pass
+        return self.system()
 
     def tab(self, page: str) -> Screen:
         return {"children": self.children, "modules": self.modules,
@@ -1297,4 +1313,5 @@ PANEL_ACTIONS = {
     "panel_network": ("refresh_network", "poll_network", "ask_wifi_password", "connect_wifi",
                       "ask_forget_wifi", "forget_wifi", "tab", "close"),
     "turning_off": (),
+    "power_held": ("cancel_power", "poll_power"),
 }

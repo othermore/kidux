@@ -14,6 +14,9 @@ kidux-daemon (0.3.41) trixie; urgency=medium
     opens. The children's files open in a folder named Children in the
     computer's language, and the file manager can reach nothing of the
     sign-in screen's but its display.
+  * The computer is not turned off or restarted while an update installs:
+    it finishes the update first and then turns off or restarts by itself,
+    unless the adult or the child cancels.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
 

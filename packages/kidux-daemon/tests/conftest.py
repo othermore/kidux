@@ -37,6 +37,9 @@ def roots(tmp_path, monkeypatch):
     # For a daemon started in a subprocess, which reads it when it imports
     # kiduxd.updates: the machine's own, under /run/kidux, is root's.
     monkeypatch.setenv("KIDUX_UPDATE_STATUS", str(tmp_path / "update.status"))
+    monkeypatch.setenv("KIDUX_POWER_PENDING", str(tmp_path / "power.pending"))
+    from kiduxd import holding
+    monkeypatch.setattr(holding, "PENDING", tmp_path / "power.pending")
     monkeypatch.setenv("KIDUX_CHROMIUM_FLAGS", str(tmp_path / "etc" / "chromium-flags"))
     monkeypatch.setenv("KIDUX_INPUT_XML", str(tmp_path / "etc" / "input.xml"))
     monkeypatch.setenv("KIDUX_APT_STATISTICS", str(tmp_path / "etc" / "61kidux-statistics"))

@@ -7,25 +7,38 @@ says it is installed all the same (D124). Then the System
 page's Advanced settings (D52): Chromium's options, set from the command
 line before the panel opened, shown on their page, and saved again from it.
 
-Last, Debian's daily upgrade fenced as the panel's install is (D115), with
+Then Debian's daily upgrade fenced as the panel's install is (D115), with
 a stand-in for it that only leaves a mark and waits, so that nothing needs
 to be there to install: under Leo's session it is skipped; when Leo logs
 out the daemon starts it; and Leo, signing in while it runs, waits on the
 sign-in screen and gets in once it has finished.
+
+Last, the computer is not turned off in the middle of an installation
+(D130), with a slow update of the tests' own whose postinst waits:
+Restart asked on the sign-in screen while it installs says that the
+computer will restart by itself and offers Cancel; the computer restarts
+when the update ends, and the package is whole after the start.
 """
 
 import time
 
 from sessionlib import (
+    ADULT_PASSWORD,
+    CHILD,
     CHILD_PASSWORD,
+    REPO,
     Machine,
     active_terminal,
+    boot_id,
     child_session,
+    copy,
     children_count,
     greeter_log,
     open_panel,
     report,
     root,
+    shlex_quote,
+    up,
     wait,
 )
 
@@ -39,6 +52,97 @@ STAND_IN = "/etc/systemd/system/apt-daily-upgrade.service.d/zz-kidux-test.conf"
 RAN = "/var/tmp/daily-upgrade.ran"
 #: How long the stand-in takes, long enough for Leo to try to sign in.
 STAND_IN_SECONDS = 45
+
+
+#: The tests' slow update (D130): kidux-test-slow, its postinst writing a
+#: mark and waiting, from a repository of the machine's own.
+SLOW_SECONDS = 40
+SLOW_MARK = "/var/tmp/slow.mark"
+SLOW = r"""set -e
+old="$1"; new="$2"; seconds="$3"
+base=/var/tmp/slow
+dpkg --purge kidux-test-slow >/dev/null 2>&1 || true
+rm -rf "$base"; mkdir -p "$base/repo"
+for v in "$old" "$new"; do
+  t="$base/$v"; mkdir -p "$t/DEBIAN"
+  printf 'Package: kidux-test-slow\nVersion: %s\nArchitecture: all\nMaintainer: Kidux tests <tests@kidux.invalid>\nDescription: a slow update the tests install\n' "$v" > "$t/DEBIAN/control"
+  if [ "$v" = "$new" ]; then
+    printf '#!/bin/sh\nif [ "$1" = configure ]; then\n  echo start >> /var/tmp/slow.mark\n  sleep %s\n  echo end >> /var/tmp/slow.mark\nfi\n' "$seconds" > "$t/DEBIAN/postinst"
+    chmod 755 "$t/DEBIAN/postinst"
+  fi
+  dpkg-deb --root-owner-group --build "$t" "$base/kidux-test-slow_${v}_all.deb" >/dev/null
+done
+DEBIAN_FRONTEND=noninteractive apt-get install -y -o DPkg::Lock::Timeout=600 "$base/kidux-test-slow_${old}_all.deb" >/dev/null
+cp "$base/kidux-test-slow_${new}_all.deb" "$base/repo/"
+cd "$base/repo"
+deb="kidux-test-slow_${new}_all.deb"
+{ dpkg-deb -f "$deb"; printf 'Filename: ./%s\nSize: %s\nSHA256: %s\n\n' "$deb" "$(stat -c %s "$deb")" "$(sha256sum "$deb" | cut -d' ' -f1)"; } > Packages
+printf 'Origin: slow\nLabel: slow\nSuite: slow\nCodename: slow\nDate: %s\nSHA256:\n %s %s Packages\n' "$(date -u '+%a, %d %b %Y %H:%M:%S UTC')" "$(sha256sum Packages | cut -d' ' -f1)" "$(stat -c %s Packages)" > Release
+echo "deb [trusted=yes] file:$base/repo ./" > /etc/apt/sources.list.d/kidux-test-slow.list
+rm -f /var/tmp/slow.mark
+"""
+#: A client of the daemon's, as the panel is: unlocks and asks for the updates.
+APPLY = """#!/usr/bin/python3
+import sys
+from gi.repository import Gio, GLib
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+def call(method, interface, signature, arguments, answer=None):
+    return bus.call_sync("org.kidux.Daemon1", "/org/kidux/Daemon1",
+                         "org.kidux.Daemon1." + interface, method,
+                         GLib.Variant(signature, arguments), GLib.VariantType(answer)
+                         if answer else None, 0, 30000, None)
+token = call("Unlock", "Parental1", "(s)", (sys.argv[1],), "(s)").unpack()[0]
+call("ApplyUpdates", "System1", "(s)", (token,))
+"""
+APPLY_PATH = "/usr/local/lib/kidux-tests/apply-updates.py"
+
+
+def slow_update(old: str, new: str) -> bool:
+    """`old` installed, `new` waiting with its slow postinst, and the job asked."""
+    made = root(f"sh -c {shlex_quote(SLOW)} slow {old} {new} {SLOW_SECONDS}", timeout=600)
+    script = REPO / "build" / "vm" / "apply-updates.py"
+    script.write_text(APPLY)
+    copy(script, APPLY_PATH)
+    script.unlink()
+    asked = root(f"runuser -u debian -- python3 {APPLY_PATH} {shlex_quote(ADULT_PASSWORD)}")
+    return made.returncode == 0 and asked.returncode == 0 and wait(
+        lambda: "start" in root(f"cat {SLOW_MARK} 2>/dev/null").stdout, 240, 1)
+
+
+def slow_installed(version: str) -> bool:
+    """The slow package at `version`, configured, and nothing of dpkg's half done."""
+    return (root("dpkg-query -W -f='${db:Status-Abbrev} ${Version}' kidux-test-slow"
+                 ).stdout.strip() == f"ii  {version}"
+            and root("dpkg --audit").stdout.strip() == ""
+            and "end" in root(f"cat {SLOW_MARK}").stdout)
+
+
+def restarted(before: str, seconds: int = 300) -> bool:
+    return wait(lambda: up() and boot_id() not in ("", before), seconds, 3)
+
+
+def held_restart(machine: Machine) -> None:
+    """Restart on the sign-in screen while the slow update installs (D130)."""
+    report("the tests' slow update installs from the panel's job", slow_update("1.0", "1.1"),
+           root(f"tail -3 {AUDIT}").stdout)
+    before = boot_id()
+    asked = machine.mark()
+    machine.monitor("system_powerdown")
+    machine.shown("power", asked, 15)
+    machine.key("tab")                           # from Cancel to Restart
+    held = machine.mark()
+    machine.key("ret")
+    shown = machine.shown("power_held", held, 15)
+    machine.still(2)
+    machine.screenshot("power-held")
+    report("Restart, asked while it installs, is held: the screen says the computer will "
+           "restart by itself, and offers Cancel",
+           shown and audit_line("reboot held", "ok") and boot_id() == before,
+           greeter_log() + root(f"tail -3 {AUDIT}").stdout)
+    report("and the computer restarts by itself when the update ends",
+           restarted(before, SLOW_SECONDS + 300), root(f"tail -3 {AUDIT}").stdout)
+    report("with the package whole after the start", slow_installed("1.1"),
+           root("dpkg --audit; dpkg-query -W kidux-test-slow").stdout)
 
 
 def audit_line(action: str, outcome: str) -> bool:
@@ -265,3 +369,4 @@ def run(machine: Machine) -> None:
 
     suspending(machine)
     daily_upgrade(machine)
+    held_restart(machine)

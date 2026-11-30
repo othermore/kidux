@@ -366,6 +366,16 @@ class Client:
     def reboot(self) -> None:
         self.call("System1", "Reboot")
 
+    def power_state(self) -> tuple[str, bool]:
+        """The turning off or restart held while something installs:
+        ("shutdown" or "reboot", True), or ("", False) when none is."""
+        reply = self.call("System1", "PowerState", None, GLib.VariantType("(sb)"))
+        return reply[0], bool(reply[1])
+
+    def cancel_power(self) -> None:
+        """Forget the turning off or restart held: the computer stays on."""
+        self.call("System1", "CancelPower")
+
     def sleep_when_idle(self) -> str:
         """A screen left alone the minutes an adult chose: the computer
         suspends, unless the adult chose the screen off only or something

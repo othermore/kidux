@@ -31,6 +31,7 @@ panel-system-advanced   panel-system-advanced.png
 panel-system-power      panel-system-power.png
 panel-updates-found     panel-updates-found.png
 panel-updates-done      panel-updates-done.png
+power-held              power-held.png
 launcher                launcher.png
 launcher-with-module-open launcher-with-module-open.png
 module-two-open         module-two-open.png

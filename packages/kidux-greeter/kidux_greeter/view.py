@@ -746,8 +746,9 @@ class View:
             self._after(STUCK_SECONDS, "start")
         elif screen.name == "waiting":
             self._after(RETRY_SECONDS, "start")
-        elif screen.owner == "panel" and screen.data.get("polling"):
-            # A job is running: the page asks again every second.
+        elif screen.data.get("polling"):
+            # A job is running, or a turning off waits for one: the screen
+            # asks again every second.
             self._after(1, screen.data.get("poll", "poll_updates"), owner=None, poll=True)
         self._restart_idle()
 
@@ -755,6 +756,10 @@ class View:
         """What a stretch without a touch does on this screen, and how long a stretch is."""
         screen = self._screen
         if screen is None or screen.name in FINAL:
+            return None
+        if screen.name == "power_held":
+            # Waiting for an update, which the adult or the child chose to
+            # wait for; Cancel is the way back.
             return None
         if screen.name == "panel_files_open":
             # The keys and the pointer are the file manager's: the screen's
@@ -949,6 +954,22 @@ class View:
 
     _draw_starting = _draw_final
     _draw_turning_off = _draw_final
+
+    def _draw_power_held(self, screen, page, middle, bottom):
+        """A turning off or a restart that waits for an update to end
+        (D130): what it waits for, and Cancel."""
+        said = (words.POWER_HELD_RESTART if screen.data.get("action") == "reboot"
+                else words.POWER_HELD_OFF)
+        label = Gtk.Label(label=self._(said), wrap=True, max_width_chars=50,
+                          justify=Gtk.Justification.CENTER)
+        label.add_css_class("kidux-title")
+        middle.append(label)
+        middle.append(spinner())
+        cancel = self._button(vocabulary.CANCEL, self._ask("cancel_power"))
+        cancel.set_halign(Gtk.Align.CENTER)
+        middle.append(cancel)
+        self._focus = cancel
+
     _draw_unlocking = _draw_final
     _draw_ending = _draw_final
     _draw_restarting = _draw_final

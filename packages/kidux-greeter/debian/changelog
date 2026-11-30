@@ -7,6 +7,9 @@ kidux-greeter (0.2.61) trixie; urgency=medium
     longer wanted. The panel closes when the computer goes to sleep.
   * The Advanced page opens a text console, for the administrator's own
     name and password, for repairs.
+  * Turning off or restarting while an update installs shows a screen that
+    says the computer will do it by itself once the update is done, with
+    Cancel.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 13:04:13 +0100
 

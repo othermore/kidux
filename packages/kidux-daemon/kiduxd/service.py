@@ -29,7 +29,7 @@ from .access import (
 )
 from .adults import AdultPassword
 from .advanced import check_flags, write_flags, write_input
-from . import drives, power, statistics
+from . import drives, holding, power, statistics
 from .children import Children
 from .config import Config
 from .errors import (
@@ -202,6 +202,12 @@ class Service:
         #: daemon that cannot. Where kidux-drive remembers the drives.
         self.take_out_drive = take_out_drive
         self.drives_state = drives.STATE
+        #: The turning off or restart asked while something installs, "" when
+        #: none is (holding.py, D130), kept in `power_file` too; and what is
+        #: called when one is held, so that the main loop asks again.
+        self.power_file = holding.PENDING
+        self.power_pending = ""
+        self.on_power_pending: Callable[[], None] = lambda: None
 
     # --- the way in ----------------------------------------------------------
 
@@ -968,16 +974,87 @@ class Service:
     # --- System1 -------------------------------------------------------------
 
     def System1_Shutdown(self, caller: Caller) -> None:
-        self._audit("shutdown", "ok", caller=self._who(caller))
-        self.close_tool(LOCKED)
-        self.thaw_locked()
-        self.logind.power_off()
+        self._turn_off(caller, holding.SHUTDOWN)
 
     def System1_Reboot(self, caller: Caller) -> None:
-        self._audit("reboot", "ok", caller=self._who(caller))
+        self._turn_off(caller, holding.REBOOT)
+
+    def System1_PowerState(self, caller: Caller) -> tuple[str, bool]:
+        """The action held, and that it is: ("", False) when none is."""
+        return self.power_pending, bool(self.power_pending)
+
+    def System1_CancelPower(self, caller: Caller) -> None:
+        """The action held forgotten: the computer stays on."""
+        action, self.power_pending = self.power_pending, ""
+        holding.clear(self.power_file)
+        if action:
+            self._audit(f"{action} cancelled", "ok", caller=self._who(caller))
+            self._emit("System1", "PowerPending", "(s)", ("",))
+
+    def _turn_off(self, caller: Caller, action: str) -> None:
+        """Turn the computer off or restart it now, or, while something
+        installs, as soon as nothing does (D130): the action is pending,
+        said by `PowerPending`, and a second call replaces it."""
+        who = self._who(caller)
+        self.power_pending = action
+        holding.write(action, self.power_file)
+        if self._power_through(who):
+            return
+        self._audit(f"{action} held", "ok", caller=who)
+        self._emit("System1", "PowerPending", "(s)", (action,))
+        self.on_power_pending()
+
+    def _installing(self) -> bool:
+        """Whether something installs: this daemon's job, Debian's daily
+        upgrade, or anything else logind holds a shutdown for, as APT
+        does while dpkg runs."""
+        if self.updates is not None and self.updates.installing():
+            return True
+        return holding.blocked(self.logind.block_inhibited())
+
+    def _power_through(self, who: str = "") -> bool:
+        """Ask logind for the action pending, unless something installs:
+        whether it was asked. One logind refuses for an inhibitor taken in
+        the meantime stays pending."""
+        action = self.power_pending
+        if not action or self._installing():
+            return False
         self.close_tool(LOCKED)
         self.thaw_locked()
-        self.logind.reboot()
+        fields = {"caller": who} if who else {}
+        try:
+            if action == holding.SHUTDOWN:
+                self.logind.power_off()
+            else:
+                self.logind.reboot()
+        except Failed as error:
+            if holding.refused_for_a_block(error):
+                return False
+            self.power_pending = ""
+            holding.clear(self.power_file)
+            self._audit(action, "failed", detail=str(error), **fields)
+            raise
+        self.power_pending = ""
+        holding.clear(self.power_file)
+        self._audit(action, "ok", **fields)
+        return True
+
+    def poll_power(self) -> bool:
+        """Asked every two seconds while an action is held, and when the
+        daemon's own job ends: whether it is still held."""
+        if not self.power_pending:
+            return False
+        try:
+            return not self._power_through()
+        except Failed:
+            _log.exception("could not turn the computer off as asked")
+            return False
+
+    def resume_power(self) -> bool:
+        """After the daemon starts: an action held before it stopped, as an
+        update that replaces the daemon leaves it. Whether one is."""
+        self.power_pending = holding.read(self.power_file)
+        return bool(self.power_pending)
 
     # --- suspend (power.py, D119) ------------------------------------------------
 
