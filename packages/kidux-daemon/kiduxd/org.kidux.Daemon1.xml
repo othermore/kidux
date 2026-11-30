@@ -256,4 +256,21 @@
       <arg name="ssid" type="s" direction="in"/>
     </method>
   </interface>
+
+  <interface name="org.kidux.Daemon1.Tools1">
+    <method name="OpenFiles">
+      <arg name="token" type="s" direction="in"/>
+      <arg name="display" type="s" direction="in"/>
+    </method>
+    <method name="Close">
+      <arg name="reason" type="s" direction="in"/>
+    </method>
+    <method name="State">
+      <arg name="tool" type="s" direction="out"/>
+    </method>
+    <signal name="Closed">
+      <arg name="tool" type="s"/>
+      <arg name="reason" type="s"/>
+    </signal>
+  </interface>
 </node>

@@ -79,6 +79,7 @@ A child's own work is in `/home/<user>/`, which Kidux never touches.
 /usr/libexec/kidux-daemon            the daemon
 /usr/libexec/kidux-firstboot         runs once per machine, before the daemon
 /usr/libexec/kidux-update            one update job, in a unit of its own
+/usr/libexec/kidux-files             the adult's files, in a unit of its own
 /usr/libexec/kidux-greeter           the sign-in and lock screens
 /usr/libexec/kidux-launcher          the child's screen
 /usr/libexec/kidux-module-hello      the reference module's program
@@ -97,6 +98,9 @@ Nothing a person types is on the `PATH`.
 `kidux-update.service` exists only while an update job runs: the daemon
 starts it through systemd, and its status file is
 `/run/kidux/update.status`, in the daemon's runtime directory.
+`kidux-files.service` exists only while the adult's files are open, and
+its view of the children's folders is `/run/kidux-files`, in its own mount
+namespace (daemon.md section 17).
 
 ### Configuration our packages install
 
@@ -104,6 +108,7 @@ starts it through systemd, and its status file is
 /usr/share/kidux/greetd.toml                        greetd, pointed at by
 /usr/lib/systemd/system/greetd.service.d/kidux.conf   this drop-in
 /usr/share/kidux/labwc/{kiosk,desk}/                the child's compositor's configurations
+/usr/share/kidux/labwc/files/                       the compositor of the adult's files
 /usr/lib/systemd/system/kidux-daemon.service
 /usr/lib/systemd/system/kidux-firstboot.service
 /usr/lib/systemd/system/kidux-locker@.service       the lock screen, per child

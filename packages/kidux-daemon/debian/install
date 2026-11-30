@@ -1,6 +1,7 @@
 bin/kidux-daemon                     usr/libexec
 bin/kidux-firstboot                  usr/libexec
 bin/kidux-update                     usr/libexec
+bin/kidux-files                      usr/libexec
 data/org.kidux.Daemon1.conf          usr/share/dbus-1/system.d
 data/org.kidux.Daemon1.service       usr/share/dbus-1/system-services
 data/org.kidux.daemon.policy         usr/share/polkit-1/actions

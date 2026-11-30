@@ -6,6 +6,7 @@ from gi.repository import Gio, GLib
 
 from .errors import Busy, Failed
 from .locker import LOCK_VT
+from .tools import FILES, UNITS
 from .updates import (DAILY, RUNNING, SCRIPT, STATUS, UNIT, UNIT_GONE, UNIT_RUNNING,
                       UNIT_UNKNOWN)
 
@@ -171,6 +172,57 @@ class SystemMachine:
             if "exists" in str(error) or "already" in str(error):
                 raise Busy("an update is already running") from error
             raise
+
+    # --- the adult's tools (tools.py) -------------------------------------------
+
+    def start_tool(self, tool: str, arguments: list[str]) -> None:
+        """Start an adult's tool: the files, a transient unit as root in a
+        mount namespace of its own, which /usr/libexec/kidux-files sets up
+        before it runs the file manager as the trusted screens' user. Its
+        walls leave a command typed into the file manager's *Open with* no
+        more than the file manager itself can do: the system read-only but
+        for the drives and the homes the view shows, no network, no system
+        bus, and no other process to see or signal."""
+        if tool != FILES:
+            self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StartUnit",
+                       GLib.Variant("(ss)", (UNITS[tool], "fail")), "(o)")
+            return
+        program = "/usr/libexec/kidux-files"
+        properties = [
+            ("Description", GLib.Variant("s", "Kidux: the adult's files")),
+            ("ExecStart", GLib.Variant("a(sasb)", [(program, [program, *arguments], False)])),
+            ("PrivateMounts", GLib.Variant("b", True)),
+            ("PrivateTmp", GLib.Variant("b", True)),
+            ("PrivateNetwork", GLib.Variant("b", True)),
+            ("PrivatePIDs", GLib.Variant("s", "yes")),
+            ("ProtectSystem", GLib.Variant("s", "strict")),
+            ("ReadWritePaths", GLib.Variant("as", ["/media", "/home"])),
+            ("InaccessiblePaths", GLib.Variant("as", ["/run/dbus/system_bus_socket"])),
+            ("RuntimeDirectory", GLib.Variant("as", ["kidux-files"])),
+            ("CollectMode", GLib.Variant("s", "inactive-or-failed")),
+        ]
+        try:
+            self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StartTransientUnit",
+                       GLib.Variant("(ssa(sv)a(sa(sv)))", (UNITS[tool], "fail", properties, [])),
+                       "(o)")
+        except Failed as error:
+            if "exists" in str(error) or "already" in str(error):
+                raise Busy("the files are open already") from error
+            raise
+
+    def stop_tool(self, tool: str) -> None:
+        self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "StopUnit",
+                   GLib.Variant("(ss)", (UNITS[tool], "replace")), "(o)")
+
+    def tool_running(self, tool: str) -> bool | None:
+        """Whether the tool's unit runs; None when systemd does not answer."""
+        try:
+            path = self._call(SYSTEMD, SYSTEMD_PATH, SYSTEMD_MANAGER, "GetUnit",
+                              GLib.Variant("(s)", (UNITS[tool],)), "(o)", WATCH_TIMEOUT_MS)[0]
+            state = self._unit_property(path, "Unit", "ActiveState", WATCH_TIMEOUT_MS)
+        except Failed as error:
+            return False if getattr(error, "remote", "") == NO_SUCH_UNIT else None
+        return state in RUNNING
 
     def modules_offered(self) -> tuple[str, str]:
         """What apt's lists and dpkg say about the module packages, for

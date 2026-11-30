@@ -11,8 +11,10 @@ audited with its outcome. Passwords and tokens are never audited: kidux.log
 drops them whatever is passed in, and nothing here passes them.
 """
 
+import re
 import subprocess
 import time
+from pathlib import Path
 from dataclasses import replace
 from datetime import datetime
 from typing import Callable
@@ -46,6 +48,7 @@ from .logind import Logind
 from .network import Network
 from .sessions import Timekeeper, Tracked
 from .tokens import Tokens
+from .tools import ATTENTION, CLOSE_REASONS, FILES, LOCKED, Tools
 from .updates import Updates
 
 _log = log.get_logger("service")
@@ -88,6 +91,18 @@ class SystemClock:
 Emit = Callable[[str, str, str, tuple], None]
 
 
+def greeter_display_exists(display: str) -> bool:
+    """Whether the trusted screens' cage has the display `display`: its
+    socket in their user's runtime directory."""
+    import pwd
+
+    try:
+        uid = pwd.getpwnam(paths.GREETER_USER).pw_uid
+    except KeyError:
+        return False
+    return Path(f"/run/user/{uid}/{display}").is_socket()
+
+
 class Later:
     """An answer that takes time, such as a website's: `work`, run by the
     bus layer in a thread of its own so that the daemon goes on answering
@@ -116,13 +131,14 @@ class Service:
         modules_offered: Callable[[], tuple[str, str]] | None = None,
         network: Network | None = None,
         kidux_packages: Callable[[], str] | None = None,
+        tools_machine=None,
     ) -> None:
         config = Config.load()
         self.gate = gate
         self.accounts = accounts
         self.logind = logind
         self.adults = adults or AdultPassword()
-        self.tokens = tokens or Tokens(config.idle_lock_minutes * 60)
+        self.tokens = tokens if tokens is not None else Tokens(config.idle_lock_minutes * 60)
         self._clock = clock or SystemClock()
         self.children = children or Children(accounts, logind)
         self.locker = locker
@@ -169,6 +185,16 @@ class Service:
         self.network = network
         #: What dpkg says about the Kidux packages (Machine.kidux_packages).
         self.kidux_packages = kidux_packages
+        #: The adult's tools, the files and the text console (tools.py); None
+        #: on a daemon that cannot start them.
+        self.tools = (Tools(machine=tools_machine, tokens=self.tokens,
+                            emit=lambda *signal: self._emit(*signal), audit=audit)
+                      if tools_machine is not None else None)
+        #: Called when a tool opens, so the main loop watches for its end.
+        self.on_tool_started: Callable[[], None] = lambda: None
+        #: Whether a display of the trusted screens' cage is there, by its
+        #: socket in their runtime directory; replaced in the tests.
+        self.greeter_display_exists = greeter_display_exists
 
     # --- the way in ----------------------------------------------------------
 
@@ -178,7 +204,10 @@ class Service:
         return handler(caller, *args)
 
     def connection_closed(self, unique_name: str) -> None:
-        """A connection left the bus: whatever token it held is dead."""
+        """A connection left the bus: whatever token it held is dead, and
+        an adult's tool it opened is closed."""
+        if self.tools is not None and self.tools.closes_with(unique_name):
+            self.tools.close(LOCKED)
         if self.tokens.revoke_name(unique_name):
             self._audit("panel locked", "ok", reason="connection closed")
 
@@ -308,6 +337,8 @@ class Service:
         return token
 
     def Parental1_Lock(self, caller: Caller, token: str) -> None:
+        if self.tools is not None and self.tools.closes_with(caller.unique_name):
+            self.tools.close(LOCKED)
         if self.tokens.revoke(token, caller.unique_name):
             self._audit("panel locked", "ok", caller=self._who(caller))
 
@@ -577,6 +608,9 @@ class Service:
             self._audit("second session", "noticed", child=username, session=info["id"])
             return
 
+        # A child's session has the screen: an adult's tool open over the
+        # sign-in screen is closed with the panel.
+        self.close_tool(LOCKED)
         _, usage, _ = self.timekeeper.load(username)
         tracked = Tracked(
             username=username,
@@ -658,6 +692,9 @@ class Service:
         if source == "lid_closed":
             self.lid_closed()
             return
+        # Whatever screen follows is a trusted one (D16): an adult's tool in
+        # front closes first, and the panel with it.
+        self.close_tool(ATTENTION)
         for tracked in self.timekeeper.sessions.values():
             if not tracked.locked:
                 self._lock(tracked, "power_button")
@@ -680,6 +717,7 @@ class Service:
     def _unlock(self, tracked: Tracked, grace_seconds: int | None = None) -> None:
         if self.locker is None:
             raise Failed("this daemon cannot unlock sessions")
+        self.close_tool(LOCKED)
         self.locker.unlock(tracked)
         tracked.lock = "none"
         tracked.unlocked_at = self._clock.mono()
@@ -924,11 +962,13 @@ class Service:
 
     def System1_Shutdown(self, caller: Caller) -> None:
         self._audit("shutdown", "ok", caller=self._who(caller))
+        self.close_tool(LOCKED)
         self.thaw_locked()
         self.logind.power_off()
 
     def System1_Reboot(self, caller: Caller) -> None:
         self._audit("reboot", "ok", caller=self._who(caller))
+        self.close_tool(LOCKED)
         self.thaw_locked()
         self.logind.reboot()
 
@@ -1021,6 +1061,7 @@ class Service:
 
     def stopping(self) -> None:
         """The daemon was asked to stop."""
+        self.close_tool(LOCKED)
         self.thaw_locked()
 
     def _updates(self) -> Updates:
@@ -1095,3 +1136,49 @@ class Service:
         self._require_token(caller, token)
         self._network().forget(ssid)
         self._audit("wifi forget", "started", caller=self._who(caller), network=ssid)
+
+    # --- Tools1: the adult's tools (tools.py, D127, D128) ----------------------
+
+    def _tools(self) -> Tools:
+        if self.tools is None:
+            raise Failed("this daemon cannot open the adult's tools")
+        return self.tools
+
+    def _require_trusted_screen(self, caller: Caller) -> None:
+        """Only the trusted screens' user, or root, may close a tool: it
+        takes access away and gives none, so it needs no token."""
+        if caller.uid != 0 and caller.uid != self.accounts.uid_of(paths.GREETER_USER):
+            raise NotAuthorized("only the trusted screens may close the adult's tools")
+
+    def Tools1_OpenFiles(self, caller: Caller, token: str, display: str) -> None:
+        """The file manager over the children's folders and the drives,
+        drawn on the trusted screen whose display is `display`."""
+        self._require_token(caller, token)
+        if not re.fullmatch(r"wayland-[0-9]+", display or "") \
+                or not self.greeter_display_exists(display):
+            raise InvalidArgument("that is not a display of the trusted screens")
+        config = Config.load()
+        children = [f"{child['username']}={child['display_name']}"
+                    for child in self.children.list()]
+        self._tools().start(FILES, caller.unique_name, token,
+                            [display, str(config.default_language), *children])
+        self._audit("files opened", "ok", caller=self._who(caller))
+        self.on_tool_started()
+
+    def Tools1_Close(self, caller: Caller, reason: str) -> None:
+        self._require_trusted_screen(caller)
+        if reason not in CLOSE_REASONS:
+            raise InvalidArgument(f"a tool closes as {' or '.join(CLOSE_REASONS)}")
+        self._tools().close(reason)
+
+    def Tools1_State(self, caller: Caller) -> str:
+        return self.tools.state() if self.tools is not None else "none"
+
+    def close_tool(self, reason: str) -> None:
+        """Close the adult's tool that is open, if one is."""
+        if self.tools is not None:
+            self.tools.close(reason)
+
+    def poll_tool(self) -> bool:
+        """Whether a tool is still open; one whose program ended is closed."""
+        return self.tools.poll() if self.tools is not None else False

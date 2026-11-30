@@ -5,6 +5,8 @@ kidux-session (0.5.22) trixie; urgency=medium
     modules' Open and Save windows; a file saved there is on it as soon as
     the module has finished saving. The computer's own disk is never
     offered.
+  * The file manager the adult panel opens over the children's files,
+    which no child's session can start.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:12:51 +0100
 

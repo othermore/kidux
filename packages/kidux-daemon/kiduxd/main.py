@@ -50,6 +50,7 @@ def build(connection: Gio.DBusConnection, accounts=None, logind=None, authority=
         modules_offered=machine.modules_offered,
         network=Network(audit=log.audit),
         kidux_packages=machine.kidux_packages,
+        tools_machine=machine,
     )
     bus_object = BusObject(connection, service)
     return service, bus_object
@@ -122,6 +123,28 @@ def serve(
         watching["source"] = GLib.timeout_add(500, poll)
 
     service.on_update_started = watch_update
+
+    # --- an adult's tool: its unit, asked about every second while it is open,
+    # so that its program closed by the adult is seen (tools.py).
+    tool_watch = {"source": 0}
+
+    def watch_tool() -> None:
+        if tool_watch["source"]:
+            return
+
+        def poll() -> bool:
+            try:
+                open_ = service.poll_tool()
+            except Exception:
+                logger.exception("could not ask about the adult's tool")
+                open_ = True
+            if not open_:
+                tool_watch["source"] = 0
+            return GLib.SOURCE_CONTINUE if open_ else GLib.SOURCE_REMOVE
+
+        tool_watch["source"] = GLib.timeout_add(1000, poll)
+
+    service.on_tool_started = watch_tool
     if service.updates is not None and service.updates.resume():
         watch_update()
 

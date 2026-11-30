@@ -382,7 +382,7 @@ item ends green before the next starts, and each is its own commit.
 5. `firstboot.py` and `kidux-firstboot.service` (section 12).
 6. `system.py`: `Shutdown` and `Reboot` through logind.
 
-**Acceptance:** the integration suite of daemon.md section 17 is green for
+**Acceptance:** the integration suite of daemon.md section 18 is green for
 everything above; in the VM, `busctl` from the administrator's SSH session
 unlocks, creates a child and deletes it, `pamtester login <child> authenticate`
 accepts the password that was set, and the audit log shows every step. The
@@ -410,7 +410,7 @@ daemon.md sections 7, 8, 10 and 11.
    `Lock`, all audited.
 6. `attention.py` (section 11) with a fake evdev device in tests: `KEY_POWER`
    locks, Ctrl+Alt+Escape locks, no session means `AttentionRequested`.
-7. The adversarial VM run from daemon.md section 17, scripted in `ci/vm/`.
+7. The adversarial VM run from daemon.md section 18, scripted in `ci/vm/`.
 
 **Acceptance:** the scripted VM run passes end to end and the audit log read
 back from it holds every event in order: warned, locked, granted, continued,

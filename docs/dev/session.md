@@ -18,6 +18,7 @@ and D24, D25, D28 in `architecture.md`. The daemon it works with is in
 /usr/libexec/kidux-session                       section 3
 /usr/share/kidux/labwc/kiosk/                    rc.xml, menu.xml, themerc-override
 /usr/share/kidux/labwc/desk/                     the same, for a child with windows
+/usr/share/kidux/labwc/files/                    the adult's files' own, daemon.md section 17
 /usr/lib/kidux/session-inner
 /usr/lib/kidux/greeter-session                   sections 2 and 4
 /usr/lib/kidux/labwc-rc                          labwc's rc.xml with the pointer's part, section 3
@@ -53,7 +54,7 @@ machine that has them removes them.
 
 Depends on `adduser`, `greetd`, `cage`, `labwc` (0.8 in trixie), `xwayland`, `swaybg`,
 `swayidle`, `wlopm`, `wlr-randr`, `xdg-user-dirs`, `brightnessctl`, `plymouth`,
-`plymouth-label`, `polkitd`, `ntfs-3g`,
+`plymouth-label`, `polkitd`, `ntfs-3g`, `thunar`,
 `pipewire-audio`, `python3-gi`, `kidux-daemon`, `kidux-greeter`,
 `kidux-launcher`.
 
@@ -297,12 +298,16 @@ a web page or a link, as Step's *Open in browser* does with a local HTML
 file or a program's help with its web site, gets Kidux's answer, not a
 browser: `kidux-session` installs a `mimeapps.list` in
 `/usr/share/kidux/session/xdg` whose default for `text/html`,
-`application/xhtml+xml`, `x-scheme-handler/http` and
-`x-scheme-handler/https` is `kidux-closed.desktop`, which is in
-`/usr/share/kidux/session/share/applications`, kept out of every menu.
-Its program, `/usr/libexec/kidux-closed` (`kidux.closed`), sends the
-desktop's notification *That opens the internet, which is closed here.*,
-which the launcher shows as a bubble from the module whose scope sent it
+`application/xhtml+xml`, `x-scheme-handler/http`,
+`x-scheme-handler/https` and `inode/directory` is `kidux-closed.desktop`,
+which is in `/usr/share/kidux/session/share/applications`, kept out of
+every menu. A folder goes there too: the file manager is the adult's alone
+(D127, section 6), and a program that asks for one, as a module's *Show in
+folder* does, opens nothing. Its program, `/usr/libexec/kidux-closed`
+(`kidux.closed`), sends the desktop's notification *That opens the
+internet, which is closed here.*, or, when every link it was given is a
+folder, *Folders do not open here. To find a file, use Open in a
+module.*, which the launcher shows as a bubble from the module whose scope sent it
 (launcher.md section 2, D98), and exits 0, having opened nothing.
 `xdg-open`, GLib and KDE's KIO all choose by those files, read from the
 directories the session puts first; a KDE module's starter puts its own
@@ -479,6 +484,8 @@ and the machine is a Debian machine again. Nothing here is done by a
 | A theme of the child's changing the frame | The colours are a `themerc-override` in the configuration's own directory, root's | Nothing that matters: the look of a title bar. |
 | Everything else through polkit | The same rules file: for `kidux-children`, `YES` for `login1.power-off`, `login1.reboot`, `udisks2.filesystem-mount` on removable media; `NO` for any other action | Mounting fixed disks, changing the clock (`timedate1.set-time`), inhibiting shutdown, managing units. The micro:bit is a removable drive, hence the exception. |
 | A drive plugged in | Mounted by the system (section 7) with `nosuid,nodev,noexec` at `/media/<name>`; Chromium's policy blocks a `file:` address; the computer's own disk is never offered | Running a program brought on a stick, or reaching the computer's own disk as a drive. A child reads and writes every stick, and every child the same one: that is what it is for (D126). |
+| A file manager | Thunar, which `kidux-session` depends on for the adult's files, is given to `root:_greetd`, mode `0750` (`dpkg-statoverride`, set in `postinst` and taken back in `postrm`, kept by dpkg through Thunar's upgrades); a folder asked for in a child's session goes to `kidux-closed` | Browsing every file the child's user can reach, and running what a file manager runs. By its name, `xdg-open` or D-Bus (`org.freedesktop.FileManager1`, whose activation fails), it does not start. |
+| The adult's files | The panel opens them with the adult password, in a unit of their own as the trusted screens' user, over a view of the children's folders and the drives and nothing else, with walls around a command typed into *Open with* (daemon.md section 17) | The adult password becoming a key to the system: it is not root's, and writes nowhere on the system. |
 | Group `video` | Nothing: every child is in it (`accounts.CHILD_GROUPS`), and `_greetd` too, since `brightnessctl` writes the backlight's and the keyboard light's `brightness` files itself and Debian's rules give them to `video` (section 5, D61) | Reading and writing the console's framebuffer, `/dev/fb0`, which shows nothing while a compositor draws; opening the DRM card nodes, `/dev/dri/card*`, as a client that is not the compositor, which is no more than the `render` node every program draws with; and, on a machine with a webcam, `/dev/video*`, the camera. A module that must not see the camera does not exist yet; when one matters, the two `brightness` files go to a group of Kidux's own and the children leave `video`. |
 | SSH | `sshd_config.d`: `DenyGroups kidux-children` | A child with Python and a network. |
 | Sudo | Nothing to close: the daemon never adds a child to `sudo`. | |

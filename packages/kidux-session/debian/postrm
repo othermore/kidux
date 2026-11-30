@@ -12,6 +12,14 @@ case "$1" in
         if getent passwd _greetd >/dev/null && id -nG _greetd | grep -qw video; then
             deluser --quiet _greetd video >/dev/null 2>&1 || true
         fi
+        # The file manager everyone's again, as Thunar installs it.
+        if dpkg-statoverride --list /usr/bin/thunar >/dev/null 2>&1; then
+            dpkg-statoverride --remove /usr/bin/thunar >/dev/null 2>&1 || true
+            if [ -e /usr/bin/thunar ]; then
+                chown root:root /usr/bin/thunar
+                chmod 0755 /usr/bin/thunar
+            fi
+        fi
         # Debian's own boot splash again; the theme's files are already gone.
         if command -v plymouth-set-default-theme >/dev/null 2>&1 \
                 && [ "$(plymouth-set-default-theme)" = kidux ]; then

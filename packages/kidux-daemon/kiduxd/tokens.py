@@ -9,7 +9,9 @@ when any of these happens (D6, D26):
 - the connection it was issued to leaves the bus, because the panel closed,
   crashed or was killed;
 - it has not been used for the configured number of minutes, because a panel
-  left open in a living room is open to whoever walks past;
+  left open in a living room is open to whoever walks past, unless it is
+  held: an adult's tool opened with it is open (tools.py), which closes
+  for being left alone itself;
 - the same connection unlocks again: one token per connection.
 """
 
@@ -27,6 +29,8 @@ class _Token:
     unique_name: str
     uid: int
     last_used: float
+    #: A tool opened with it is open: it does not die of age meanwhile.
+    held: bool = False
 
 
 class Tokens:
@@ -60,7 +64,7 @@ class Tokens:
         ):
             raise NotUnlocked("the adult panel is not unlocked")
 
-        if self._clock() - token.last_used > self._timeout:
+        if not token.held and self._clock() - token.last_used > self._timeout:
             del self._by_name[unique_name]
             raise NotUnlocked("the adult panel was left unlocked too long")
 
@@ -77,6 +81,19 @@ class Tokens:
         """A new length for "too long", from the next check on."""
         self._timeout = timeout_seconds
 
+    def hold(self, unique_name: str) -> None:
+        """The token of `unique_name` does not die of age until `release`."""
+        token = self._by_name.get(unique_name)
+        if token is not None:
+            token.held = True
+
+    def release(self, unique_name: str) -> None:
+        """The token ages again, counted from now."""
+        token = self._by_name.get(unique_name)
+        if token is not None:
+            token.held = False
+            token.last_used = self._clock()
+
     def revoke_name(self, unique_name: str) -> bool:
         """The connection left the bus. True if it held a token."""
         return self._by_name.pop(unique_name, None) is not None
@@ -87,7 +104,7 @@ class Tokens:
         expired = [
             name
             for name, token in self._by_name.items()
-            if now - token.last_used > self._timeout
+            if not token.held and now - token.last_used > self._timeout
         ]
         return [self._by_name.pop(name).uid for name in expired]
 

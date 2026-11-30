@@ -9,9 +9,10 @@
 # the light's group are set again at once, and a screen finds both usable
 # without a restart; _greetd's group video, which the trusted screens
 # need to set the backlight and the light, and which takes effect at their
-# next start; and the directory where the keyboard's light is remembered
-# while the screen is off (D97), which debhelper's tmpfiles snippet below
-# makes at once.
+# next start; the file manager given to the trusted screens' user alone;
+# and the directory where the keyboard's light is remembered while the
+# screen is off (D97), which debhelper's tmpfiles snippet below makes at
+# once.
 
 set -e
 
@@ -33,6 +34,14 @@ case "$1" in
         # through brightnessctl, which needs group video (greeter.md).
         if getent passwd _greetd >/dev/null && ! id -nG _greetd | grep -qw video; then
             adduser --quiet _greetd video
+        fi
+        # The file manager is the adult's alone (D127): its program is the
+        # trusted screens' user's to run, through the panel, and no child's,
+        # by its name, by xdg-open or through D-Bus. dpkg keeps the override
+        # through Thunar's upgrades.
+        if [ -e /usr/bin/thunar ] && getent group _greetd >/dev/null \
+                && ! dpkg-statoverride --list /usr/bin/thunar >/dev/null 2>&1; then
+            dpkg-statoverride --update --add root _greetd 0750 /usr/bin/thunar
         fi
         # Kidux's boot splash. Setting it rebuilds the initramfs, where
         # Plymouth runs from, so it is there at the next boot.

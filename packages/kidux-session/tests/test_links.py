@@ -1,13 +1,13 @@
-"""A child's session sends web pages and links to kidux-closed (D107): the
-list of defaults and the desktop file agree, and the session puts both
-first where every program reads them."""
+"""A child's session sends web pages, links and folders to kidux-closed
+(D107, D127): the list of defaults and the desktop file agree, and the
+session puts both first where every program reads them."""
 
 import configparser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 TYPES = {"text/html", "application/xhtml+xml", "x-scheme-handler/http",
-         "x-scheme-handler/https"}
+         "x-scheme-handler/https", "inode/directory"}
 
 
 def read(path: Path) -> configparser.ConfigParser:

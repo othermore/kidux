@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+  The compositor of the adult's files (D127; daemon.md section 17): a labwc
+  of their own, run by kidux-files as the trusted screens' user, a program
+  of the trusted screen's cage, which shows only a program's first window.
+  Here the file manager's main window fills the screen under a title bar
+  with its close button, which ends the files, and every other window of
+  its, a question, a name to type, a copy's progress, floats over it in a
+  frame of its own. No key of labwc's, no menu, no mouse binding but a
+  press that brings a window forward and the close buttons.
+-->
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <xwaylandPersistence>no</xwaylandPersistence>
+  </core>
+  <theme>
+    <titlebar>
+      <layout>:close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>0</cornerRadius>
+    <font place="ActiveWindow"><name>Andika</name><size>13</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Andika</name><size>13</size><weight>bold</weight></font>
+  </theme>
+  <windowSwitcher show="no" preview="no" outlines="no" />
+  <keyboard>
+  </keyboard>
+  <mouse>
+    <context name="Client">
+      <mousebind button="Left" action="Press"><action name="Focus" /><action name="Raise" /></mousebind>
+      <mousebind button="Middle" action="Press"><action name="Focus" /><action name="Raise" /></mousebind>
+      <mousebind button="Right" action="Press"><action name="Focus" /><action name="Raise" /></mousebind>
+    </context>
+    <context name="Title">
+      <mousebind button="Left" action="Press"><action name="Focus" /><action name="Raise" /></mousebind>
+    </context>
+    <context name="Close">
+      <mousebind button="Left" action="Click"><action name="Close" /></mousebind>
+    </context>
+  </mouse>
+  <windowRules>
+    <!-- Thunar's main window, whose title ends in its name, fills the
+         screen; its other windows float over it. -->
+    <windowRule identifier="thunar" title="* - Thunar" type="normal">
+      <action name="Maximize" />
+    </windowRule>
+  </windowRules>
+</labwc_config>

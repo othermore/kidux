@@ -205,10 +205,27 @@ def run(machine: Machine) -> None:
            "ERR_BLOCKED_BY_ADMINISTRATOR" in asked.stderr and GAME.strip() not in asked.stdout,
            asked.stdout[-300:] + asked.stderr[-600:])
 
+    # The file manager is the adult's (D127): a folder asked for in Leo's
+    # session, as a module's Show in folder does, opens nothing but a bubble.
+    session = (f"env XDG_CONFIG_DIRS=/usr/share/kidux/session/xdg:/etc/xdg "
+               f"XDG_DATA_DIRS=/usr/share/kidux/session/share:/usr/local/share:/usr/share "
+               f"XDG_CURRENT_DESKTOP=kidux WAYLAND_DISPLAY=wayland-0 "
+               f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus")
+    bubbles = journal_count("kidux-launcher", "from Kidux")
+    as_child(f"{session} timeout 30 xdg-open /home/{CHILD}")
+    report("a folder opened from Leo's session opens no file manager, only a bubble",
+           wait(lambda: journal_count("kidux-launcher", "from Kidux") > bubbles, 15)
+           and root(f"pgrep -u {CHILD} -x thunar").stdout.strip() == "", launcher_log())
+    as_child(f"{session} timeout 40 busctl --user call org.freedesktop.FileManager1 "
+             f"/org/freedesktop/FileManager1 org.freedesktop.FileManager1 ShowFolders "
+             f"ass 1 file:///home/{CHILD} ''")
+    report("nor does asking the session's bus for one, as Chromium's Show in folder does",
+           root(f"pgrep -u {CHILD} -x thunar").stdout.strip() == "")
+
     # The bubbles pass after their eight seconds, so that the picture of
     # the Save window shows the window; the pointer, left anywhere by the
     # tests before, goes where it shows nothing.
-    wait(lambda: journal_count("kidux-launcher", "closed (1)") >= expired + 3, 30)
+    wait(lambda: journal_count("kidux-launcher", "closed (1)") >= expired + 4, 30)
     pointer("0.6,0.5")
     # From Lock, which has the focus after the bubbles, back to the tile.
     machine.key("shift-tab")

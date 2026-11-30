@@ -21,3 +21,17 @@ def test_without_a_bubble_the_program_that_asked_is_still_told_all_went_well(cap
 
     assert closed.main(["file:///tmp/a.html"], send=no_bus) == 0
     assert "no bubble: no session bus" in capsys.readouterr().err
+
+
+def test_a_folder_sends_a_bubble_of_its_own(tmp_path):
+    sent = []
+    for link in (str(tmp_path), f"file://{tmp_path}"):
+        closed.main([link], send=sent.append, translate=lambda text: text)
+    assert [arguments[3] for arguments in sent] == [closed.FOLDER, closed.FOLDER]
+
+
+def test_a_file_or_a_link_is_not_a_folder(tmp_path):
+    (tmp_path / "a.html").write_text("<p>a</p>")
+    assert not closed.is_folder(str(tmp_path / "a.html"))
+    assert not closed.is_folder(f"file://{tmp_path}/missing")
+    assert not closed.is_folder("https://example.org/")

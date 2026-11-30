@@ -1,3 +1,12 @@
+kidux-daemon (0.3.41) trixie; urgency=medium
+
+  * The adult panel can open the children's files and the USB sticks and
+    cards in a file manager, in which a file put in a child's folder is
+    that child's; it closes with the panel, and the panel with it when it
+    is left alone or the power button is pressed.
+
+ -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
+
 kidux-daemon (0.3.40) trixie; urgency=medium
 
   * An update that restarts systemd is followed to its end, instead of

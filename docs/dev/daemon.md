@@ -38,6 +38,8 @@ kiduxd/
   attention.py   the power button and Ctrl+Alt+Escape (section 11)
   firstboot.py   the first-boot unit (section 12)
   updates.py     the update job and its status file (section 13)
+  tools.py       the adult's tools: the files and the text console (section 17)
+  files.py       kidux-files, the view of the children's folders (section 17)
   logind.py      logind: sessions, power off, reboot (sections 8, 12)
   machine.py     systemd and logind as the lock needs them (section 10)
   pamcheck.py    a child's own password, through PAM (section 2)
@@ -77,8 +79,8 @@ is `PAM`, a C binding with a conversation callback, not the pure-Python `pam`.
 
 | Action | Grants |
 |---|---|
-| `org.kidux.daemon.manage` | Changing configuration: `Parental1.*`, `Daemon1.SetConfig`, `Children1.Create/Delete/SetProfile/SetChildPassword`, `Access1.SetPolicy/Grant/SetTimeLeft`, `Modules1.SetEnabled/Settings/SetSetting`, `System1.CheckUpdates/ApplyUpdates`. |
-| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`. |
+| `org.kidux.daemon.manage` | Changing configuration: `Parental1.*`, `Daemon1.SetConfig`, `Children1.Create/Delete/SetProfile/SetChildPassword`, `Access1.SetPolicy/Grant/SetTimeLeft`, `Modules1.SetEnabled/Settings/SetSetting`, `System1.CheckUpdates/ApplyUpdates`, `Tools1.OpenFiles`. |
+| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State`. |
 | `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`. |
 
 The rules, in `/usr/share/polkit-1/rules.d/50-kidux.rules`:
@@ -891,8 +893,9 @@ may be running, and nothing is started.
 
 ## 14. The unit
 
-The programs are `/usr/libexec/kidux-daemon`, `/usr/libexec/kidux-firstboot` and
-`/usr/libexec/kidux-update`: nothing a person types.
+The programs are `/usr/libexec/kidux-daemon`, `/usr/libexec/kidux-firstboot`,
+`/usr/libexec/kidux-update` and `/usr/libexec/kidux-files`: nothing a person
+types.
 
 ```ini
 [Service]
@@ -1097,7 +1100,87 @@ the panel asks `GetNetwork` once a second while one runs. A second job
 while one runs is `Busy`. Without NetworkManager, or with a Wi-Fi it does
 not manage, the page has the facts and nothing to change, and says why.
 
-## 17. Testing
+## 17. The adult's tools
+
+Two things the adult opens from the panel that are not screens of the
+panel: the children's files in a file manager (D127) and a text login for
+the administrator (D128). `tools.py` holds the one that is open; each is a
+unit of its own that systemd runs, never a process of the daemon's.
+
+`org.kidux.Daemon1.Tools1`:
+
+- **`OpenFiles(token, display)`**, `manage`: the token, and `display`, the
+  caller's `WAYLAND_DISPLAY`, which must match `wayland-[0-9]+` and name a
+  socket in the trusted screens' user's runtime directory, or
+  `InvalidArgument`. `Busy` while a tool is open. Starts
+  `kidux-files.service` and audits `files opened`.
+- **`Close(reason)`**, `screens`, and only the trusted screens' user or
+  root, else `NotAuthorized`; no token, since closing takes access away
+  and gives none. `reason` is `asked`, the panel's *Close the files*, or
+  `idle`, the screen left alone (`kidux-idle`, session.md section 5);
+  anything else is `InvalidArgument`. Stops the tool that is open, if any.
+- **`State() → s`**, `screens`: `none`, `files` or `console`.
+- Signal **`Closed(tool, reason)`**: `closed`, the tool's own program
+  ended; `asked`; `locked`, the unlock ended; `idle`; `attention`, the
+  power button or Ctrl+Alt+Escape.
+
+**The tool lives as long as the adult's unlock, and the unlock as long as
+the tool.** While a tool is open, the token that opened it does not die of
+age (`Tokens.hold`): the panel is not touched while the adult works in the
+file manager. `Parental1.Lock`, the panel's connection leaving the bus, a
+child's session starting or being given the screen back, `System1.Shutdown`
+and `Reboot`, and the daemon's own stop all close the tool first, `locked`.
+A tool that closes for `idle` or `attention`, or for `locked`, takes the
+token with it: the panel is locked. One closed by its own program or by
+`Close("asked")` gives the token back to its minutes, counted from then.
+The power button and Ctrl+Alt+Escape close an open tool before doing what
+they do (section 11), so that the screen that follows is a trusted one
+(D16). The daemon asks systemd about the tool's unit every second while it
+is open, and closes it as `closed` when the unit has ended.
+
+**The files** are `kidux-files.service`, a transient unit run as root,
+whose program is `/usr/libexec/kidux-files <display> <language>
+<username>=<name>...`, the machine's language and every child with the
+name a person reads (`kiduxd/files.py`). In the unit's own mount namespace
+(`PrivateMounts=yes`), where a drive mounted later still appears, it
+mounts a tmpfs at `/run/kidux-files`, the unit's runtime directory, with a
+folder for each child named as a person reads the name (` 2` for a second
+child of one name), on which the child's home is mounted with the child's
+uid and gid mapped to the trusted screens' user's
+(`X-mount.idmap=u:<child>:<_greetd>:1 g:<child>:<_greetd>:1`, the child's
+ids first); then a tmpfs over `/home`, so that `/home/.kidux`, the
+administrator's home and a child's home under its real owner are not
+there. The program's home and runtime directory are in the unit's own
+`/tmp`: GTK's bookmarks, every child's folder and `/media` as *USB sticks
+and cards*, and Thunar's settings (the home and the whole system hidden
+from its side pane, no thumbnails, no volume management). Empty tmpfs go
+over what the file manager would offer and must not: the programs of
+*Open with* (`/usr/share/applications`), its plugins
+(`/usr/lib/*/thunarx-3`, whose custom actions bring *Open Terminal Here*,
+and *Set as wallpaper*), and *Send to*'s programs. Then, with `setpriv`,
+as `_greetd` with no capability and `no_new_privs`: a session bus of its
+own (`dbus-run-session`) and on it labwc, with the configuration of
+`/usr/share/kidux/labwc/files` (kidux-session), as a program of the
+trusted screen's `cage`, running Thunar at the view and ending with it
+(`labwc -S`). `cage` 0.2 never shows a program's second window, so every
+question, name field and progress window of a file manager under it would
+be made and never shown; labwc shows them over Thunar's main window,
+which fills the screen under a title bar and its close button
+(files-plan.md, section 1). `GIO_USE_VFS=local`: no trash, whatever gvfs
+is installed, so a delete is final and leaves nothing in a child's home.
+
+So the file manager is the trusted screens' user, looking at the
+children's folders through a view in which they are its own: a file it
+puts in a child's folder is that child's on the disk, and one copied from
+a child to another is the second child's. The unit's walls leave a command
+typed into Thunar's *Open with*, which no setting takes away, no more than
+the file manager can do itself: `ProtectSystem=strict` with only `/media`
+and `/home` (under the tmpfs) writable, `PrivateTmp`, `PrivateNetwork`, the
+system bus's socket inaccessible, and `PrivatePIDs`, so that no other
+process, the trusted screens' among them, can be seen or signalled. The
+unit ends when Thunar's window closes, and the namespace with it.
+
+## 18. Testing
 
 Three layers, and a change is not done until all three pass.
 

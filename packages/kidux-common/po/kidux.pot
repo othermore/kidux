@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 12:22+0100\n"
+"POT-Creation-Date: 2026-11-29 12:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,8 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: packages/kidux-common/kidux/closed.py:19
+#: packages/kidux-common/kidux/closed.py:23
 msgid "That opens the internet, which is closed here."
+msgstr ""
+
+#: packages/kidux-common/kidux/closed.py:25
+msgid "Folders do not open here. To find a file, use Open in a module."
 msgstr ""
 
 #: packages/kidux-common/kidux/vocabulary.py:23
@@ -177,6 +181,10 @@ msgstr ""
 
 #: packages/kidux-common/kidux/vocabulary.py:101
 msgid "The computer is being updated. Wait a moment and try again."
+msgstr ""
+
+#: packages/kidux-daemon/kiduxd/files.py:51
+msgid "USB sticks and cards"
 msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/view.py:1835

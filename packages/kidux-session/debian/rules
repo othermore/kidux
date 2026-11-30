@@ -15,7 +15,7 @@ endif
 
 override_dh_auto_install:
 	install -D -m 0644 conf/greetd.toml $(DEST)/usr/share/kidux/greetd.toml
-	for configuration in kiosk desk; do \
+	for configuration in kiosk desk files; do \
 	    for file in rc.xml menu.xml themerc-override; do \
 	        install -D -m 0644 conf/labwc/$$configuration/$$file \
 	            $(DEST)/usr/share/kidux/labwc/$$configuration/$$file; \
