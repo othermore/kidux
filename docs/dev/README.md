@@ -97,6 +97,10 @@ instead, in English and Spanish.
 - [update-watch-plan.md](update-watch-plan.md): an update that restarts
   systemd followed to its end, instead of reported as stopped (D124),
   built.
+- [files-plan.md](files-plan.md): a USB stick or a card that mounts
+  itself for everyone (D126), the adult's files, a file manager opened
+  from the panel over the children's folders and the drives (D127), and
+  a text login for the administrator opened from the panel (D128).
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs
