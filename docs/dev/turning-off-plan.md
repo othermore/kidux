@@ -161,6 +161,7 @@ only a whole kernel; the guide says to press Esc once.
 
 T1 decides the others' details and is done first; nothing is committed
 before it but this plan.
+T1 to T5 are built.
 
 ### T1 — Found on the machine first
 

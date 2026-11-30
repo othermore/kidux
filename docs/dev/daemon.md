@@ -41,6 +41,7 @@ kiduxd/
   tools.py       the adult's tools: the files and the text console (section 17)
   files.py       kidux-files, the view of the children's folders (section 17)
   drives.py      the drives, taken out on purpose (section 18)
+  holding.py     a turning off held while something installs (section 13)
   logind.py      logind: sessions, power off, reboot (sections 8, 12)
   machine.py     systemd and logind as the lock needs them (section 10)
   pamcheck.py    a child's own password, through PAM (section 2)
@@ -82,7 +83,7 @@ is `PAM`, a C binding with a conversation callback, not the pure-Python `pam`.
 |---|---|
 | `org.kidux.daemon.manage` | Changing configuration: `Parental1.*`, `Daemon1.SetConfig`, `Children1.Create/Delete/SetProfile/SetChildPassword`, `Access1.SetPolicy/Grant/SetTimeLeft`, `Modules1.SetEnabled/Settings/SetSetting`, `System1.CheckUpdates/ApplyUpdates`, `Tools1.OpenFiles`. |
 | `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State/LastClosed`, and `Drives1.TakeOut` as `self` grants it. |
-| `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`, `Drives1.TakeOut`. |
+| `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`, `System1.PowerState/CancelPower`, `Drives1.TakeOut`. |
 
 The rules, in `/usr/share/polkit-1/rules.d/50-kidux.rules`:
 
@@ -768,6 +769,33 @@ enabling both units. It does not touch `/home/.kidux`.
 off, and it is the daemon calling logind, not the child, so logind's own
 `power-off-multiple-sessions` policy does not get in the way.
 
+**Never in the middle of an installation** (D130; `holding.py`). While
+something installs, this daemon's job (`applying`, `installing`,
+`removing`, `mending`), Debian's daily upgrade or systemd not answering
+about it (D124), or while logind's `BlockInhibited` holds `shutdown`, as
+APT's own lock does for as long as dpkg runs, an apt run by hand among
+them, nothing is asked of logind: logind would refuse it then anyway,
+root included (turning-off-plan.md, section 1). The action is kept as
+pending, in `/run/kidux/power.pending` beside the job's status, which a
+daemon the update restarts finds again (`resume_power`); `PowerPending(s
+action)` says so, `shutdown held` or `reboot held` is audited, and the
+daemon asks again every two seconds, and at once when its own job ends,
+whatever its outcome. When nothing installs, it closes an adult's tool,
+thaws the locked sessions and asks logind, audited `shutdown` or `reboot`
+with its outcome; a refusal for an inhibitor taken meanwhile leaves the
+action pending. A second call replaces the first. There is no time limit:
+the screen that waits offers *Cancel*, and the computer's own button held
+down is always there.
+
+- `System1.PowerState() → (s action, b held)`, `self` class: `shutdown`
+  or `reboot` and true while one is held, `("", false)` otherwise; the
+  screens ask it after `Shutdown` or `Reboot`, and once a second while
+  they show the waiting screen (panel.md, the sign-in screen's
+  `power_held`).
+- `System1.CancelPower()`, `self` class: the action held forgotten,
+  audited `shutdown cancelled` or `reboot cancelled`, and
+  `PowerPending("")`.
+
 `SleepWhenIdle() → s`, the `self` class, is what `kidux-idle` asks when a
 screen is still left alone `idle_sleep_minutes`: logind's `Suspend(false)`,
 as `idle_action` says and the computer can, and nothing for the screen
@@ -868,6 +896,32 @@ daemon answers `Busy`.
   while a job runs, which also carries it across a restart of the daemon,
   when it cannot be asked for a moment; the signals are there for anything
   else that listens.
+
+**A stop never cuts the job's dpkg** (D130). The unit is started with
+`KillMode=mixed` and `TimeoutStopSec=900`, as Debian's daily upgrade is
+stopped: a stop, at a shutdown asked of systemd itself, say, sends SIGTERM
+to the script alone, which apt and dpkg never see; the script's trap runs
+once the step it is on has ended, writes `failed:stopped before it was
+done` and starts no other; only after fifteen minutes is the rest killed.
+APT holds logind's shutdown off with its own lock while dpkg runs; the
+script's own `dpkg --configure -a`, at the start of `apply`, `install`,
+`remove` and `mend`, runs under `systemd-inhibit --what=shutdown
+--mode=block`, with `--force-confdef --force-confold` as apt is told.
+
+**A start after a cut** (D131). When the daemon starts and dpkg has work
+left half done, a file in `/var/lib/dpkg/updates` or a package `dpkg
+--audit` names, and nothing installs, it starts `kidux-update mend`:
+`dpkg --configure -a`, then `apt-get -f install` with the lock's wait and
+the configuration-file options, from the lists already there; and
+`dpkg --audit` saying nothing, or `failed:dpkg still has packages half
+installed`. It is a job like the others: `CheckAccess` answers `updating`
+while it runs, the audit says `mend started` and `mend finished` with its
+outcome, and `UpdateFinished` says it, `mended` or `failed`, so that the
+panel's System page shows a failure and its *Install* tries again. And the
+daemon says in its journal which boot entry started the computer, by
+`kidux.boot=<entry's id>` on the kernel's command line (session.md
+section 8), and audits `started` with the entry when it is not Kidux's
+own first one, so that a newest kernel that does not start is not hidden.
 
 The status file is `/run/kidux/update.status`, in the daemon's
 `RuntimeDirectory`, which is kept across a restart of the daemon

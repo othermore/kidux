@@ -1436,18 +1436,40 @@ in.
 
 ![Updates installed](../images/en/panel-updates-done.png)
 
+The computer is not turned off or restarted in the middle of an update.
+Asked to, from the sign-in screen, the lock screen or **Restart now**,
+while one installs, it says that it is finishing an update and will turn
+off, or restart, by itself when it is done, and offers **Cancel**. Leave
+it plugged in meanwhile. The computer's own power button, held down for a
+few seconds, still turns it off, as on any computer; and an update cut
+short, by that button, a power cut or an empty battery, is finished by
+the computer itself at its next start, before any child can sign in.
+
+![Turning off waits for an update](../images/en/power-held.png)
+
 ## 11. If something goes wrong
 
 ### Kidux does not start
 
-The computer keeps Debian's own way of starting behind the recovery
-password, the one shown on the adult panel's **System** page.
+After an update, the computer can start the way it started before it,
+with no password:
 
-1. Turn the computer on, and press Escape once or twice during the first
-   second, before the logo appears. A menu appears.
-2. The menu asks for a user name and a password. The user name is
-   `kidux`. The password is the recovery password.
-3. Choose the first Debian entry.
+1. Turn the computer on, and press Escape once during the first second,
+   before the logo appears. A menu appears.
+2. Choose **Kidux (the version before)** with the arrow keys, and press
+   Enter.
+
+If the screen asks for a user name instead of showing the menu, Escape
+was pressed once too often: turn the computer off and on again, and
+press it once.
+
+The computer also keeps Debian's own way of starting, behind the
+recovery password, the one shown on the adult panel's **System** page.
+
+1. Reach the menu as above.
+2. Choose the first Debian entry. The menu asks for a user name and a
+   password. The user name is `kidux`. The password is the recovery
+   password.
 
 The computer starts as a plain Debian, without Kidux's screens. Someone
 who knows Debian can then look at what went wrong.

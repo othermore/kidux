@@ -1487,19 +1487,42 @@ hay alguno, la página lo dice.
 
 ![Actualizaciones instaladas](../images/es/panel-updates-done.png)
 
+El ordenador no se apaga ni se reinicia en mitad de una actualización. Si
+se le pide mientras una se instala, desde la pantalla de entrada, la de
+bloqueo o **Reiniciar ahora**, dice que está terminando una actualización
+y que se apagará, o se reiniciará, solo cuando acabe, y ofrece
+**Cancelar**. Mientras tanto, déjalo enchufado. El botón de encendido del
+propio ordenador, mantenido pulsado unos segundos, lo sigue apagando, como
+en cualquier ordenador; y una actualización que se corta a medias, por
+ese botón, un corte de luz o la batería agotada, la termina el propio
+ordenador en el siguiente arranque, antes de que ningún niño pueda
+entrar.
+
+![El apagado espera a una actualización](../images/es/power-held.png)
+
 ## 11. Si algo va mal
 
 ### Kidux no arranca
 
-El ordenador conserva la forma de arrancar de Debian detrás de la
-contraseña de recuperación, la que muestra la página **Sistema** del
+Después de una actualización, el ordenador puede arrancar como lo hacía
+antes de ella, sin contraseña:
+
+1. Enciende el ordenador y pulsa Escape una vez durante el primer
+   segundo, antes de que aparezca el logo. Aparece un menú.
+2. Elige **Kidux (the version before)** con las flechas y pulsa Intro.
+
+Si en lugar del menú la pantalla pide un nombre de usuario, Escape se
+pulsó una vez de más: apaga y enciende el ordenador y pulsa Escape una
+sola vez.
+
+El ordenador conserva también la forma de arrancar de Debian, detrás de
+la contraseña de recuperación, la que muestra la página **Sistema** del
 panel de adulto.
 
-1. Enciende el ordenador y pulsa Escape una o dos veces durante el primer
-   segundo, antes de que aparezca el logo. Aparece un menú.
-2. El menú pide un nombre de usuario y una contraseña. El usuario es
-   `kidux`. La contraseña es la de recuperación.
-3. Elige la primera entrada de Debian.
+1. Llega al menú como arriba.
+2. Elige la primera entrada de Debian. El menú pide un nombre de usuario
+   y una contraseña. El usuario es `kidux`. La contraseña es la de
+   recuperación.
 
 El ordenador arranca como un Debian normal, sin las pantallas de Kidux.
 Alguien que conozca Debian puede entonces ver qué ha pasado.

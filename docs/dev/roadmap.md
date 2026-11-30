@@ -228,6 +228,11 @@ can. Each phase assumes what it builds on is reasonably stable.
       (files-plan.md, D128).
 - [x] A drive taken out from the bar, the panel's Files page or a
       module's file window, and left clean (files-plan.md, D129).
+- [x] The computer never turned off or restarted in the middle of an
+      installation, and the panel's job not cut by a stop
+      (turning-off-plan.md, D130).
+- [x] A start after a cut: dpkg mended before a child signs in, and a
+      second boot entry with no password (turning-off-plan.md, D131).
 - [ ] Tests on 3+ machines with different hardware (UEFI, BIOS, low RAM).
 - [ ] The user guide complete in both languages, with final screenshots.
 - [x] Public name and visual identity (`branding/`).

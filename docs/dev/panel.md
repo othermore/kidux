@@ -291,7 +291,14 @@ the child's session stays frozen under it.
   updates*, then *Install* with a bar and the package it is on, and
   *Restart now* when an update needs it (`System1.CheckUpdates`,
   `ApplyUpdates` and `UpdateState`, daemon.md section 13). *Install* is
-  refused with a sentence while a child has a session open.
+  refused with a sentence while a child has a session open. *Restart now*
+  asked while something still installs is held by the daemon (D130): the
+  panel shows the same waiting screen as the sign-in and lock screens,
+  `power_held`, *The computer is finishing an update. It will restart by
+  itself when it is done. Please leave it plugged in.* with a spinner and
+  *Cancel* (`System1.CancelPower`), asking `System1.PowerState` once a
+  second, never closing for being left alone, and going on to the turning
+  off once the daemon lets it go.
 - The recovery password, hidden until *Show* is tapped, with a sentence
   saying what it is for: starting the machine another way, from the boot
   menu. `Parental1.GetRecoveryPassword` (section 5).

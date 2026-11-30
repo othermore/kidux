@@ -2280,3 +2280,30 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   as children will, keeps its files. Any child takes out any drive: the
   drives are everyone's (D126). The daemon does it, for a drive Kidux
   mounted and no other, through a unit in the system's own namespace.
+
+- **D130 — The computer is not turned off or restarted while packages
+  are being installed.** Decided 2026-11-29 by the owner, on
+  turning-off-plan.md. Asked to, it finishes the installation first and
+  then does it by itself; the screen says so and offers to cancel. No
+  time limit: the button held down is always there. The panel's own job,
+  stopped by anything else, is let finish, for up to fifteen minutes.
+  Closing the lid is left alone: a computer asleep goes on where it was.
+  A battery that runs out and a plug pulled are what nothing can hold,
+  and D131 is for them. APT already holds logind's shutdown off while dpkg
+  runs, against everyone, root included, on systemd 257, so that the
+  daemon's own call was refused and the screen waited for nothing
+  (turning-off-plan.md, section 1): the daemon holds the action while
+  anything installs, an apt run by hand among it, and asks when it is done.
+
+- **D131 — A computer cut in the middle of an installation mends itself
+  at its next start, and has a second way to start that asks for no
+  password.** Decided 2026-11-29 by the owner, on turning-off-plan.md.
+  The daemon finishes what dpkg left half done before any child signs
+  in. The boot menu's *Kidux* is joined by the same system on the kernel
+  before, unrestricted as it is, since it opens nothing the first does
+  not; the editor and every other entry keep the recovery password (D25),
+  which a family can only read from a computer that has started. GRUB
+  goes on to it by itself when the first entry's kernel cannot be loaded
+  (`set fallback`, by the entry's number, which GRUB 2.12 follows and the
+  id it does not), and *Kidux* is only ever a whole kernel; a kernel that
+  loads and cannot start is left to Escape and the second line.

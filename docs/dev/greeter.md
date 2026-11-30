@@ -155,6 +155,15 @@ computer?"), then `System1.Shutdown` or `Reboot`. The daemon's
 `AttentionRequested` signal — the power button pressed with nobody signed in
 — opens this same screen, so the power button never turns the machine off
 without a screen that asks (D16).
+While something installs the daemon holds the action (D130): the screen
+asks `System1.PowerState` after the call and, when it is held, shows
+`power_held` in place of the turning off, *The computer is finishing an
+update. It will turn off by itself when it is done. Please leave it
+plugged in.* (*restart* for a restart), a spinner and *Cancel*
+(`System1.CancelPower`, back to *Choose*); it asks again once a second,
+never goes for being left alone, and goes on to the turning off when the
+daemon lets the action go. The lock screen's *Turn off* does the same,
+*Cancel* going back to the lock screen.
 
 **Adult.** The adult password, then the panel (panel.md). Leaving the panel
 locks it at once (`Parental1.Lock`) rather than leaving the token to expire

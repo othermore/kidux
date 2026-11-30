@@ -105,7 +105,7 @@ instead, in English and Spanish.
 - [turning-off-plan.md](turning-off-plan.md): the computer never turned
   off or restarted in the middle of an installation (D130), dpkg mended
   at the next start after a cut, and a second boot entry that asks for
-  no password (D131).
+  no password (D131), built.
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs

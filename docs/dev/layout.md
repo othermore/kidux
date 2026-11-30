@@ -98,7 +98,9 @@ Nothing a person types is on the `PATH`.
 
 `kidux-update.service` exists only while an update job runs: the daemon
 starts it through systemd, and its status file is
-`/run/kidux/update.status`, in the daemon's runtime directory.
+`/run/kidux/update.status`, in the daemon's runtime directory; beside it,
+`/run/kidux/power.pending` holds a turning off held while something
+installs (D130).
 `kidux-files.service` exists only while the adult's files are open, and
 its view of the children's folders is `/run/<Children>`, the word in the
 machine's language (`/run/Niños`), in its own mount
