@@ -912,9 +912,12 @@ script's own `dpkg --configure -a`, at the start of `apply`, `install`,
 
 **A start after a cut** (D131). When the daemon starts and dpkg has work
 left half done, a file in `/var/lib/dpkg/updates` or a package `dpkg
---audit` names, and nothing installs, it starts `kidux-update mend`:
+--audit` names, and nothing installs, logind's block on shutdown counted,
+which an apt run by hand that restarts the daemon in the middle of dpkg
+holds while it finishes its own work, it starts `kidux-update mend`:
 `dpkg --configure -a`, then `apt-get -f install` with the lock's wait and
-the configuration-file options, from the lists already there; and
+the configuration-file options, from the lists already there, which
+reinstalls a package a cut left while it unpacked; and
 `dpkg --audit` saying nothing, or `failed:dpkg still has packages half
 installed`. It is a job like the others: `CheckAccess` answers `updating`
 while it runs, the audit says `mend started` and `mend finished` with its

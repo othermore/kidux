@@ -7,6 +7,7 @@ import pytest
 
 from kidux import paths
 from kiduxd.accounts import FakeAccounts
+from kiduxd.errors import Failed
 from kiduxd.gate import Gate
 from kiduxd.logind import FakeLogind
 from kiduxd.service import Service
@@ -74,6 +75,22 @@ def test_nothing_half_done_or_something_installing_starts_nothing(machine):
     machine.updates.start("apply")
     assert machine.service.mend_if_needed() is False
     assert machine.runner.started == ["apply"]
+
+
+def test_an_apt_run_by_hand_that_restarts_the_daemon_is_left_to_finish(machine):
+    machine.service.logind.blocked = "shutdown:sleep"   # APT's own, while dpkg runs
+    assert machine.service.mend_if_needed() is False
+    assert machine.runner.started == [] and not machine.started
+    assert not any(action == "mend started" for action, _outcome, _fields in machine.audit)
+
+    def no_answer():
+        raise Failed("logind BlockInhibited failed: timed out")
+
+    machine.service.logind.block_inhibited = no_answer
+    assert machine.service.mend_if_needed() is False
+
+    machine.service.logind = FakeLogind()               # its block let go
+    assert machine.service.mend_if_needed() is True
 
 
 def test_the_boot_entry_that_started_the_computer_is_said(machine):

@@ -1011,10 +1011,17 @@ class Service:
     def _installing(self) -> bool:
         """Whether something installs: this daemon's job, Debian's daily
         upgrade, or anything else logind holds a shutdown for, as APT
-        does while dpkg runs."""
+        does while dpkg runs. While logind does not answer, something may
+        be installing, as while systemd does not answer about the daily
+        upgrade (D124)."""
         if self.updates is not None and self.updates.installing():
             return True
-        return holding.blocked(self.logind.block_inhibited())
+        try:
+            return holding.blocked(self.logind.block_inhibited())
+        except Failed:
+            _log.warning("logind does not say what it holds; something may be installing",
+                         exc_info=True)
+            return True
 
     def _power_through(self, who: str = "") -> bool:
         """Ask logind for the action pending, unless something installs:
@@ -1046,9 +1053,11 @@ class Service:
     def mend_if_needed(self) -> bool:
         """At the daemon's start: when dpkg has work left half done and
         nothing else installs, the job that finishes it, before any child
-        signs in (D131). Whether it was started."""
+        signs in (D131). Whether it was started. An apt run by hand, which
+        restarts this daemon in the middle of dpkg, holds logind's block
+        on shutdown, and finishes its own work."""
         if (self.updates is None or self.dpkg_half_done is None or self.updates.running()
-                or self.updates.installing()):
+                or self._installing()):
             return False
         try:
             if not self.dpkg_half_done():
