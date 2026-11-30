@@ -14,6 +14,10 @@ kidux-session (0.5.22) trixie; urgency=medium
   * A text login for the administrator, opened from the adult panel on a
     terminal of its own, with no key that leads from it to a child's
     session.
+  * The boot menu has a second line, Kidux (the version before), that
+    starts the computer as it was before its newest kernel, with no
+    password; the computer goes on to it by itself when the newest kernel
+    cannot be loaded.
 
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:12:51 +0100
 

@@ -53,6 +53,7 @@ def build(connection: Gio.DBusConnection, accounts=None, logind=None, authority=
         kidux_packages=machine.kidux_packages,
         tools_machine=machine,
         take_out_drive=machine.take_out_drive,
+        dpkg_half_done=machine.dpkg_half_done,
     )
     bus_object = BusObject(connection, service)
     return service, bus_object
@@ -175,6 +176,14 @@ def serve(
         watch_update()
     if service.resume_power():
         watch_power()
+    # A start after a cut: what dpkg left half done is finished before any
+    # child signs in (D131); and which boot entry started the computer.
+    service.mend_if_needed()
+    try:
+        service.note_boot_entry(open("/proc/cmdline").read())
+    except OSError:
+        pass
+
     # --- sessions, from logind -------------------------------------------------
     if watch_sessions:
         def appeared(info):

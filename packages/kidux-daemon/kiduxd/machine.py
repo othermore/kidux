@@ -2,6 +2,7 @@
 
 import subprocess
 import time
+from pathlib import Path
 
 from gi.repository import Gio, GLib
 
@@ -317,6 +318,18 @@ class SystemMachine:
                                     "kidux-module-*"],
                                    capture_output=True, text=True, timeout=60)
         return search.stdout, installed.stdout
+
+    def dpkg_half_done(self) -> bool:
+        """Whether dpkg has work left half done, as a cut in the middle of
+        an installation leaves it: its journal of updates not yet merged,
+        or a package `dpkg --audit` names (D131). Read only."""
+        try:
+            if any(Path("/var/lib/dpkg/updates").iterdir()):
+                return True
+        except OSError:
+            pass
+        done = subprocess.run(["dpkg", "--audit"], capture_output=True, text=True, timeout=60)
+        return bool(done.stdout.strip())
 
     def kidux_packages(self) -> str:
         """What dpkg says about every Kidux package, for the versions the

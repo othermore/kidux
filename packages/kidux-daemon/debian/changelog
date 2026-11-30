@@ -19,6 +19,9 @@ kidux-daemon (0.3.41) trixie; urgency=medium
     unless the adult or the child cancels.
   * An update stopped by anything else, a restart asked from a terminal,
     say, finishes the package it is on before it stops.
+  * A computer cut off in the middle of an update finishes it by itself at
+    its next start, before any child can sign in.
+
  -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 12:40:09 +0100
 
 kidux-daemon (0.3.40) trixie; urgency=medium

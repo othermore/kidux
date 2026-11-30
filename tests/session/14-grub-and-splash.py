@@ -1,17 +1,41 @@
-"""GRUB's recovery password, the unattended boot, and the boot splash."""
+"""GRUB's recovery password, the unattended boot, and the boot splash.
+
+And a start after a cut (D131): with a kernel before the newest, a second
+entry, Kidux (the version before), unrestricted as Kidux is, every other
+entry still asking for the password; the newest kernel's file emptied, the
+computer starts all the same, from the second entry, by GRUB's fallback,
+and the daemon says so in the audit; and a package dpkg left unpacked is
+configured when the daemon starts, a child waiting meanwhile.
+"""
 
 import time
 
 from sessionlib import (
+    CHILD,
     Machine,
     boot_id,
     catch_the_splash,
     colour_share,
     report,
     root,
+    shlex_quote,
     up,
     wait,
 )
+
+#: A kernel of Debian's before the machine's own, for the second entry.
+BEFORE = "linux-image-6.12.107+deb13-amd64"
+AUDIT = "/home/.kidux/state/audit.log"
+AS = "runuser -u debian -- /usr/local/bin/kidux-as"
+#: A package that takes its time to configure, left unpacked by dpkg.
+HALF = r"""set -e
+t=/var/tmp/half; rm -rf "$t"; mkdir -p "$t/DEBIAN"
+printf 'Package: kidux-test-half\nVersion: 1.0\nArchitecture: all\nMaintainer: Kidux tests <tests@kidux.invalid>\nDescription: a package left half installed\n' > "$t/DEBIAN/control"
+printf '#!/bin/sh\n[ "$1" != configure ] || sleep 20\n' > "$t/DEBIAN/postinst"
+chmod 755 "$t/DEBIAN/postinst"
+dpkg-deb --root-owner-group --build "$t" /var/tmp/kidux-test-half.deb >/dev/null
+dpkg --unpack /var/tmp/kidux-test-half.deb >/dev/null
+"""
 
 #: GRUB's text screen.
 BLACK = (0, 0, 0)
@@ -69,3 +93,85 @@ def run(machine: Machine) -> None:
            wait(lambda: up() and boot_id() not in ("", before), 240, 3))
     report("showing Kidux's logo while it starts (look at the picture)", splash is not None,
            root("plymouth-set-default-theme; journalctl -b -o cat -u plymouth-start | tail -5").stdout)
+
+    second_entry(machine)
+    mended()
+
+
+def entries() -> dict:
+    """Kidux's entries in grub.cfg, by id: the kernel each starts."""
+    found, current = {}, None
+    for line in root("cat /boot/grub/grub.cfg").stdout.splitlines():
+        if line.startswith("menuentry"):
+            current = line.split("--id ")[1].split()[0] if "--id " in line else None
+            if current in ("kidux", "kidux-previous"):
+                found[current] = line
+        elif current in found and line.strip().startswith("linux"):
+            found[current] = (found[current], line.split()[1].rsplit("/", 1)[1])
+    return found
+
+
+def second_entry(machine: Machine) -> None:
+    installed = root(f"DEBIAN_FRONTEND=noninteractive apt-get install -y "
+                     f"-o DPkg::Lock::Timeout=600 {BEFORE} 2>&1 | tail -2", timeout=900)
+    found = entries()
+    newest = root("uname -r").stdout.strip()
+    report("with a kernel before the newest, Kidux (the version before) joins Kidux, both "
+           "unrestricted",
+           set(found) == {"kidux", "kidux-previous"}
+           and all("--unrestricted" in line for line, _kernel in found.values())
+           and found["kidux"][1] == f"vmlinuz-{newest}"
+           and found["kidux-previous"][1] == "vmlinuz-6.12.107+deb13-amd64"
+           and "menuentry 'Kidux (the version before)'" in found["kidux-previous"][0]
+           and 'set fallback="1"' in root("cat /boot/grub/grub.cfg").stdout,
+           installed.stdout + str(found))
+    config = root("cat /boot/grub/grub.cfg").stdout
+    debian_entries = [line for line in config.splitlines()
+                      if line.lstrip().startswith("menuentry") and "Kidux" not in line]
+    report("and every other entry still asks for the recovery password",
+           debian_entries and all("--unrestricted" not in line for line in debian_entries))
+
+    # The newest kernel's file emptied, as a cut could leave it: GRUB goes
+    # on to the version before by itself.
+    root(f"cp /boot/vmlinuz-{newest} /var/tmp/vmlinuz.keep && : > /boot/vmlinuz-{newest} "
+         "&& sync")
+    before = boot_id()
+    root("systemctl reboot", timeout=20)
+    came = wait(lambda: up() and boot_id() not in ("", before), 240, 3)
+    cmdline = root("cat /proc/cmdline").stdout
+    report("with the newest kernel's file emptied, the computer starts all the same, from the "
+           "version before", came and "kidux.boot=kidux-previous" in cmdline, cmdline)
+    report("and the daemon says so in the audit",
+           '"entry": "kidux-previous"' in root(f"grep '\"started\"' {AUDIT} | tail -1").stdout,
+           root(f"tail -3 {AUDIT}").stdout)
+    root(f"cp /var/tmp/vmlinuz.keep /boot/vmlinuz-{newest} && rm /var/tmp/vmlinuz.keep && sync")
+    root(f"DEBIAN_FRONTEND=noninteractive apt-get purge -y {BEFORE} >/dev/null 2>&1",
+         timeout=600)
+    before = boot_id()
+    root("systemctl reboot", timeout=20)
+    report("and from Kidux again once the file is whole",
+           wait(lambda: up() and boot_id() not in ("", before), 240, 3)
+           and "kidux.boot=kidux" in root("cat /proc/cmdline").stdout.split()
+           and "kidux-previous" not in str(entries()),
+           root("cat /proc/cmdline").stdout)
+
+
+def mended() -> None:
+    root(f"sh -c {shlex_quote(HALF)}")
+    state = lambda: root("dpkg-query -W -f='${db:Status-Abbrev}' kidux-test-half").stdout.strip()
+    report("a package dpkg left unpacked", state() == "iU", state())
+    root("systemctl restart kidux-daemon")
+    waiting = wait(lambda: root(f"{AS} check-access {CHILD}").stdout.split()[:1] == ["updating"],
+                   20, 0.5)
+    report("is configured when the daemon starts, a child waiting meanwhile",
+           waiting and wait(lambda: state() == "ii", 120, 2)
+           and wait(lambda: root(f"{AS} check-access {CHILD}").stdout.split()[:1]
+                    != ["updating"], 30, 1),
+           root(f"grep mend {AUDIT} | tail -2").stdout)
+    report("and the audit says the mend started and how it ended",
+           '"action": "mend started"' in root(f"cat {AUDIT}").stdout
+           and '"action": "mend finished"' in root(f"grep 'mend finished' {AUDIT} | tail -1"
+                                                   ).stdout
+           and '"outcome": "ok"' in root(f"grep 'mend finished' {AUDIT} | tail -1").stdout,
+           root(f"grep mend {AUDIT} | tail -3").stdout)
+    root("dpkg --purge kidux-test-half >/dev/null; rm -rf /var/tmp/half /var/tmp/kidux-test-half.deb")

@@ -1,16 +1,26 @@
 #!/bin/sh
-# Kidux's own boot entry, and the recovery password. docs/dev/session.md,
-# section 8, and D25.
+# Kidux's own boot entries, and the recovery password. docs/dev/session.md,
+# section 8, and D25, D131.
 #
 # A GRUB superuser protects every entry, including the one the machine boots
 # by itself, and Debian's 10_linux never marks an entry --unrestricted. So
-# Kidux emits its own entry, before Debian's, that boots without asking; and
-# Debian's own entries, behind it, stay protected by the recovery password.
+# Kidux emits its own entries, before Debian's, that boot without asking:
+# Kidux, on the newest whole kernel, and Kidux (the version before), the
+# same system on the kernel before it, for a computer whose newest kernel
+# an installation cut has left broken; Debian's own entries, behind them,
+# stay protected by the recovery password.
 
 set -e
 
+# Everything is read under KIDUX_GRUB_ROOT, which only the tests set.
+ROOT="${KIDUX_GRUB_ROOT:-}"
+
 # This file is kept when kidux-session is removed, and must then do nothing.
-[ -x /usr/libexec/kidux-session ] || exit 0
+[ -x "$ROOT/usr/libexec/kidux-session" ] || exit 0
+
+#: Whether GRUB is told to go on to the version before when Kidux's kernel
+#: cannot be loaded: what step T1 of turning-off-plan.md found it does.
+FALLBACK=yes
 
 prefix="/usr"
 exec_prefix="/usr"
@@ -19,7 +29,7 @@ datarootdir="/usr/share"
 
 # The password stanza only once first boot has made the recovery password.
 # Before that nothing is protected, which is right: nothing is running yet.
-ADULTS=/home/.kidux/adults.toml
+ADULTS="$ROOT/home/.kidux/adults.toml"
 password_hash=""
 if [ -r "$ADULTS" ]; then
     password_hash="$(sed -n 's/^grub_password_hash *= *"\(grub\.pbkdf2\.[0-9A-Za-z.]*\)".*/\1/p' "$ADULTS")"
@@ -31,16 +41,19 @@ password_pbkdf2 kidux $password_hash
 GRUB
 fi
 
-# The newest kernel, found the same way Debian's own entries find it. Kernel
-# packages run update-grub, so this is regenerated whenever a kernel arrives.
+# The kernels, found the same way Debian's own entries find them. Kernel
+# packages run update-grub, so these are written again whenever a kernel
+# arrives or goes.
 #
 # A kernel without display drivers cannot show a sign-in screen, and Debian's
 # cloud kernels have none: where one sits beside a generic kernel of the same
 # version, version order alone would choose it. So cloud kernels are only
 # used when there is nothing else.
+boot="$ROOT/boot"
 kernels=""
 cloud_kernels=""
-for candidate in /boot/vmlinuz-*; do
+for candidate in "$boot"/vmlinuz-*; do
+    [ -e "$candidate" ] || continue
     grub_file_is_not_garbage "$candidate" || continue
     case "$candidate" in
         *-cloud-*) cloud_kernels="$cloud_kernels $candidate" ;;
@@ -49,27 +62,62 @@ for candidate in /boot/vmlinuz-*; do
 done
 [ -n "$kernels" ] || kernels="$cloud_kernels"
 [ -n "$kernels" ] || exit 0
-linux="$(echo $kernels | tr ' ' '\n' | version_sort -r | head -n 1)"
-version="$(basename "$linux" | sed -e 's,^[^0-9]*-,,')"
+
+version_of() {
+    basename "$1" | sed -e 's,^[^0-9]*-,,'
+}
+
+# A kernel is whole as far as this can tell: not empty, its modules there,
+# and its initrd when any kernel here has one. An installation cut half-way
+# leaves one that is not, and the entries are for whole ones (D131).
+any_initrd=""
+for initrd in "$boot"/initrd.img-*; do
+    [ -e "$initrd" ] && any_initrd=yes
+done
+whole() {
+    [ -s "$boot/vmlinuz-$1" ] && [ -d "$ROOT/lib/modules/$1" ] \
+        && { [ -z "$any_initrd" ] || [ -e "$boot/initrd.img-$1" ]; }
+}
+newest_first="$(for kernel in $kernels; do version_of "$kernel"; done | version_sort -r)"
+whole_ones=""
+for version in $newest_first; do
+    whole "$version" && whole_ones="$whole_ones $version"
+done
+# None whole: the newest, as before anything could be told of it.
+[ -n "$whole_ones" ] || whole_ones="$(echo "$newest_first" | head -n 1)"
+set -- $whole_ones
+newest="$1"
+previous="${2:-}"
+
 directory="$(make_system_path_relative_to_its_root /boot)"
-
-initrd=""
-if [ -e "/boot/initrd.img-$version" ]; then
-    initrd="initrd.img-$version"
-fi
-
 if [ -n "${GRUB_DEVICE_UUID:-}" ] && [ "x${GRUB_DISABLE_LINUX_UUID:-}" != "xtrue" ]; then
     root_device="UUID=$GRUB_DEVICE_UUID"
 else
     root_device="$GRUB_DEVICE"
 fi
 
-echo "menuentry 'Kidux' --unrestricted --id kidux {"
-echo "	load_video"
-echo "	insmod gzio"
-prepare_grub_to_access_device "$GRUB_DEVICE_BOOT" | sed -e 's/^/\t/'
-echo "	linux	$directory/vmlinuz-$version root=$root_device ro ${GRUB_CMDLINE_LINUX:-} ${GRUB_CMDLINE_LINUX_DEFAULT:-} kidux.boot"
-if [ -n "$initrd" ]; then
-    echo "	initrd	$directory/$initrd"
+# One entry: its name, its id, which kidux.boot carries so that a running
+# machine can tell which entry started it, and its kernel's version.
+entry() {
+    echo "menuentry '$1' --unrestricted --id $2 {"
+    echo "	load_video"
+    echo "	insmod gzio"
+    prepare_grub_to_access_device "$GRUB_DEVICE_BOOT" | sed -e 's/^/\t/'
+    echo "	linux	$directory/vmlinuz-$3 root=$root_device ro ${GRUB_CMDLINE_LINUX:-} ${GRUB_CMDLINE_LINUX_DEFAULT:-} kidux.boot=$2"
+    if [ -e "$boot/initrd.img-$3" ]; then
+        echo "	initrd	$directory/initrd.img-$3"
+    fi
+    echo "}"
+}
+
+if [ -n "$previous" ] && [ "$FALLBACK" = yes ]; then
+    # A Kidux whose kernel GRUB cannot load goes on to the version before
+    # by itself (turning-off-plan.md, section 1). By its number: GRUB 2.12
+    # does not follow a fallback named by the entry's id. No script before
+    # this one writes a menu entry, so the version before is the second.
+    echo 'set fallback="1"'
 fi
-echo "}"
+entry "Kidux" kidux "$newest"
+if [ -n "$previous" ]; then
+    entry "Kidux (the version before)" kidux-previous "$previous"
+fi

@@ -42,6 +42,9 @@ class FakeMachine:
     def take_out_drive(self, device):
         return 0
 
+    def dpkg_half_done(self):
+        return False
+
     def update_unit(self):
         return "gone"
 

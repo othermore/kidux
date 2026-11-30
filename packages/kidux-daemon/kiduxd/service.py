@@ -134,6 +134,7 @@ class Service:
         kidux_packages: Callable[[], str] | None = None,
         tools_machine=None,
         take_out_drive: Callable[[str], int | None] | None = None,
+        dpkg_half_done: Callable[[], bool] | None = None,
     ) -> None:
         config = Config.load()
         self.gate = gate
@@ -205,6 +206,9 @@ class Service:
         #: The turning off or restart asked while something installs, "" when
         #: none is (holding.py, D130), kept in `power_file` too; and what is
         #: called when one is held, so that the main loop asks again.
+        #: Whether dpkg has work left half done (Machine.dpkg_half_done);
+        #: None on a daemon that cannot ask.
+        self.dpkg_half_done = dpkg_half_done
         self.power_file = holding.PENDING
         self.power_pending = ""
         self.on_power_pending: Callable[[], None] = lambda: None
@@ -1038,6 +1042,40 @@ class Service:
         holding.clear(self.power_file)
         self._audit(action, "ok", **fields)
         return True
+
+    def mend_if_needed(self) -> bool:
+        """At the daemon's start: when dpkg has work left half done and
+        nothing else installs, the job that finishes it, before any child
+        signs in (D131). Whether it was started."""
+        if (self.updates is None or self.dpkg_half_done is None or self.updates.running()
+                or self.updates.installing()):
+            return False
+        try:
+            if not self.dpkg_half_done():
+                return False
+        except (OSError, subprocess.SubprocessError):
+            _log.warning("could not ask dpkg whether it has work half done", exc_info=True)
+            return False
+        try:
+            self.updates.start("mend")
+        except (Busy, Failed):
+            _log.warning("could not start mending dpkg's half done work", exc_info=True)
+            return False
+        self._audit("mend started", "ok")
+        self.on_update_started()
+        return True
+
+    def note_boot_entry(self, cmdline: str) -> str:
+        """Which boot entry started the computer, by `kidux.boot=<its id>`
+        on the kernel's command line (session.md section 8): said in the
+        journal, and in the audit when it is not Kidux's own first one, so
+        that a newest kernel that does not start is not hidden (D131)."""
+        entry = next((word.partition("=")[2] or "kidux" for word in cmdline.split()
+                      if word == "kidux.boot" or word.startswith("kidux.boot=")), "")
+        _log.info("started by the boot entry %s", entry or "of none of Kidux's")
+        if entry and entry != "kidux":
+            self._audit("started", "ok", entry=entry)
+        return entry
 
     def poll_power(self) -> bool:
         """Asked every two seconds while an action is held, and when the

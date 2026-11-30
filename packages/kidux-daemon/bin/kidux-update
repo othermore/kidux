@@ -7,6 +7,8 @@
 #   kidux-update install <package>   install one module's package
 #   kidux-update remove <package>    purge one module's package, or remove its
 #                                    folder when no package put it there
+#   kidux-update mend                finish what dpkg left half done, at a start
+#                                    after a cut (D131): no lists fetched
 #
 # The package of install and remove is kidux-module-<id>, made by the daemon
 # from an id it checked; it is checked again here, since this runs as root
@@ -146,6 +148,15 @@ case "$kind" in
                 || fail "$(last_error "$out")"
             say "done:removed"
         fi
+        ;;
+    mend)
+        # What a cut left: dpkg's own unfinished work, then what apt says is
+        # missing for it, from the lists and the packages already here.
+        finish_dpkg
+        out="$(apt-get -y $LOCK -o APT::Status-Fd=3 $KEEP_CONFIG -f install 2>&1)" \
+            || fail "$(last_error "$out")"
+        [ -z "$(dpkg --audit 2>/dev/null)" ] || fail "dpkg still has packages half installed"
+        say "done:mended"
         ;;
     *)
         fail "unknown job: $kind"

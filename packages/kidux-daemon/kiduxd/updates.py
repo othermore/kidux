@@ -12,6 +12,10 @@ The same runner installs and removes one module's package for the panel
 (daemon.md section 9): `kidux-update install <package>` and `remove
 <package>`, the package made by the daemon from a module id it checked.
 
+And at a start after a cut, before any child signs in, `kidux-update
+mend` finishes what dpkg left half done (D131): a job like the others,
+during which no child signs in.
+
 Debian's own daily upgrade, `apt-daily-upgrade.service`, installs Kidux's
 stable suite too, unattended. kidux-base fences it with a condition that
 skips it while a child has a session (D115); here the daemon keeps
@@ -23,10 +27,10 @@ The file is lines apt writes on its status descriptor, `dlstatus:` while
 downloading and `pmstatus:` while installing, plus the script's own lines,
 all starting `kidux:`:
 
-    kidux:job:<check|apply|install|remove>
+    kidux:job:<check|apply|install|remove|mend>
     kidux:module:<package>
     kidux:checked:<count>:<package,package,...>
-    kidux:done:<updated|up-to-date|restart-needed|installed|removed>
+    kidux:done:<updated|up-to-date|restart-needed|installed|removed|mended>
     kidux:failed:<one line saying why>
 """
 
@@ -60,7 +64,9 @@ STATUS = Path(os.environ.get("KIDUX_UPDATE_STATUS", "/run/kidux/update.status"))
 STOP_SECONDS = 900
 
 JOBS = {"check": "checking", "apply": "applying", "install": "installing",
-        "remove": "removing"}
+        "remove": "removing", "mend": "mending"}
+#: The jobs during which dpkg changes the system.
+CHANGING = ("applying", "installing", "removing", "mending")
 #: The jobs that install or remove one module, and their audit lines.
 MODULE_JOBS = {"installing": "module installed", "removing": "module removed"}
 
@@ -125,7 +131,7 @@ def read(text: str, reading: Reading | None = None) -> Reading:
             except ValueError:
                 continue
             percent = min(1.0, max(0.0, percent))
-            if reading.job in ("applying", "installing", "removing"):
+            if reading.job in CHANGING:
                 percent = (percent * DOWNLOAD_SHARE if head == "dlstatus"
                            else DOWNLOAD_SHARE + percent * (1 - DOWNLOAD_SHARE))
             reading.fraction = max(reading.fraction, percent)
@@ -190,7 +196,7 @@ class Updates:
         upgrade. While systemd does not answer about the daily upgrade, it
         may be running: the child waits, and the sign-in screen asks again
         (D124)."""
-        if self.reading.job in ("applying", "installing", "removing"):
+        if self.reading.job in CHANGING:
             return True
         daily = self._runner.daily_upgrade_state()
         return daily is None or daily[0] in RUNNING
@@ -294,6 +300,11 @@ class Updates:
                 self.last = Last("failed", detail, [])
             self._audit("update check", "ok" if outcome == "checked" else "failed",
                         count=len(packages), detail=detail)
+        elif job == "mending":
+            self._emit("System1", "UpdateFinished", "(ss)", (outcome, detail))
+            self.last = Last(outcome, detail, [])
+            self._audit("mend finished", "failed" if outcome == "failed" else "ok",
+                        detail=detail)
         elif job in MODULE_JOBS:
             self._emit("System1", "UpdateFinished", "(ss)", (outcome, detail))
             self.last = Last(outcome, detail, [])
