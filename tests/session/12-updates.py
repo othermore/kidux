@@ -40,6 +40,7 @@ from sessionlib import (
     children_count,
     greeter_log,
     open_panel,
+    pointer,
     report,
     root,
     screens_counted,
@@ -145,6 +146,8 @@ def held_restart(machine: Machine) -> None:
     held = machine.mark()
     machine.key("ret")
     shown = machine.shown("power_held", held, 15)
+    # The pointer in the corner, off the picture the guide shows.
+    pointer("1,1")
     machine.still(2)
     machine.screenshot("power-held")
     report("Restart, asked while it installs, is held: the screen says the computer will "
