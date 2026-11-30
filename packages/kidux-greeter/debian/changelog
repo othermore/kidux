@@ -1,3 +1,12 @@
+kidux-greeter (0.2.61) trixie; urgency=medium
+
+  * The adult panel has a Files page: it says which USB sticks and cards
+    are connected, and opens every child's files and the sticks in a file
+    manager, to copy a saved game, a drawing or a project from one to the
+    other, or to delete what is no longer wanted.
+
+ -- Antonio Morales García <info@kidux.org>  Sun, 29 Nov 2026 13:04:13 +0100
+
 kidux-greeter (0.2.60) trixie; urgency=medium
 
   * The panel's Suspending the computer page: whether closing the lid

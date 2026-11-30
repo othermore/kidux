@@ -80,6 +80,7 @@ ACTIONS: dict[tuple[str, str], str | None] = {
     ("Tools1", "OpenFiles"): MANAGE,
     ("Tools1", "Close"): SCREENS,
     ("Tools1", "State"): SCREENS,
+    ("Tools1", "LastClosed"): SCREENS,
 }
 
 USERNAME = re.compile(r"\A[a-z][a-z0-9-]{0,31}\Z")

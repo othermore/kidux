@@ -80,7 +80,7 @@ is `PAM`, a C binding with a conversation callback, not the pure-Python `pam`.
 | Action | Grants |
 |---|---|
 | `org.kidux.daemon.manage` | Changing configuration: `Parental1.*`, `Daemon1.SetConfig`, `Children1.Create/Delete/SetProfile/SetChildPassword`, `Access1.SetPolicy/Grant/SetTimeLeft`, `Modules1.SetEnabled/Settings/SetSetting`, `System1.CheckUpdates/ApplyUpdates`, `Tools1.OpenFiles`. |
-| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State`. |
+| `org.kidux.daemon.screens` | What the trusted screens need: `Children1.List`, `Access1.GetPolicy/CheckAccess/AuthoriseSession/GrantExtraTime/UnlockForSaving/ContinueSession/EndSession`, `Daemon1.GetConfig`, `Tools1.Close/State/LastClosed`. |
 | `org.kidux.daemon.self` | What a child needs: `Access1.Usage`, `Access1.Lock`, `Access1.LockFor`, `Modules1.List`, `Modules1.MySettings`, `System1.SleepWhenIdle`. |
 
 The rules, in `/usr/share/polkit-1/rules.d/50-kidux.rules`:
@@ -1120,6 +1120,10 @@ unit of its own that systemd runs, never a process of the daemon's.
   `idle`, the screen left alone (`kidux-idle`, session.md section 5);
   anything else is `InvalidArgument`. Stops the tool that is open, if any.
 - **`State() → s`**, `screens`: `none`, `files` or `console`.
+- **`LastClosed() → (s tool, s reason)`**, `screens`: the last tool that
+  closed and why, `("", "")` until one has: what the panel asks when it
+  finds the tool closed, to go back to its page or, when the reason took
+  the token, to close itself.
 - Signal **`Closed(tool, reason)`**: `closed`, the tool's own program
   ended; `asked`; `locked`, the unlock ended; `idle`; `attention`, the
   power button or Ctrl+Alt+Escape.

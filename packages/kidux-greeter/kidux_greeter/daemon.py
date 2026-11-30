@@ -95,6 +95,10 @@ class Daemon(Protocol):
     def check_network(self, token: str) -> None: ...
     def connect_wifi(self, token: str, ssid: str, password: str) -> None: ...
     def forget_wifi(self, token: str, ssid: str) -> None: ...
+    def open_files(self, token: str, display: str) -> None: ...
+    def close_tool(self, reason: str) -> None: ...
+    def tool_state(self) -> str: ...
+    def last_closed(self) -> tuple[str, str]: ...
 
 
 class SystemDaemon:
@@ -252,6 +256,18 @@ class SystemDaemon:
 
     def forget_wifi(self, token, ssid):
         self._manage("forget_wifi", token, ssid)
+
+    def open_files(self, token, display):
+        self._manage("open_files", token, display)
+
+    def close_tool(self, reason):
+        self._manage("close_tool", reason)
+
+    def tool_state(self):
+        return self._manage("tool_state")
+
+    def last_closed(self):
+        return self._manage("last_closed")
 
     def shutdown(self):
         self._client.shutdown()

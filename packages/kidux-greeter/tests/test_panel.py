@@ -242,6 +242,37 @@ class ManagedDaemon(FakeDaemon):
         self.net_summary = {**self.net_summary, "job": "forgetting", "ssid": ssid}
         self._maybe_over_at_once()
 
+    # --- the adult's files (D127) ---------------------------------------------
+
+    tool = "none"
+    closed_last = ("", "")
+    tools_busy = False
+
+    def open_files(self, token, display):
+        self._token(token)
+        if self.tools_busy:
+            raise Busy("org.kidux.Daemon1.Error.Busy")
+        self.calls.append(("open_files", display))
+        self.tool = "files"
+
+    def close_tool(self, reason):
+        self.calls.append(("close_tool", reason))
+        if self.tool != "none":
+            self.tools_closed(reason)
+
+    def tool_state(self):
+        return self.tool
+
+    def last_closed(self):
+        return self.closed_last
+
+    def tools_closed(self, reason):
+        """The files closed, as the daemon closes them: the token goes with
+        those reasons that take it."""
+        self.tool, self.closed_last = "none", ("files", reason)
+        if reason in ("idle", "attention", "locked"):
+            self.token_valid = False
+
     def _maybe_over_at_once(self):
         # A job over before the page reads again: `net_over_at_once` is how
         # it ended.
@@ -1107,6 +1138,7 @@ def test_every_panel_screen_has_a_way_forward(panel, daemon, with_settings):
                panel.module_settings("hello"),
                panel.ask_remove_module("hello"), panel.install_module("gcompris"),
                panel.poll_modules(), panel.remove_module("hello"), panel.look_for_modules(),
+               panel.tab("files"), panel.open_files(),
                panel.tab("system"), panel.show_recovery(),
                panel.look_for_updates(), panel.restart_now(), panel.advanced(), panel.power(),
                panel.tab("network"), panel.ask_wifi_password("Neighbours"),
@@ -1472,3 +1504,67 @@ def test_the_action_when_idle_is_saved_with_its_minutes(panel, daemon):
     assert (screen.notice, screen.data["idle"], screen.data["idle_minutes"]) == \
         (words.APPLIES_NEXT_START, "screen_off_only", 45)
     assert panel.set_idle_sleep("nothing", 45).notice == words.NOT_SAVED
+
+
+# --- the Files page (D127) ---------------------------------------------------------
+
+@pytest.fixture
+def drives_plugged(monkeypatch):
+    from kidux import drives
+
+    plugged = ["KIDUX", "Fotos de María"]
+    monkeypatch.setattr(drives, "connected", lambda: list(plugged))
+    return plugged
+
+
+def test_the_files_page_lists_the_drives_plugged_in_and_offers_to_open_them(
+        panel, daemon, drives_plugged):
+    screen = panel.tab("files")
+    assert (screen.name, screen.owner) == ("panel_files", "panel")
+    assert screen.data["drives"] == ["KIDUX", "Fotos de María"]
+    assert "open_files" in PANEL_ACTIONS["panel_files"]
+
+    drives_plugged.clear()
+    assert panel.drives_changed().data["drives"] == []
+
+
+def test_open_the_files_on_this_screens_display_and_wait_under_them(panel, daemon,
+                                                                    drives_plugged,
+                                                                    monkeypatch):
+    monkeypatch.setenv("WAYLAND_DISPLAY", "wayland-0")
+    screen = panel.open_files()
+    assert screen.name == "panel_files_open"
+    assert screen.data["polling"] and screen.data["poll"] == "poll_files"
+    assert ("open_files", "wayland-0") in daemon.calls
+    assert panel.poll_files().name == "panel_files_open"
+
+
+def test_closed_by_their_window_the_files_page_is_back(panel, daemon, drives_plugged):
+    panel.open_files()
+    daemon.tools_closed("closed")
+    assert panel.poll_files().name == "panel_files"
+
+
+def test_close_the_files_asks_the_daemon_and_the_page_is_back(panel, daemon, drives_plugged):
+    panel.open_files()
+    screen = panel.close_files()
+    assert ("close_tool", "asked") in daemon.calls
+    assert screen.name == "panel_files"
+
+
+@pytest.mark.parametrize("reason", ["idle", "attention", "locked"])
+def test_closed_with_the_adults_token_the_panel_closes_too(panel, daemon, drives_plugged,
+                                                          reason):
+    panel.open_files()
+    daemon.tools_closed(reason)
+    screen = panel.poll_files()
+    assert screen.owner != "panel"
+    assert screen.name in ("choose", "locked")
+
+
+def test_open_already_the_page_waits_for_them_and_a_lost_token_closes_the_panel(
+        panel, daemon, drives_plugged):
+    daemon.tools_busy = True
+    assert panel.open_files().name == "panel_files_open"
+    daemon.tools_busy, daemon.token_valid = False, False
+    assert panel.open_files().owner != "panel"

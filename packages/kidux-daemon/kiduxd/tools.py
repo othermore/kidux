@@ -52,6 +52,9 @@ class Tools:
         self._emit = emit
         self._audit = audit
         self.open: Open | None = None
+        #: The last tool that closed and why, for a panel that asks after
+        #: finding it closed: ("", "") until one has.
+        self.last: tuple[str, str] = ("", "")
 
     def state(self) -> str:
         return self.open.tool if self.open is not None else "none"
@@ -95,6 +98,7 @@ class Tools:
 
     def _finish(self, reason: str) -> None:
         was, self.open = self.open, None
+        self.last = (was.tool, reason)
         if reason in TAKE_THE_TOKEN:
             if self._tokens.revoke_name(was.unique_name):
                 self._audit("panel locked", "ok", reason=f"{was.tool} {reason}")

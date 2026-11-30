@@ -322,6 +322,8 @@ class View:
         self._translations = i18n.translations("")
         self._timers: list[int] = []
         self._idle_timer = 0
+        #: GIO's monitor of the mount table, for the Files page (D126).
+        self._mounts = None
         self._clock: Gtk.Label | None = None
         self._focus: Gtk.Widget | None = None
         self._children_pending = False
@@ -729,6 +731,11 @@ class View:
         """What a stretch without a touch does on this screen, and how long a stretch is."""
         screen = self._screen
         if screen is None or screen.name in FINAL:
+            return None
+        if screen.name == "panel_files_open":
+            # The keys and the pointer are the file manager's: the screen's
+            # own silence is counted by kidux-idle, which closes the files
+            # and the panel (session.md section 5).
             return None
         if screen.owner == "panel":
             return "idle", int(screen.data.get("idle_seconds") or PANEL_IDLE_SECONDS)
@@ -1177,10 +1184,11 @@ class View:
         return read
 
     def _tab_bar(self, page: Gtk.Box, bottom: Gtk.CenterBox, current: str) -> None:
-        """The panel's four pages across the top, *Close* in the corner of Back."""
+        """The panel's five pages across the top, *Close* in the corner of Back."""
         row = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
         for name, message in (("children", words.CHILDREN), ("modules", words.MODULES),
-                              ("system", words.SYSTEM), ("network", words.NETWORK)):
+                              ("files", words.FILES), ("system", words.SYSTEM),
+                              ("network", words.NETWORK)):
             row.append(self._button(message, self._ask("tab", name), suggested=name == current))
         page.append(row)
         self._back_action = self._ask("close")
@@ -2135,6 +2143,60 @@ class View:
                 words.FORGET, self._ask("forget_wifi", asked["ssid"]), destructive=True,
                 text=self._(words.FORGET))))
         return box
+
+    def _draw_panel_files(self, screen, page, middle, bottom):
+        """The Files page (D127): what the files are for, the drives
+        plugged in now, which a drive plugged in or pulled out redraws,
+        that a delete is for good, and *Open the files*."""
+        self._adult(page)
+        self._tab_bar(page, bottom, "files")
+        middle.append(self._title(words.FILES))
+        for said, css in ((self._(words.FILES_EXPLAINED), None),
+                          (self._connected(screen.data.get("drives") or []), None),
+                          (self._(words.FILES_FOR_GOOD), "kidux-field-label")):
+            label = Gtk.Label(label=said, wrap=True, max_width_chars=60,
+                              justify=Gtk.Justification.CENTER)
+            if css:
+                label.add_css_class(css)
+            middle.append(label)
+        opening = self._button(words.OPEN_FILES, self._ask("open_files"), suggested=True)
+        opening.set_halign(Gtk.Align.CENTER)
+        middle.append(opening)
+        self._focus = opening
+        self._watch_mounts()
+
+    def _connected(self, drives: list) -> str:
+        """The drives plugged in, in a sentence, or that there are none."""
+        if not drives:
+            return self._(words.FILES_NO_DRIVE)
+        return self._(words.FILES_CONNECTED).format(names=", ".join(f"«{d}»" for d in drives))
+
+    def _watch_mounts(self) -> None:
+        """A drive plugged in or pulled out redraws the Files page, once
+        GIO's own monitor says the mounts changed."""
+        if self._mounts is not None:
+            return
+        self._mounts = Gio.UnixMountMonitor.get()
+
+        def changed(_monitor):
+            if self._screen is not None and self._screen.name == "panel_files":
+                self.run("drives_changed")
+
+        self._mounts.connect("mounts-changed", changed)
+
+    def _draw_panel_files_open(self, screen, page, middle, bottom):
+        """Under the file manager's window, which covers the screen: what
+        the adult reads when it closes or leaves the keys here, and *Close
+        the files*, which Escape is too."""
+        self._adult(page)
+        middle.append(self._title(words.FILES))
+        middle.append(Gtk.Label(label=self._(words.FILES_OPEN), wrap=True, max_width_chars=60,
+                                justify=Gtk.Justification.CENTER))
+        closing = self._button(words.CLOSE_FILES, self._ask("close_files"), suggested=True)
+        closing.set_halign(Gtk.Align.CENTER)
+        middle.append(closing)
+        self._back_action = self._ask("close_files")
+        self._focus = closing
 
     def _draw_panel_power(self, screen, page, middle, bottom):
         """Suspending (D119), reached from the System page: whether closing

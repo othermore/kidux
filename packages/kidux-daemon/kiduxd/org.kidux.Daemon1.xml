@@ -268,6 +268,10 @@
     <method name="State">
       <arg name="tool" type="s" direction="out"/>
     </method>
+    <method name="LastClosed">
+      <arg name="tool" type="s" direction="out"/>
+      <arg name="reason" type="s" direction="out"/>
+    </method>
     <signal name="Closed">
       <arg name="tool" type="s"/>
       <arg name="reason" type="s"/>

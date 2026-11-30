@@ -179,6 +179,24 @@ def test_a_module_is_switched_with_the_token(daemon):
     assert [list(call[1]) for call in calls] == [["token", "ana", "hello", True]]
 
 
+def test_the_adults_files_are_opened_closed_and_asked_about(daemon):
+    tools = f"{paths.BUS_NAME}.Tools1"
+    add_method(daemon, tools, "OpenFiles", "ss", "", "")
+    add_method(daemon, tools, "Close", "s", "", "")
+    add_method(daemon, tools, "State", "", "s", "ret = 'files'")
+    add_method(daemon, tools, "LastClosed", "", "ss", "ret = ('files', 'idle')")
+
+    daemon_client = client.Client()
+    daemon_client.open_files("token", "wayland-0")
+    daemon_client.close_tool("asked")
+
+    assert daemon_client.tool_state() == "files"
+    assert daemon_client.last_closed() == ("files", "idle")
+    assert [list(call[1]) for call in daemon.GetMethodCalls("OpenFiles")] == [
+        ["token", "wayland-0"]]
+    assert [list(call[1]) for call in daemon.GetMethodCalls("Close")] == [["asked"]]
+
+
 def test_lock_takes_no_arguments_and_returns_nothing(daemon):
     # The launcher's Lock button, and what the daemon does by itself when time
     # runs out. A child never needs a password to lock the screen.

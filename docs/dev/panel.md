@@ -94,7 +94,7 @@ what the daemon says, never from a file of the greeter's own.
 Reached with the adult password from the *Adult* button on the sign-in
 screen and from the lock screen, with the corner of a laptop's battery,
 brightness, keyboard light and sound over its top right as on every
-screen of the greeter (greeter.md). Four pages, each one screen with
+screen of the greeter (greeter.md). Five pages, each one screen with
 everything it is about (D37): a tab bar across the top, *Close* in the
 corner where *Back* is on every other screen, and the logo small in the
 bottom middle.
@@ -240,6 +240,33 @@ page for five seconds, which moves nothing; apt's own line of a failure
 stays on the page. With a child signed in, *Install* and *Remove* answer
 *Children are signed in. Modules can be installed and removed once they
 have logged out.*
+
+**Files** (D127), `panel_files`: each child's files and the drives, in a
+file manager the panel opens over itself (daemon.md section 17). The page
+says what it is for, *See each child's files, and copy them to or from a
+USB stick or a memory card: a saved game, a drawing, a project. You can
+also delete what is no longer wanted.*; which drives are plugged in now,
+*Connected now: «KIDUX».* or *No USB stick or card is connected.*, read
+from the mount table (`kidux.drives`) and drawn again when GIO's own
+monitor says a drive came or went; *What is deleted here cannot be
+recovered.*; and *Open the files*, which has the focus.
+
+*Open the files* calls `Tools1.OpenFiles` with the token and the screen's
+own `WAYLAND_DISPLAY`, and the panel shows a screen of its own under the
+file manager's window, `panel_files_open`: *The files are open. Close
+their window to come back here.*, with *Close the files*, which Escape is
+too and which calls `Tools1.Close("asked")`, for when the file manager
+leaves the keys here. The page asks `Tools1.State` once a second
+(`poll_files`), as the Modules page follows a job, without drawing itself
+again; when the files have closed, `Tools1.LastClosed` says why: closed by
+their own window or *Close the files*, the Files page is back; left alone,
+the power button or the panel locked, which take the adult's token with
+them, the panel closes, back to the screen it was opened from. The view's
+own timer for being left alone does not run on that screen, whose keys go
+to the file manager: `kidux-idle` counts the whole screen's silence and
+closes the files, and the panel with them, after `idle_lock_minutes`
+(session.md section 5). From the lock screen the page is the same, and
+the child's session stays frozen under it.
 
 **System.** One form:
 
@@ -412,7 +439,8 @@ The update calls, `System1.CheckUpdates`, `ApplyUpdates` and `UpdateState`,
 are designed in daemon.md section 13, the module calls,
 `Modules1.Available`, `Install` and `Remove`, in section 9, and the network
 calls, `Network1.GetNetwork`, `Check`, `ConnectWifi` and `ForgetWifi`, in
-section 16.
+section 16, and the adult's tools', `Tools1.OpenFiles`, `Close`, `State`
+and `LastClosed`, in section 17.
 `kidux.client.Client` has a method for every call.
 
 ## 6. What stays out
@@ -442,6 +470,11 @@ section 16.
   place and joined, one too short marked without asking the daemon, a
   wrong one asked again, another failure with NetworkManager's sentence,
   Forget asking once, a busy network, a lost token closing the panel.
+- The Files page, against a fake daemon: the drives plugged in, the files
+  opened on the screen's own display, the screen under them asking until
+  they close, back to the page when their window or *Close the files*
+  closed them, the panel closed when what closed them took the token, and
+  a lost token closing the panel. On the machine, `46-adult-files.py`.
 - The daemon's four new calls, in its own tests: the token, polkit's
   `manage` class, the validation, the audit line, and `SetConfig`'s
   no-password exception covering exactly two keys.

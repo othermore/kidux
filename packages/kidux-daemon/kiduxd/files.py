@@ -10,7 +10,8 @@ transient unit `Tools1.OpenFiles` starts, in a mount namespace of its own
    the child's uid and gid mapped to the trusted screens' user's
    (`X-mount.idmap`, the child's ids first: files-plan.md, section 1);
 2. a tmpfs over /home, so that /home/.kidux, the administrator's home and a
-   child's home under its real owner are not there;
+   child's home under its real owner are not there, and the drives already
+   plugged in writable again in a system the unit makes read-only;
 3. a home for the program in the unit's own /tmp, with its bookmarks, every
    child's folder and /media, and its settings: no thumbnails, no volume
    management, the home and the whole system hidden from its side pane;
@@ -159,6 +160,11 @@ def main(args: list[str]) -> int:
         else:
             (VIEW / folder).rmdir()
     run("mount", "-t", "tmpfs", "-o", "mode=0755,size=1m", "kidux-files-home", "/home")
+    # The unit's system is read-only, the drives mounted before it started
+    # with it; a drive plugged in later comes as it was mounted.
+    from kidux import drives
+    for name in drives.connected():
+        run("mount", "-o", "remount,bind,rw", f"{drives.MEDIA}/{name}")
 
     words = i18n.translations(language)
     for directory in (HOME / ".config" / "gtk-3.0",

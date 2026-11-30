@@ -378,7 +378,11 @@ given: a child's session gets `KIDUX_IDLE_LOCK_SECONDS` and
 `idle_lock_minutes` (five until an adult chooses) and `screen_off_minutes`
 (ten), which the panel's System page sets; a trusted screen gets the
 screen's minutes from `greeter-session` and no lock, having no session to
-lock; and, for every screen, `KIDUX_IDLE_SLEEP_SECONDS`, the machine's
+lock, but `KIDUX_IDLE_TOOLS_SECONDS`, the panel's own minutes
+(`idle_lock_minutes`), after which `kidux-idle tools` closes the adult's
+files open over the panel, and the panel with them (`Tools1.Close("idle")`,
+daemon.md section 17): the panel's own timer cannot count keys that go to
+the file manager; and, for every screen, `KIDUX_IDLE_SLEEP_SECONDS`, the machine's
 `idle_sleep_minutes` (twenty), or 0 when the adult chose the screen off
 only (D119, power.md section 4). After the first, `kidux-idle lock` asks the daemon to lock the child's
 session, `Access1.LockFor("idle")`, as the child: the same lock as the Lock
@@ -405,7 +409,9 @@ thaws; the daemon refuses a lock for idleness in the ten seconds after a
 session is given the screen back, in case one does. Its log is the
 journal's `kidux-idle`: `swayidle started (tty7, lock 300 s, screen off
 600 s, sleep 1200 s)`, `swayidle stopped: tty8 is in front`, `screen off (tty8)`,
-`screen on (tty8)`, `lock: asked (tty7)`.
+`screen on (tty8)`, `lock: asked (tty7)`, and on a trusted screen `swayidle
+started (tty7, lock 0 s, screen off 600 s, sleep 1200 s, tools 300 s)` and
+`tools: closed, left alone (tty7)`.
 
 The screen's brightness and the keyboard's light are the laptop keys' and
 the corner's (keys.md): `brightnessctl` in trixie writes `/sys` itself,

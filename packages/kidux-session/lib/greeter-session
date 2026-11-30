@@ -67,6 +67,10 @@ def environment(username: str | None) -> dict:
     # A trusted screen left alone turns off; it has no session to lock (D67).
     env["KIDUX_SCREEN_OFF_SECONDS"] = str(int(config.get("screen_off_minutes", 10)) * 60)
     env["KIDUX_IDLE_LOCK_SECONDS"] = "0"
+    # An adult's tool left alone closes, with the panel, after the minutes
+    # the panel itself may be left alone (D127): its keys are not the
+    # panel's, so the panel's own timer cannot count them.
+    env["KIDUX_IDLE_TOOLS_SECONDS"] = str(int(config.get("idle_lock_minutes", 5)) * 60)
     # Still left alone, the computer sleeps, as the adult chose (D119).
     env["KIDUX_IDLE_SLEEP_SECONDS"] = str(idle.sleep_seconds(config))
     return env

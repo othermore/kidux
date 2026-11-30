@@ -1174,6 +1174,12 @@ class Service:
     def Tools1_State(self, caller: Caller) -> str:
         return self.tools.state() if self.tools is not None else "none"
 
+    def Tools1_LastClosed(self, caller: Caller) -> tuple[str, str]:
+        """The last tool that closed and why, for the panel that finds it
+        closed: back to its page, or, when the reason took the token,
+        closed itself."""
+        return self.tools.last if self.tools is not None else ("", "")
+
     def close_tool(self, reason: str) -> None:
         """Close the adult's tool that is open, if one is."""
         if self.tools is not None:

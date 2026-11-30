@@ -171,8 +171,10 @@ def test_closed_by_its_own_window_the_panel_stays_unlocked(machine):
 
 
 def test_closed_by_the_panel_the_panel_stays_unlocked(machine):
+    assert machine.call(GREETER, "Tools1", "LastClosed") == ("", "")
     opened(machine)
     machine.call(GREETER, "Tools1", "Close", "asked")
+    assert machine.call(GREETER, "Tools1", "LastClosed") == ("files", "asked")
 
     assert machine.tools.stopped == ["files"]
     assert closed(machine) == [("files", "asked")]

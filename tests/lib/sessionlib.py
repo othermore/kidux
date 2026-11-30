@@ -559,8 +559,8 @@ def open_panel(machine: "Machine") -> bool:
 
 def to_the_modules_page(machine: "Machine") -> bool:
     """From the first child's name on the panel: back past the five controls
-    that give time, every child, Add, Network and System, to Modules."""
-    for _ in range(5 + children_count() + 4):
+    that give time, every child, Add, Network, System and Files, to Modules."""
+    for _ in range(5 + children_count() + 5):
         machine.key("shift-tab")
     before = machine.mark()
     machine.key("ret")

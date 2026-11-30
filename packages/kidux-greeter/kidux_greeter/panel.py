@@ -17,12 +17,13 @@ here is a security boundary; it is what makes the screens say the right
 thing.
 """
 
+import os
 import pwd
 import re
 import unicodedata
 
 from kidux import screen as kidux_screen
-from kidux import avatars, paths, vocabulary
+from kidux import avatars, drives, paths, vocabulary
 from kidux import modules as kidux_modules
 
 from . import words
@@ -873,7 +874,7 @@ class Panel(_NewChild):
 
     def tab(self, page: str) -> Screen:
         return {"children": self.children, "modules": self.modules,
-                "system": self.system,
+                "files": self.files, "system": self.system,
                 "network": lambda: self.network(check=True)}.get(page, self.children)()
 
     def close(self, notice: str | None = None) -> Screen:
@@ -1157,6 +1158,62 @@ class Panel(_NewChild):
 
     # --- anywhere --------------------------------------------------------------
 
+    # --- the files (D127, daemon.md section 17) -------------------------------
+
+    def files(self, notice: str | None = None) -> Screen:
+        """The Files page: what it is for, the drives plugged in now, and
+        *Open the files*."""
+        return self._screen("panel_files", notice, drives=drives.connected())
+
+    def drives_changed(self) -> Screen:
+        """A drive was plugged in or pulled out while the page is shown."""
+        return self.files()
+
+    def open_files(self) -> Screen:
+        """The file manager over the panel, on this screen's own display;
+        the panel waits under it until it closes."""
+        display = os.environ.get("WAYLAND_DISPLAY", "")
+
+        def attempt():
+            self._daemon.open_files(self._token, display)
+            return self._files_open()
+
+        try:
+            return self._guard(attempt)
+        except Busy:
+            return self._files_open()
+        except (DaemonUnavailableError, DaemonError):
+            return self.files(words.SOMETHING_WENT_WRONG)
+
+    def _files_open(self) -> Screen:
+        # Asked once a second whether the files are still open: the keys
+        # and the pointer are the file manager's, and nothing here is
+        # touched meanwhile.
+        return self._screen("panel_files_open", polling=True, poll="poll_files")
+
+    def poll_files(self) -> Screen:
+        """Still open, the same screen; closed, the Files page again, or,
+        when what closed them took the adult's token, the panel closed:
+        left alone, the power button, the panel locked."""
+        try:
+            if self._daemon.tool_state() == "files":
+                return self._files_open()
+            _tool, reason = self._daemon.last_closed()
+        except (DaemonUnavailableError, DaemonError):
+            return self._files_open()
+        if reason in ("idle", "attention", "locked"):
+            return self.close()
+        return self.files()
+
+    def close_files(self) -> Screen:
+        """*Close the files*, and Escape, which reach this screen only when
+        the file manager's window leaves it the keys."""
+        try:
+            self._daemon.close_tool("asked")
+        except (DaemonUnavailableError, DaemonError):
+            pass
+        return self.poll_files()
+
     def back(self, screen: str = "") -> Screen:
         """Escape and *Close*: the panel closes, and nothing unsaved is kept;
         from a module's settings, Back is the Modules page."""
@@ -1190,6 +1247,8 @@ PANEL_ACTIONS = {
     "panel_modules": ("set_module", "install_module", "ask_remove_module", "remove_module",
                       "look_for_modules", "poll_modules", "module_settings", "tab", "close"),
     "panel_module_settings": ("set_module_setting", "back", "tab", "close"),
+    "panel_files": ("open_files", "drives_changed", "tab", "close"),
+    "panel_files_open": ("close_files", "poll_files", "close"),
     "panel_system": ("show_recovery", "save_adult_password", "set_language_keyboard",
                      "set_scale", "set_idle", "look_for_updates", "install_updates",
                      "poll_updates",

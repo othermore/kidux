@@ -33,15 +33,18 @@ def step(own_vt: int | None, active_vt: int | None, running: bool, gap: float) -
 
 
 def swayidle_argv(lock_seconds: int, off_seconds: int, program: str,
-                  sleep_seconds: int = 0) -> list[str]:
+                  sleep_seconds: int = 0, tools_seconds: int = 0) -> list[str]:
     """`swayidle`'s command line: after `lock_seconds` without a touch the
-    session locks, after `off_seconds` the screen turns off and the first
-    touch turns it on, and after `sleep_seconds` the daemon is asked to put
-    the computer to sleep (D119); a time of 0 is not armed. `program` is
-    kidux-idle's own path, which the timeouts run."""
+    session locks, after `tools_seconds` an adult's tool open on a trusted
+    screen closes, with the panel (D127), after `off_seconds` the screen
+    turns off and the first touch turns it on, and after `sleep_seconds`
+    the daemon is asked to put the computer to sleep (D119); a time of 0 is
+    not armed. `program` is kidux-idle's own path, which the timeouts run."""
     argv = ["swayidle", "-w"]
     if lock_seconds > 0:
         argv += ["timeout", str(lock_seconds), f"{program} lock"]
+    if tools_seconds > 0:
+        argv += ["timeout", str(tools_seconds), f"{program} tools"]
     if off_seconds > 0:
         argv += ["timeout", str(off_seconds), f"{program} screen off",
                  "resume", f"{program} screen on"]

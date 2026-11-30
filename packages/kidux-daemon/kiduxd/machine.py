@@ -196,7 +196,10 @@ class SystemMachine:
             ("PrivateNetwork", GLib.Variant("b", True)),
             ("PrivatePIDs", GLib.Variant("s", "yes")),
             ("ProtectSystem", GLib.Variant("s", "strict")),
-            ("ReadWritePaths", GLib.Variant("as", ["/media", "/home"])),
+            # /home for the view's binds, under a tmpfs once they are made;
+            # /media is not bound here, which would list each drive twice:
+            # kidux-files gives the drives already mounted their writing back.
+            ("ReadWritePaths", GLib.Variant("as", ["/home"])),
             ("InaccessiblePaths", GLib.Variant("as", ["/run/dbus/system_bus_socket"])),
             ("RuntimeDirectory", GLib.Variant("as", ["kidux-files"])),
             ("CollectMode", GLib.Variant("s", "inactive-or-failed")),

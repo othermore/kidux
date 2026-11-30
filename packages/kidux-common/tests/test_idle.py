@@ -70,3 +70,10 @@ def test_a_terminal_s_number():
     assert idle.vt_number("7") == 7
     assert idle.vt_number("tty8\n") == 8
     assert idle.vt_number("") is None and idle.vt_number(None) is None
+
+
+def test_a_trusted_screen_left_alone_closes_an_adults_tool():
+    program = "/usr/lib/kidux/kidux-idle"
+    argv = idle.swayidle_argv(0, 600, program, 0, 300)
+    assert argv[2:5] == ["timeout", "300", f"{program} tools"]
+    assert f"{program} tools" not in idle.swayidle_argv(0, 600, program)

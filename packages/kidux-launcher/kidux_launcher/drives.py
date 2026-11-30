@@ -8,51 +8,23 @@ drive already there, shows a bubble of Kidux's own that passes like a
 module's notice: the drive's name, and that it is in every module's *Open*
 and *Save* windows under that name. Nothing is shown when a drive goes.
 
-`mounted` and `appeared` are the pure part, over the text of
-/proc/self/mountinfo.
+`appeared`, with `kidux.drives.mounted`, is the pure part, over the text
+of /proc/self/mountinfo.
 """
 
 import logging
 from collections.abc import Callable
-from pathlib import Path
+
+from kidux.drives import mounted, read_mountinfo
 
 log = logging.getLogger("kidux.launcher")
 
-#: Where every drive is mounted, each in a directory of its own.
-MEDIA = "/media"
-MOUNTINFO = Path("/proc/self/mountinfo")
-
-
-def unescape(field: str) -> str:
-    """A path as the mount table writes it, with `\\040` for a space."""
-    return (field.replace("\\040", " ").replace("\\011", "\t").replace("\\012", "\n")
-            .replace("\\134", "\\"))
-
-
-def mounted(mountinfo: str) -> set[str]:
-    """The drives' names: every mount point directly under /media."""
-    found = set()
-    for line in mountinfo.splitlines():
-        fields = line.split()
-        if len(fields) < 5:
-            continue
-        path = unescape(fields[4])
-        parent, _, name = path.rpartition("/")
-        if parent == MEDIA and name:
-            found.add(name)
-    return found
+__all__ = ["Drives", "appeared", "mounted"]
 
 
 def appeared(before: set[str], now: set[str]) -> list[str]:
     """The drives in `now` that were not in `before`, by name."""
     return sorted(now - before)
-
-
-def read_mountinfo() -> str:
-    try:
-        return MOUNTINFO.read_text()
-    except OSError:
-        return ""
 
 
 class Drives:

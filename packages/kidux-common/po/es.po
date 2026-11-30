@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-29 12:40+0100\n"
+"POT-Creation-Date: 2026-11-29 13:20+0100\n"
 "PO-Revision-Date: 2026-10-03 18:28+0200\n"
 "Last-Translator: Antonio Morales Garcia <info@kidux.org>\n"
 "Language-Team: Spanish\n"
@@ -22,7 +22,9 @@ msgstr "Eso abre internet, que aquí está cerrado."
 
 #: packages/kidux-common/kidux/closed.py:25
 msgid "Folders do not open here. To find a file, use Open in a module."
-msgstr "Las carpetas no se abren aquí. Para encontrar un archivo, usa Abrir en un módulo."
+msgstr ""
+"Las carpetas no se abren aquí. Para encontrar un archivo, usa Abrir en un "
+"módulo."
 
 #: packages/kidux-common/kidux/vocabulary.py:23
 msgid "Adult"
@@ -184,11 +186,11 @@ msgid "The computer is being updated. Wait a moment and try again."
 msgstr ""
 "El ordenador se está actualizando. Espera un momento y vuelve a intentarlo."
 
-#: packages/kidux-daemon/kiduxd/files.py:51
+#: packages/kidux-daemon/kiduxd/files.py:52
 msgid "USB sticks and cards"
 msgstr "Memorias USB y tarjetas"
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1835
+#: packages/kidux-greeter/kidux_greeter/view.py:1843
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -1072,6 +1074,45 @@ msgstr ""
 #: packages/kidux-greeter/kidux_greeter/words.py:296
 msgid "The network is busy. Try again in a moment."
 msgstr "La red está ocupada. Prueba otra vez dentro de un momento."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:300
+msgid "Files"
+msgstr "Archivos"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:302
+msgid ""
+"See each child's files, and copy them to or from a USB stick or a memory "
+"card: a saved game, a drawing, a project. You can also delete what is no "
+"longer wanted."
+msgstr ""
+"Mira los archivos de cada niño y cópialos a una memoria USB o una tarjeta, o "
+"desde ellas: una partida guardada, un dibujo, un proyecto. También puedes "
+"borrar lo que ya no haga falta."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:305
+#, python-brace-format
+msgid "Connected now: {names}."
+msgstr "Conectado ahora: {names}."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:306
+msgid "No USB stick or card is connected."
+msgstr "No hay ninguna memoria USB ni tarjeta conectada."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:307
+msgid "What is deleted here cannot be recovered."
+msgstr "Lo que se borra aquí no se puede recuperar."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:308
+msgid "Open the files"
+msgstr "Abrir los archivos"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:309
+msgid "The files are open. Close their window to come back here."
+msgstr "Los archivos están abiertos. Cierra su ventana para volver aquí."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:310
+msgid "Close the files"
+msgstr "Cerrar los archivos"
 
 #: packages/kidux-launcher/kidux_launcher/model.py:61
 #, python-brace-format

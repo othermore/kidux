@@ -409,6 +409,26 @@ class Client:
     def forget_wifi(self, token: str, ssid: str) -> None:
         self.call("Network1", "ForgetWifi", GLib.Variant("(ss)", (token, ssid)))
 
+    # --- the adult's tools (daemon.md section 17) ----------------------------
+
+    def open_files(self, token: str, display: str) -> None:
+        """The file manager over the children's folders and the drives, on
+        the trusted screen whose display is `display`."""
+        self.call("Tools1", "OpenFiles", GLib.Variant("(ss)", (token, display)))
+
+    def close_tool(self, reason: str) -> None:
+        """Close the adult's tool that is open: "asked" or "idle"."""
+        self.call("Tools1", "Close", GLib.Variant("(s)", (reason,)))
+
+    def tool_state(self) -> str:
+        """"none", "files" or "console"."""
+        return self.call("Tools1", "State", None, GLib.VariantType("(s)"))[0]
+
+    def last_closed(self) -> tuple[str, str]:
+        """The last tool that closed and why: ("", "") when none has."""
+        reply = self.call("Tools1", "LastClosed", None, GLib.VariantType("(ss)"))
+        return reply[0], reply[1]
+
 
 def _variants(values: dict[str, Any]) -> dict[str, GLib.Variant]:
     """A dict of plain values as the a{sv} D-Bus wants."""
