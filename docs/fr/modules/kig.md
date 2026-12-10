@@ -1,6 +1,6 @@
 # Kig
 
-*[English version](../../en/modules/kig.md) · [Versión en español](../../es/modules/kig.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/kig.md) · [Versión en español](../../es/modules/kig.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Kig** est un environnement interactif de géométrie dynamique développé par le projet KDE Éducation. Il permet de construire des figures mathématiques (points, droites, polygones, cercles et coniques) qui gardent strictement leurs propriétés géométriques quand on les manipule : un milieu reste au milieu et des droites parallèles restent parallèles quand on déplace l'un des points dont elles dépendent.
 

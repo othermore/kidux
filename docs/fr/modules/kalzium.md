@@ -1,6 +1,6 @@
 # Kalzium
 
-*[English version](../../en/modules/kalzium.md) · [Versión en español](../../es/modules/kalzium.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/kalzium.md) · [Versión en español](../../es/modules/kalzium.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Kalzium** est un tableau périodique interactif des éléments chimiques développé par le projet KDE Éducation, conçu pour les élèves en chimie et en sciences.
 

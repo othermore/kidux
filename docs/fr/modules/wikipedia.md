@@ -1,6 +1,6 @@
 # Wikipédia
 
-*[English version](../../en/modules/wikipedia.md) · [Versión en español](../../es/modules/wikipedia.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/wikipedia.md) · [Versión en español](../../es/modules/wikipedia.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Wikipédia** donne un accès filtré et sûr à la grande encyclopédie libre et à ses projets éducatifs frères (comme le Wiktionnaire et Wikilivres), dans la langue choisie pour l'enfant.
 

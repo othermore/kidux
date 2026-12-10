@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-11-09 17:32-0500\n"
+"POT-Creation-Date: 2026-12-09 14:28-0500\n"
 "PO-Revision-Date: 2026-11-09 17:34-0500\n"
 "Last-Translator: Arnaud Duplessier <arnaud@quarantedeux.org>\n"
 "Language-Team: French\n"
@@ -16,9 +16,46 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: packages/kidux-common/kidux/closed.py:19
+#: packages/kidux-common/kidux/closed.py:23
 msgid "That opens the internet, which is closed here."
 msgstr "Ça ouvre Internet, qui est fermé ici."
+
+#: packages/kidux-common/kidux/closed.py:25
+msgid "Folders do not open here. To find a file, use Open in a module."
+msgstr ""
+"Les dossiers ne s'ouvrent pas ici. Pour trouver un fichier, utilise Ouvrir "
+"dans un module."
+
+#: packages/kidux-common/kidux/drives.py:17
+msgid "USB sticks and cards"
+msgstr "Clés USB et cartes"
+
+#: packages/kidux-common/kidux/drives.py:19
+msgid "Take out"
+msgstr "Retirer"
+
+#: packages/kidux-common/kidux/drives.py:21
+#, python-brace-format
+msgid "You can take «{name}» out now."
+msgstr "Tu peux retirer « {name} » maintenant."
+
+#: packages/kidux-common/kidux/drives.py:24
+#, python-brace-format
+msgid ""
+"«{name}» is still being used. Close its files in your modules and try again."
+msgstr ""
+"« {name} » est encore utilisé. Ferme ses fichiers dans tes modules et "
+"réessaie."
+
+#: packages/kidux-common/kidux/drives.py:25
+#, python-brace-format
+msgid "«{name}» is still being used. Close the files and try again."
+msgstr "« {name} » est encore utilisé. Fermez les fichiers et réessayez."
+
+#: packages/kidux-common/kidux/drives.py:27
+#, python-brace-format
+msgid "«{name}» could not be taken out. An adult can look at it."
+msgstr "« {name} » n'a pas pu être retiré. Un adulte peut regarder."
 
 #: packages/kidux-common/kidux/vocabulary.py:23
 msgid "Adult"
@@ -183,7 +220,12 @@ msgid "The computer is being updated. Wait a moment and try again."
 msgstr ""
 "L'ordinateur est en train de se mettre à jour. Attends un peu et réessaie."
 
-#: packages/kidux-greeter/kidux_greeter/view.py:1835
+#: packages/kidux-daemon/kiduxd/files.py:48
+#: packages/kidux-greeter/kidux_greeter/words.py:78
+msgid "Children"
+msgstr "Enfants"
+
+#: packages/kidux-greeter/kidux_greeter/view.py:1888
 #, python-brace-format
 msgid "{count} update:"
 msgid_plural "{count} updates:"
@@ -398,10 +440,6 @@ msgstr "Belge"
 #: packages/kidux-greeter/kidux_greeter/words.py:74
 msgid "Canadian French"
 msgstr "Français canadien"
-
-#: packages/kidux-greeter/kidux_greeter/words.py:78
-msgid "Children"
-msgstr "Enfants"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:79
 msgid "Modules"
@@ -1084,6 +1122,75 @@ msgstr ""
 msgid "The network is busy. Try again in a moment."
 msgstr "Le réseau est occupé. Réessayez dans un instant."
 
+#: packages/kidux-greeter/kidux_greeter/words.py:303
+msgid "Files"
+msgstr "Fichiers"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:305
+msgid ""
+"See each child's files, and copy them to or from a USB stick or a memory "
+"card: a saved game, a drawing, a project. You can also delete what is no "
+"longer wanted."
+msgstr ""
+"Consultez les fichiers de chaque enfant, et copiez-les vers ou depuis une "
+"clé USB ou une carte mémoire : une partie sauvegardée, un dessin, un projet. "
+"Vous pouvez aussi supprimer ce qui ne sert plus."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:307
+msgid "No USB stick or card is connected."
+msgstr "Aucune clé USB ni carte n'est branchée."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:308
+msgid "What is deleted here cannot be recovered."
+msgstr "Ce qui est supprimé ici ne peut pas être récupéré."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:309
+msgid "Open the files"
+msgstr "Ouvrir les fichiers"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:310
+msgid "The files are open. Close their window to come back here."
+msgstr "Les fichiers sont ouverts. Fermez leur fenêtre pour revenir ici."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:311
+msgid "Close the files"
+msgstr "Fermer les fichiers"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:314
+msgid "Text console"
+msgstr "Console texte"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:316
+msgid ""
+"For repairs, by someone who knows Linux. It asks for the user name and "
+"password of the administrator, the account created when Kidux was installed, "
+"not the adult password. Type exit to come back."
+msgstr ""
+"Pour les réparations, par quelqu'un qui connaît Linux. Elle demande le nom "
+"d'utilisateur et le mot de passe de l'administrateur, le compte créé à "
+"l'installation de Kidux, et non le mot de passe adulte. Tapez exit pour "
+"revenir."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:319
+msgid "Open"
+msgstr "Ouvrir"
+
+#: packages/kidux-greeter/kidux_greeter/words.py:322
+msgid ""
+"The computer is finishing an update. It will turn off by itself when it is "
+"done. Please leave it plugged in."
+msgstr ""
+"L'ordinateur termine une mise à jour. Il s'éteindra tout seul quand ce sera "
+"fini. Laisse-le branché."
+
+#: packages/kidux-greeter/kidux_greeter/words.py:324
+msgid ""
+"The computer is finishing an update. It will restart by itself when it is "
+"done. Please leave it plugged in."
+msgstr ""
+"L'ordinateur termine une mise à jour. Il redémarrera tout seul quand ce sera "
+"fini. Laisse-le branché."
+
 #: packages/kidux-launcher/kidux_launcher/model.py:61
 #, python-brace-format
 msgid "{count} minute left"
@@ -1182,3 +1289,17 @@ msgstr "Ouvre-la depuis {name} : Fichier, Ouvrir, Documents, {folder}, {file}."
 #, python-brace-format
 msgid "Missions of {name}"
 msgstr "Missions de {name}"
+
+#: packages/kidux-launcher/kidux_launcher/words.py:41
+#, python-brace-format
+msgid "«{name}» is connected."
+msgstr "« {name} » est branché."
+
+#: packages/kidux-launcher/kidux_launcher/words.py:42
+#, python-brace-format
+msgid ""
+"To open one of its files, or to save one there, use Open or Save in a module "
+"and choose «{name}»."
+msgstr ""
+"Pour ouvrir un de ses fichiers, ou en enregistrer un dessus, utilise Ouvrir "
+"ou Enregistrer dans un module et choisis « {name} »."

@@ -1,6 +1,6 @@
 # Gmail
 
-*[English version](../../en/modules/gmail.md) · [Versión en español](../../es/modules/gmail.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/gmail.md) · [Versión en español](../../es/modules/gmail.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Gmail** donne un accès direct, sûr et isolé à la messagerie web des comptes Google, dans la langue choisie pour l'enfant.
 

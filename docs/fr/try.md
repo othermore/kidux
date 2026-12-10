@@ -1,6 +1,6 @@
 # Essayer Kidux dans un émulateur
 
-*[English version](../en/try.md) · [Versión en español](../es/try.md)*
+*[English version](../en/try.md) · [Versión en español](../es/try.md)* · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Kidux peut s'essayer sur l'ordinateur que vous utilisez tous les jours, avant de lui confier un ordinateur à lui.** Cela se fait avec un émulateur : un programme qui fait tourner un ordinateur complet dans une fenêtre. L'émulateur démarre Kidux à partir d'une image préparée spécialement pour cet essai, avec une famille déjà dedans, un enfant et plusieurs modules d'apprentissage activés pour lui. Rien n'est installé sur votre ordinateur à part l'émulateur lui-même, et quand vous fermez la fenêtre, tout est laissé exactement comme c'était.
 

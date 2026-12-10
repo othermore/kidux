@@ -3,7 +3,8 @@
 <p align="center">
   <a href="https://kidux.org/"><b>kidux.org</b></a> ·
   <a href="README.md">English version</a> ·
-  <a href="README.es.md">Versión en español</a>
+  <a href="README.es.md">Versión en español</a> ·
+  De la famille Kidux : <a href="https://kydux.kidux.org/">Kydux, apprendre Python avec la magie</a>
 </p>
 <p align="center"><a href="https://github.com/sponsors/othermore"><img src="https://img.shields.io/badge/Faire%20un%20don-GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Faire un don avec GitHub Sponsors"></a></p>
 
@@ -12,6 +13,16 @@
 Avec Kidux, chaque enfant dispose d'un espace numérique bien à lui : l'image et le prénom qu'il a choisis sur l'écran de connexion, son propre mot de passe et la langue qu'il préfère. Les adultes, eux, gardent la main sur tout : les enfants n'accèdent qu'aux modules éducatifs autorisés, et seulement pendant le temps ou les jours fixés par leur famille.
 
 Kidux est un logiciel libre, gratuit pour tous, à la maison comme à l'école, et tout son code source est sur GitHub : chacun peut l'étudier, le modifier et le partager. Construit sur la base éprouvée de Debian, il fonctionne en anglais, en espagnol et en français.
+
+**Kydux, le jeu de la famille.** [Kydux](https://kydux.kidux.org) est un
+jeu pour apprendre à programmer en Python, fait par les mêmes mains que
+Kidux comme alternative à CodeCombat : un jeune sorcier ou une jeune
+sorcière arrive dans une école de magie, et chaque pas s'y fait en
+écrivant du code Python, avec une histoire amusante, des leçons courtes
+et de l'aide pour ne pas rester bloqué. Il est fourni comme module dans
+Kidux, et se joue aussi depuis le navigateur web de n'importe quel
+ordinateur, sur [kydux.kidux.org](https://kydux.kidux.org), sans rien
+installer.
 
 ## Ce que voit un enfant
 
@@ -48,6 +59,7 @@ Depuis l'espace adulte, un adulte peut :
 - Activer ou désactiver le mode fenêtré pour chaque enfant.
 - Régler les délais d'inactivité après lesquels l'écran se verrouille, puis s'éteint pour économiser l'énergie.
 - Installer et supprimer des modules d'apprentissage, et activer ou désactiver chaque activité selon la maturité et les centres d'intérêt de chaque enfant.
+- Copier les fichiers de chaque enfant vers ou depuis une clé USB ou une carte mémoire, ou d'un enfant à un autre, et supprimer ce qui ne sert plus.
 
 ![Un enfant, dans l'espace adulte](docs/images/en/panel-children.png)
 
@@ -59,6 +71,14 @@ Chaque activité de Kidux est un module d'apprentissage indépendant. Les adulte
 
 Voici les modules disponibles dans Kidux :
 
+- [Kydux](docs/fr/modules/kydux.md) : le jeu de la famille Kidux pour
+  apprendre à programmer en Python, à partir de 8 ans. Une histoire
+  amusante dans une école de magie, des leçons courtes qui expliquent les
+  idées fondamentales de la programmation, et des niveaux qui se résolvent
+  en écrivant un petit programme, avec de l'aide pour ne pas rester
+  bloqué. Gratuit, en anglais et en espagnol, sans compte. Nécessite
+  Internet. Se joue aussi depuis n'importe quel ordinateur, sur
+  [kydux.kidux.org](https://kydux.kidux.org).
 - [GCompris](docs/fr/modules/gcompris.md) : une suite éducative complète de plus de 100 activités ludiques pour les enfants de 2 à 10 ans : lecture, calcul, sciences, géographie, couleurs, maniement du clavier et de la souris. Fonctionne hors ligne ; seules ses voix sont téléchargées la première fois.
 - [Tux Typing](docs/fr/modules/tuxtype.md) : un jeu d'arcade éducatif qui apprend à taper au clavier aux enfants de 6 à 12 ans. Aide Tux le pingouin à attraper les poissons qui tombent et à détruire les comètes en tapant des lettres et des mots, toujours plus vite et plus juste.
 - [ScratchJr](docs/fr/modules/scratchjr.md) : une initiation à la programmation créée par le MIT Media Lab pour les jeunes enfants (de 5 à 7 ans). Les enfants assemblent des blocs illustrés pour créer des histoires animées et des jeux, avant même de savoir lire.
@@ -66,7 +86,6 @@ Voici les modules disponibles dans Kidux :
 - [Scratch](docs/fr/modules/scratch.md) : l'environnement de programmation par blocs le plus utilisé au monde, créé par le MIT et utilisé dans les écoles du monde entier pour créer des histoires interactives, des jeux et des animations. Il fonctionne en local et en toute sécurité, sans se connecter à la communauté Scratch en ligne ; seule sa bibliothèque de personnages, d'arrière-plans et de sons vient d'Internet. Pour les enfants à partir de 8 ans.
 - [TurboWarp](docs/fr/modules/turbowarp.md) : une édition améliorée et plus performante de Scratch, avec un compilateur intégré qui fait tourner les animations et les scripts complexes à pleine vitesse, idéale pour les ordinateurs anciens ou les projets gourmands.
 - [BASIC](docs/fr/modules/basic.md) : découvrir la programmation telle qu'elle a commencé sur les premiers ordinateurs familiaux, avec [wwwBASIC](https://github.com/google/wwwbasic), accompagné d'un guide interactif exclusif de 30 chapitres qui enseigne la programmation depuis le début, sans connexion à Internet.
-- [CodeCombat](docs/fr/modules/codecombat.md) : une porte d'entrée vers la plateforme web [CodeCombat](https://codecombat.com/), où les enfants apprennent la vraie syntaxe de Python ou de JavaScript en dirigeant des héros dans un jeu de rôle et d'aventure. Nécessite une connexion Internet et un compte sur la plateforme, et la plus grande partie du site est payante. Kidux est indépendant et n'a aucun lien commercial avec CodeCombat.
 - [Wikipédia](docs/fr/modules/wikipedia.md) : l'accès direct à l'encyclopédie [Wikipédia](https://www.wikipedia.org/) complète, dans la langue de l'enfant, et aux ressources de référence de Wikimedia associées, tout en gardant le reste du Web bloqué.
 - [Messagerie](docs/fr/modules/mail.md) : un client de messagerie simplifié et sûr, basé sur [Thunderbird](https://www.thunderbird.net/), configuré à l'avance par un adulte avec un compte de la famille (Gmail, Outlook, iCloud ou n'importe quel fournisseur IMAP/SMTP standard). Les enfants lisent et envoient des messages sans avoir à affronter des réglages techniques.
 - [Gmail](docs/fr/modules/gmail.md) : un accès web dédié à [Gmail](https://mail.google.com/), pensé pour les comptes Google d'enfants supervisés avec Family Link. Nécessite une connexion Internet, tout en gardant le reste de la navigation bloqué. Kidux n'a aucun lien avec Google.
@@ -76,7 +95,21 @@ Voici les modules disponibles dans Kidux :
 - [Simulations](docs/fr/modules/simulations.md) : une sélection de 51 simulations interactives de sciences et de mathématiques développées par [PhET Interactive Simulations](https://phet.colorado.edu/) (Université du Colorado à Boulder) pour les 6 à 14 ans, fournies en local sous licence CC BY 4.0 pour expérimenter hors ligne. Kidux n'a aucun lien avec PhET.
 - [Photographie](docs/fr/modules/photography.md) : un guide pratique et interactif de 30 chapitres pour apprendre la photographie numérique avec un vrai appareil photo. Il explore la lumière, la vitesse d'obturation, l'ouverture, la mise au point et le cadrage, avec des exercices pratiques pour chaque sujet, sans connexion à Internet.
 
+Deux autres modules sont des portes vers des jeux de programmation sur les
+sites d'autres personnes, pour une famille qui les veut. Kidux n'a aucun
+lien avec l'un ni l'autre.
+
+- [CodeCombat](docs/fr/modules/codecombat.md) : [CodeCombat](https://codecombat.com/),
+  Python ou JavaScript dans une aventure de donjon. Nécessite Internet et
+  un compte, et la plus grande partie du site est payante.
+- [Expedition Code](docs/fr/modules/expedition-code.md) : [Expedition
+  Code](https://www.expeditioncode.com/), des missions à résoudre avec du
+  code dans le style de JavaScript, seul ou avec d'autres. Nécessite
+  Internet. En anglais uniquement, et en version bêta.
+
 ![GCompris](docs/images/en/module-gcompris.png)
+
+![Kydux](docs/images/en/module-kydux.png)
 
 ## Obtenir Kidux
 

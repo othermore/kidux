@@ -1,6 +1,6 @@
 # Messagerie
 
-*[English version](../../en/modules/mail.md) · [Versión en español](../../es/modules/mail.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/mail.md) · [Versión en español](../../es/modules/mail.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Messagerie** est un client de messagerie adapté aux enfants, basé sur Mozilla Thunderbird. Il leur donne une boîte aux lettres sûre et simplifiée pour lire et écrire des e-mails, sans avoir à configurer de réglages réseau compliqués, puisque les informations du compte sont gérées par les adultes dans l'espace adulte.
 

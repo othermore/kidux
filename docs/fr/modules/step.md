@@ -1,6 +1,6 @@
 # Step
 
-*[English version](../../en/modules/step.md) · [Versión en español](../../es/modules/step.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/step.md) · [Versión en español](../../es/modules/step.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Step** est un simulateur physique interactif en deux dimensions développé par le projet KDE Éducation. Il permet de construire des expériences de mécanique virtuelles sur un plan, en y plaçant des corps, des ressorts, des cordes et des forces, pour simuler en temps réel les lois du mouvement, les collisions et la conservation de l'énergie.
 

@@ -1,6 +1,6 @@
 # CodeCombat
 
-*[English version](../../en/modules/codecombat.md) · [Versión en español](../../es/modules/codecombat.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/codecombat.md) · [Versión en español](../../es/modules/codecombat.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **CodeCombat** est un jeu de rôle et d'aventure éducatif dans lequel on écrit du vrai Python ou du vrai JavaScript pour diriger son héros, en temps réel, à travers des campagnes de donjons pleines de défis.
 

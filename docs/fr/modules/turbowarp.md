@@ -1,6 +1,6 @@
 # TurboWarp
 
-*[English version](../../en/modules/turbowarp.md) · [Versión en español](../../es/modules/turbowarp.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/turbowarp.md) · [Versión en español](../../es/modules/turbowarp.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **TurboWarp** est une alternative plus performante à Scratch, avec un compilateur JavaScript optimisé à la volée. Il a exactement la même interface de blocs et les mêmes formats de projet que Scratch, mais fait tourner les jeux, les scripts et les animations avec beaucoup plus d'images par seconde.
 

@@ -1,6 +1,6 @@
 # Simulations
 
-*[English version](../../en/modules/simulations.md) · [Versión en español](../../es/modules/simulations.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/simulations.md) · [Versión en español](../../es/modules/simulations.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Simulations** est une sélection de laboratoires interactifs de mathématiques et de sciences. Elle permet d'explorer des notions scientifiques abstraites par l'expérience visuelle directe : équilibrer une balançoire, dévier un rayon de lumière avec un prisme, produire de l'électricité statique, assembler des atomes et simuler les orbites des planètes.
 

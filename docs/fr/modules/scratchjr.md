@@ -1,6 +1,6 @@
 # ScratchJr
 
-*[English version](../../en/modules/scratchjr.md) · [Versión en español](../../es/modules/scratchjr.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/scratchjr.md) · [Versión en español](../../es/modules/scratchjr.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **ScratchJr** est une plateforme d'initiation à la programmation conçue pour les tout jeunes enfants de 5 à 7 ans. Les enfants peuvent animer des personnages et créer des jeux et des histoires simples en assemblant des blocs illustrés faciles à comprendre, sans avoir besoin de savoir bien lire.
 

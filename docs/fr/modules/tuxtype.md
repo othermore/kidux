@@ -1,6 +1,6 @@
 # Tux Typing
 
-*[English version](../../en/modules/tuxtype.md) · [Versión en español](../../es/modules/tuxtype.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/tuxtype.md) · [Versión en español](../../es/modules/tuxtype.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Tux Typing** est un jeu éducatif de dactylographie de style arcade, avec Tux, le pingouin de Linux. Il aide les enfants à maîtriser la disposition du clavier, à taper plus vite et à acquérir des automatismes grâce à des défis d'arcade ludiques.
 

@@ -1,6 +1,6 @@
 # Photographie
 
-*[English version](../../en/modules/photography.md) · [Versión en español](../../es/modules/photography.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/photography.md) · [Versión en español](../../es/modules/photography.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Photographie** est un cours illustré et pratique qui apprend aux enfants à prendre des photos avec un vrai appareil : comprendre comment fonctionne l'appareil, le tenir bien stable, et maîtriser l'exposition, la mise au point et la composition.
 

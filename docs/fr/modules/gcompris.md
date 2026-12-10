@@ -1,6 +1,6 @@
 # GCompris
 
-*[English version](../../en/modules/gcompris.md) · [Versión en español](../../es/modules/gcompris.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/gcompris.md) · [Versión en español](../../es/modules/gcompris.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **GCompris** est une suite éducative complète de plus d'une centaine d'activités interactives pour les enfants de 2 à 10 ans : lecture, mathématiques, sciences, géographie, et premiers pas avec la souris et le clavier.
 

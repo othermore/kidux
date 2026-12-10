@@ -1,6 +1,6 @@
 # Scratch
 
-*[English version](../../en/modules/scratch.md) · [Versión en español](../../es/modules/scratch.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/scratch.md) · [Versión en español](../../es/modules/scratch.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Scratch** est le célèbre environnement de programmation visuelle par blocs développé par le MIT Media Lab et la Scratch Foundation. Il permet de créer des jeux vidéo interactifs, des histoires animées et des simulations en assemblant des blocs de code colorés.
 

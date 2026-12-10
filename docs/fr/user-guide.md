@@ -1,6 +1,6 @@
 # Guide d'utilisation de Kidux
 
-*[English version](../en/user-guide.md) · [Versión en español](../es/user-guide.md)*
+*[English version](../en/user-guide.md) · [Versión en español](../es/user-guide.md)* · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 Ce guide s'adresse à l'adulte qui s'occupe d'un ordinateur Kidux. Les
 enfants n'ont pas besoin de guide : chaque écran auquel ils ont accès
@@ -581,6 +581,31 @@ d'abord.
 
 ![Quitter demande d'abord](../images/en/log-out.png)
 
+Une clé USB ou la carte d'un appareil photo branchée sur l'ordinateur est
+prête en quelques secondes, quel que soit celui qui l'utilise. Une bulle
+indique son nom à l'enfant. Ses fichiers se trouvent dans les fenêtres
+**Ouvrir** et **Enregistrer** de chaque module, sous le nom de la clé, pour
+chaque enfant : une partie sauvegardée sur un autre ordinateur s'ouvre de
+là, et un dessin enregistré là repart à la maison sur la clé. Dans Kig,
+Kalzium et Step, elle se trouve sous **media**, puis le nom de la clé. Il
+n'y a rien à appuyer avant de la retirer : une fois que le module a fini
+d'enregistrer, la clé peut simplement être débranchée. Malgré tout, tant
+qu'une clé est branchée, un bouton avec une clé dessus se trouve dans la
+barre, à côté de la cloche. Il liste les clés, et **Retirer** à côté de
+l'une d'elles la prépare à partir, comme sur n'importe quel ordinateur :
+une bulle dit quand on peut la débrancher. Si un module a encore un de ses
+fichiers ouvert, la bulle le dit et la clé reste : fermez le fichier dans
+le module et réessayez. Le bouton d'éjection à côté d'une clé dans les
+fenêtres **Ouvrir** et **Enregistrer** d'un module fait la même chose. Une
+clé retirée est de nouveau prête une fois rebranchée. Rien de ce qui se
+trouve sur une clé ne s'exécute comme un programme sur l'ordinateur.
+
+![Une clé branchée : la bulle qui le dit](../images/en/drive-connected.png)
+
+![La fenêtre Enregistrer d'un module, avec les clés dans son panneau latéral](../images/en/drive-save-window.png)
+
+![Retirer une clé depuis la barre](../images/en/drive-take-out.png)
+
 ### Quand le temps est sur le point de finir
 
 Dix, cinq et une minute avant la fin du temps de l'enfant, une bulle de
@@ -677,9 +702,9 @@ apparaître l'écran de verrouillage, qui appartient à Kidux. L'écran sur
 lequel vous tapez ensuite n'est donc jamais quelque chose qu'un programme
 de l'enfant a dessiné.
 
-L'espace adulte a quatre pages : **Enfants**, **Modules**, **Système** et
-**Réseau**. Chaque page tient sur un écran, et tout se modifie sur place,
-sans passer d'un écran à l'autre.
+L'espace adulte a cinq pages : **Enfants**, **Modules**, **Fichiers**,
+**Système** et **Réseau**. Chaque page tient sur un écran, et tout se
+modifie sur place, sans passer d'un écran à l'autre.
 
 Quand une page contient plus que ce que l'écran peut afficher, avec
 beaucoup d'enfants ou de modules, ou sur un petit écran, une barre apparaît
@@ -810,6 +835,30 @@ ses yeux.
 
 ![Des modules d'apprentissage à ajouter](../images/en/panel-modules-available.png)
 
+### Fichiers
+
+La page **Fichiers** sert aux fichiers de chaque enfant et aux clés USB et
+cartes branchées : copier une partie sauvegardée, un dessin ou un projet
+d'une clé vers un enfant, d'un enfant vers une clé ou d'un enfant à un
+autre, et supprimer ce qui ne sert plus. Elle liste les clés branchées en
+ce moment, chacune avec **Retirer**, qui la prépare à être débranchée,
+comme le fait le bouton de la barre d'un enfant. **Ouvrir les fichiers**
+ouvre un gestionnaire de fichiers par-dessus l'espace adulte, avec le
+dossier de chaque enfant à son nom, dans **Enfants**, et les clés, sous
+**Clés USB et cartes**. Un fichier copié dans le dossier d'un enfant
+appartient à cet enfant, comme s'il l'avait créé. Fermez sa fenêtre pour
+revenir à la page.
+
+Ce qui est supprimé là ne peut pas être récupéré : il n'y a pas de
+corbeille. Le gestionnaire de fichiers se ferme avec l'espace adulte, de
+lui-même après les mêmes minutes sans contact, ou avec le bouton
+d'alimentation de l'ordinateur. Il ne montre rien de l'ordinateur à part
+les dossiers des enfants et les clés.
+
+![La page Fichiers](../images/en/panel-files.png)
+
+![Les dossiers des enfants et une clé](../images/en/adult-files.png)
+
 ### Système
 
 La page **Système** contient, de haut en bas :
@@ -892,6 +941,15 @@ case vide, sauf si vous savez de quelle option votre ordinateur a besoin :
 vide, c'est ce que Kidux fait de lui-même.
 
 ![Avancé : le pointeur et les options de Chromium](../images/en/panel-system-advanced.png)
+
+**Console texte**, à la fin de la page, sert aux réparations par quelqu'un
+qui connaît Linux. **Ouvrir** affiche une connexion en mode texte sur un
+écran à part et ferme l'espace adulte. Elle demande le nom d'utilisateur et
+le mot de passe de l'administrateur, le compte créé à l'installation de
+Kidux, et non le mot de passe adulte. Tapez `exit` pour revenir. Une
+connexion à laquelle personne ne répond disparaît au bout de deux minutes,
+et le bouton d'alimentation de l'ordinateur ramène toujours l'écran de
+connexion.
 
 ### Mise en veille
 
@@ -1004,6 +1062,11 @@ Chaque module d'apprentissage est quelque chose qu'un enfant peut ouvrir
 depuis son écran. Un adulte active chaque module pour chaque enfant, dans
 la page **Modules** de l'espace adulte (section 8).
 
+L'un d'eux est propre à Kidux : **Kydux**, un jeu pour apprendre Python,
+fait par les mêmes mains. Il se joue sur son site web, si bien que tout le
+monde peut aussi y jouer sans Kidux, dans n'importe quel navigateur web,
+sur [kydux.kidux.org](https://kydux.kidux.org).
+
 Certains modules sont faits de pages web. Ils s'ouvrent en plein écran
 au-dessus de la barre, dans le navigateur web Chromium, sans barre
 d'adresse ni onglets, et ne montrent jamais que leurs propres pages. Un
@@ -1018,12 +1081,39 @@ ne mène nulle part, et Chromium affiche une page qui dit qu'il est bloqué.
 Leurs noms et descriptions disent quel site ils ouvrent et ce qu'il
 demande, comme un compte ou un abonnement, pour qu'un adulte le sache avant
 d'en activer un. Ils ont besoin d'Internet chaque fois qu'ils sont
-utilisés.
+utilisés. Ce qu'un tel site mesure de ses visites, et ce qu'il demande au
+sujet des cookies, relève du site lui-même.
 
 Les modules dont le nom commence par **[Test]** sont là pour vérifier que
 Kidux fonctionne, pas pour qu'un enfant les utilise. Un module qui indique
 **Un dossier, pas un paquet** a été copié à la main sur l'ordinateur plutôt
 qu'installé ; **Supprimer** retire son dossier.
+
+### Kydux
+
+**Kydux** est un jeu pour apprendre à programmer en Python, pour les
+enfants à partir de huit ans. Un jeune sorcier ou une jeune sorcière arrive
+dans une école de magie, et chaque pas s'y fait en écrivant un peu de
+Python. Il a une histoire amusante qui garde l'intérêt des enfants, et des
+leçons courtes qui expliquent les idées fondamentales de la programmation.
+Chaque niveau se résout avec un petit programme que l'enfant doit écrire
+avec ce que les leçons lui ont appris, de plus en plus difficile, et avec
+de l'aide pour ne pas rester bloqué.
+
+Kydux fait partie de la famille Kidux, et nous l'avons fait comme
+[alternative à CodeCombat](https://kydux.kidux.org). Il a besoin
+d'Internet, parce que c'est un jeu qui se joue sur le web. On peut aussi y
+jouer depuis n'importe quel ordinateur, sur
+[kydux.kidux.org](https://kydux.kidux.org).
+
+Les parties de chaque enfant sont gardées sur l'ordinateur, dans le
+stockage propre au navigateur, et sont toujours là après l'avoir fermé ou
+redémarré. Elles peuvent être exportées, pour en garder une copie ou pour
+les emmener sur un autre ordinateur.
+
+![Kydux](../images/en/module-kydux.png)
+
+Pour en savoir plus : [la page de Kydux](modules/kydux.md).
 
 ### GCompris
 
@@ -1175,40 +1265,6 @@ choisir où le garder et sous quel nom, sous forme de fichier `.bas`.
 ![BASIC](../images/en/module-basic.png)
 
 Pour en savoir plus : [la page de BASIC](modules/basic.md).
-
-### CodeCombat
-
-**CodeCombat** est une porte vers le site de CodeCombat, où les enfants à
-partir de neuf ans apprennent à écrire du vrai Python et du vrai JavaScript
-en jouant : un héros parcourt chaque niveau comme le lui dit le programme
-de l'enfant. Le site appartient à CodeCombat, il est dans la langue de
-l'enfant, et le module l'ouvre, lui et aucun autre site. Kidux n'a aucun
-lien avec CodeCombat.
-
-Il a besoin d'Internet, et d'un compte CodeCombat. Les premiers niveaux
-sont gratuits. La plus grande partie du site demande un abonnement, qu'un
-adulte achète sur un autre ordinateur, puisque le module n'ouvre aucun
-autre site.
-
-Un adulte indique le compte de chaque enfant dans les **Réglages** de
-CodeCombat de l'espace adulte : son adresse e-mail et son mot de passe. Le
-module connecte alors l'enfant de lui-même chaque fois qu'il est ouvert, en
-affichant *Connexion à CodeCombat…* pendant ce temps. Il met la langue du
-site dans celle de l'enfant et ouvre l'endroit où le jeu commence. L'enfant
-ne voit jamais le mot de passe. Quand le compte est faux ou que le site ne
-répond pas, le module le dit et propose de réessayer.
-
-Si aucun compte n'est indiqué, le module dit que le plus simple est qu'un
-adulte le renseigne dans l'espace adulte, et propose en attendant un bouton
-pour se connecter à la main. Ce bouton ouvre la fenêtre de connexion du
-site, où l'enfant tape l'adresse e-mail et le mot de passe du compte. Se
-connecter avec Google, Facebook ou Clever ne mène nulle part ici. Le site
-peut poser une question sur ses cookies la première fois ; c'est la
-question du site lui-même.
-
-![CodeCombat](../images/en/module-codecombat.png)
-
-Pour en savoir plus : [la page de CodeCombat](modules/codecombat.md).
 
 ### Wikipédia
 
@@ -1404,6 +1460,58 @@ en dessous.
 
 Pour en savoir plus : [la page de Photographie](modules/photography.md).
 
+### CodeCombat
+
+**CodeCombat** est une porte vers le site de CodeCombat, où les enfants à
+partir de neuf ans apprennent à écrire du vrai Python et du vrai JavaScript
+en jouant : un héros parcourt chaque niveau comme le lui dit le programme
+de l'enfant. Le site appartient à CodeCombat, il est dans la langue de
+l'enfant, et le module l'ouvre, lui et aucun autre site. Kidux n'a aucun
+lien avec CodeCombat.
+
+Il a besoin d'Internet, et d'un compte CodeCombat. Les premiers niveaux
+sont gratuits. La plus grande partie du site demande un abonnement, qu'un
+adulte achète sur un autre ordinateur, puisque le module n'ouvre aucun
+autre site.
+
+Un adulte indique le compte de chaque enfant dans les **Réglages** de
+CodeCombat de l'espace adulte : son adresse e-mail et son mot de passe. Le
+module connecte alors l'enfant de lui-même chaque fois qu'il est ouvert, en
+affichant *Connexion à CodeCombat…* pendant ce temps. Il met la langue du
+site dans celle de l'enfant et ouvre l'endroit où le jeu commence. L'enfant
+ne voit jamais le mot de passe. Quand le compte est faux ou que le site ne
+répond pas, le module le dit et propose de réessayer.
+
+Si aucun compte n'est indiqué, le module dit que le plus simple est qu'un
+adulte le renseigne dans l'espace adulte, et propose en attendant un bouton
+pour se connecter à la main. Ce bouton ouvre la fenêtre de connexion du
+site, où l'enfant tape l'adresse e-mail et le mot de passe du compte. Se
+connecter avec Google, Facebook ou Clever ne mène nulle part ici.
+
+![CodeCombat](../images/en/module-codecombat.png)
+
+Pour en savoir plus : [la page de CodeCombat](modules/codecombat.md).
+
+### Expedition Code
+
+**Expedition Code** est une porte vers le site d'Expedition Code, un jeu de
+programmation pour les enfants à partir de neuf ans qui ont déjà un peu
+programmé : les missions s'accomplissent en écrivant du code dans le style
+de JavaScript, seul ou avec jusqu'à deux autres joueurs dans une salle. Le
+site appartient à son auteur, il est en anglais uniquement et en version
+bêta, et le module l'ouvre, lui et aucun autre site. Kidux n'a aucun lien
+avec Expedition Code.
+
+Il a besoin d'Internet, et d'aucun compte : l'enfant choisit un nom et un
+avatar, et le site lui donne une phrase secrète à noter, qui lui permet de
+revenir depuis un autre ordinateur. La vidéo par laquelle le site commence
+est sur YouTube, qui reste fermé ici.
+
+![Expedition Code](../images/en/module-expedition-code.png)
+
+Pour en savoir plus : [la page d'Expedition
+Code](modules/expedition-code.md).
+
 ## 10. Mises à jour et réinstallation
 
 Les mises à jour s'installent d'elles-mêmes, chaque matin et en
@@ -1443,19 +1551,43 @@ La page le signale si un enfant a une session ouverte.
 
 ![Les mises à jour installées](../images/en/panel-updates-done.png)
 
+L'ordinateur ne s'éteint pas et ne redémarre pas au milieu d'une mise à
+jour. Si on le lui demande pendant qu'une mise à jour s'installe, depuis
+l'écran de connexion, l'écran de verrouillage ou **Redémarrer maintenant**,
+il dit qu'il termine une mise à jour et qu'il s'éteindra, ou redémarrera,
+tout seul quand ce sera fini, et propose **Annuler**. Laissez-le branché
+pendant ce temps. Le bouton d'alimentation de l'ordinateur, maintenu
+enfoncé quelques secondes, l'éteint quand même, comme sur n'importe quel
+ordinateur ; et une mise à jour interrompue, par ce bouton, une coupure de
+courant ou une batterie vide, est terminée par l'ordinateur lui-même au
+démarrage suivant, avant qu'aucun enfant ne puisse se connecter.
+
+![L'extinction attend une mise à jour](../images/en/power-held.png)
+
 ## 11. En cas de problème
 
 ### Kidux ne démarre pas
 
-L'ordinateur garde la façon de démarrer propre à Debian derrière le mot de
-passe de secours, celui qu'affiche la page **Système** de l'espace adulte.
+Après une mise à jour, l'ordinateur peut démarrer comme il démarrait avant
+elle, sans mot de passe :
 
-1. Allumez l'ordinateur, et appuyez une ou deux fois sur Échap pendant la
-   première seconde, avant que le logo n'apparaisse. Un menu s'affiche.
-2. Le menu demande un nom d'utilisateur et un mot de passe. Le nom
-   d'utilisateur est `kidux`. Le mot de passe est le mot de passe de
-   secours.
-3. Choisissez la première entrée Debian.
+1. Allumez l'ordinateur, et appuyez une fois sur Échap pendant la première
+   seconde, avant que le logo n'apparaisse. Un menu s'affiche.
+2. Choisissez la deuxième ligne, **Kidux (the version before)**, avec les
+   flèches du clavier, et appuyez sur Entrée.
+
+Si l'écran demande un nom d'utilisateur au lieu d'afficher le menu, c'est
+qu'Échap a été pressée une fois de trop : éteignez l'ordinateur,
+rallumez-le, et appuyez dessus une seule fois.
+
+L'ordinateur garde aussi la façon de démarrer propre à Debian, derrière le
+mot de passe de secours, celui qu'affiche la page **Système** de l'espace
+adulte.
+
+1. Ouvrez le menu comme ci-dessus.
+2. Choisissez la première entrée Debian. Le menu demande un nom
+   d'utilisateur et un mot de passe. Le nom d'utilisateur est `kidux`. Le
+   mot de passe est le mot de passe de secours.
 
 L'ordinateur démarre comme une Debian ordinaire, sans les écrans de Kidux.
 Quelqu'un qui connaît Debian peut alors chercher ce qui ne va pas.
@@ -1463,8 +1595,13 @@ Quelqu'un qui connaît Debian peut alors chercher ce qui ne va pas.
 ### Un administrateur a besoin d'une connexion en mode texte
 
 Kidux désactive les connexions en mode texte, car une invite de connexion
-sur l'ordinateur d'un enfant est une porte d'entrée. Pour en retrouver une
-le temps d'une réparation :
+sur l'ordinateur d'un enfant est une porte d'entrée. L'espace adulte en
+ouvre une pour l'administrateur : dans la page **Système**, **Avancé**,
+puis **Console texte** et **Ouvrir** (section 8). Elle demande le nom et le
+mot de passe propres à l'administrateur.
+
+Sur un ordinateur dont l'espace adulte est inaccessible, retrouvez-en une
+depuis le menu de démarrage, le temps d'une réparation :
 
 1. Ouvrez le menu comme ci-dessus.
 2. Appuyez sur `e` sur l'entrée **Kidux**.

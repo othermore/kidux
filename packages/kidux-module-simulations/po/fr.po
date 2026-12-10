@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux-module-simulations 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-10-18 16:27+0200\n"
+"POT-Creation-Date: 2026-11-25 13:12+0100\n"
 "PO-Revision-Date: 2026-11-09 17:34-0500\n"
 "Last-Translator: Arnaud Duplessier <arnaud@quarantedeux.org>\n"
 "Language-Team: French\n"
@@ -16,49 +16,47 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Simulations"
-msgstr "Simulations"
-
-msgid ""
-"Interactive maths and science experiments: explore numbers, forces, light, "
-"electricity, atoms, planets and life. Simulations by PhET Interactive "
-"Simulations, University of Colorado Boulder, under CC BY 4.0; Kidux is not "
-"connected with PhET."
-msgstr ""
-"Des expériences interactives de mathématiques et de sciences : explore les "
-"nombres, les forces, la lumière, l'électricité, les atomes, les planètes "
-"et le vivant. Simulations de PhET Interactive Simulations, Université du "
-"Colorado à Boulder, sous licence CC BY 4.0 ; Kidux n'a aucun lien avec "
-"PhET."
-
 #, python-brace-format
 msgid "Ages {low} to {high}"
 msgstr "De {low} à {high} ans"
 
-msgid ""
-"Simulation by PhET Interactive Simulations, University of Colorado "
-"Boulder, licensed under CC BY 4.0 (https://phet.colorado.edu)"
-msgstr ""
-"Simulation de PhET Interactive Simulations, Université du Colorado à "
-"Boulder, sous licence CC BY 4.0 (https://phet.colorado.edu)"
-
-msgid "Numbers and shapes"
-msgstr "Nombres et formes"
-
-msgid "More numbers"
-msgstr "Encore des nombres"
-
-msgid "Forces and energy"
-msgstr "Forces et énergie"
-
-msgid "Light, sound and waves"
-msgstr "Lumière, son et ondes"
+msgid "Earth, space and life"
+msgstr "La Terre, l'espace et le vivant"
 
 msgid "Electricity and magnets"
 msgstr "Électricité et aimants"
 
+msgid "Forces and energy"
+msgstr "Forces et énergie"
+
+msgid ""
+"Interactive maths and science experiments: explore numbers, forces, light, "
+"electricity, atoms, planets and life. Simulations by PhET Interactive "
+"Simulations, University of Colorado Boulder, under CC BY 4.0."
+msgstr ""
+"Des expériences interactives de mathématiques et de sciences : explore les "
+"nombres, les forces, la lumière, l'électricité, les atomes, les planètes et "
+"le vivant. Simulations de PhET Interactive Simulations, Université du "
+"Colorado à Boulder, sous licence CC BY 4.0."
+
+msgid "Light, sound and waves"
+msgstr "Lumière, son et ondes"
+
 msgid "Matter and atoms"
 msgstr "La matière et les atomes"
 
-msgid "Earth, space and life"
-msgstr "La Terre, l'espace et le vivant"
+msgid "More numbers"
+msgstr "Encore des nombres"
+
+msgid "Numbers and shapes"
+msgstr "Nombres et formes"
+
+msgid ""
+"Simulation by PhET Interactive Simulations, University of Colorado Boulder, "
+"licensed under CC BY 4.0 (https://phet.colorado.edu)"
+msgstr ""
+"Simulation de PhET Interactive Simulations, Université du Colorado à "
+"Boulder, sous licence CC BY 4.0 (https://phet.colorado.edu)"
+
+msgid "Simulations"
+msgstr "Simulations"

@@ -1,6 +1,6 @@
 # BASIC
 
-*[English version](../../en/modules/basic.md) · [Versión en español](../../es/modules/basic.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/basic.md) · [Versión en español](../../es/modules/basic.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **BASIC** est le langage de programmation qui a fait découvrir l'informatique à des millions d'enfants pendant la révolution des ordinateurs familiaux des années 1980, et il reste l'une des façons les plus accessibles et les plus gratifiantes d'apprendre la vraie programmation. Ce module recrée cette expérience fondatrice sous une forme moderne, en écran partagé : à gauche, un environnement interactif avec un éditeur de code et un écran d'affichage ; à droite, un tutoriel interactif complet, pas à pas.
 

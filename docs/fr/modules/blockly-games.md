@@ -1,6 +1,6 @@
 # Blockly Games
 
-*[English version](../../en/modules/blockly-games.md) · [Versión en español](../../es/modules/blockly-games.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage)
+*[English version](../../en/modules/blockly-games.md) · [Versión en español](../../es/modules/blockly-games.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
 **Blockly Games** est une série d'énigmes éducatives interactives développées par Google pour faire découvrir les bases de l'informatique et la pensée algorithmique avec des blocs de programmation visuels, en progressant en douceur.
 
