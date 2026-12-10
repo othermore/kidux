@@ -106,6 +106,9 @@ instead, in English and Spanish.
   off or restarted in the middle of an installation (D130), dpkg mended
   at the next start after a cut, and a second boot entry that asks for
   no password (D131), built.
+- [scratch-turbowarp-update-plan.md](scratch-turbowarp-update-plan.md):
+  Scratch taken to 15.4.0 and TurboWarp to its commit of 2026-12-07,
+  both built with Node.js 24.24.0.
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs

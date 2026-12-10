@@ -1,3 +1,10 @@
+kidux-module-scratch (15.4.0) trixie; urgency=medium
+
+  * Scratch's editor at its version 15.4.0, with the corrections and
+    translations its makers have added since 15.2.0.
+
+ -- Antonio Morales García <info@kidux.org>  Wed, 09 Dec 2026 19:50:07 +0100
+
 kidux-module-scratch (15.2.0+build2.5) trixie; urgency=medium
 
   * The description in the panel says that its library of characters,
