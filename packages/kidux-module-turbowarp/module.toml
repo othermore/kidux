@@ -2,7 +2,7 @@
 # development time from its repository (upstream.toml, D68) and served by
 # kidux-webapps under /turbowarp/ (modules.md, section 5).
 id = "turbowarp"
-version = "0+git20260915.5"
+version = "0+git20261207"
 name = "TurboWarp"
 description = "Scratch, only faster: the same blocks and the same projects, running smoothly on a modest computer."
 min_age = 8
