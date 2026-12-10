@@ -108,7 +108,7 @@ instead, in English and Spanish.
   no password (D131), built.
 - [scratch-turbowarp-update-plan.md](scratch-turbowarp-update-plan.md):
   Scratch taken to 15.4.0 and TurboWarp to its commit of 2026-12-07,
-  both built with Node.js 24.24.0.
+  both built with Node.js 24.24.0, built.
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs
