@@ -36,14 +36,14 @@ LANGUAGES = {
            "hello": "[Prueba] Hola", "done": "Hecho", "heading": "¡Hola!", "pak": "es",
            "saved": "hola.txt",
            "blockly": "Juegos de Blockly", "photography": "Fotografía",
-           "kydux": "Kydux — qué es",
+           "kydux": "Kydux — Un juego para aprender Python",
            "seed_port": 8002, "ssh_port": 2222, "machine": 1},
     "en": {"tabs": 0, "locale": "en_US.UTF-8", "keyboard": "us", "lang": "en",
            "folders": ("Documents", "Downloads"),
            "hello": "[Test] Hello", "done": "Done", "heading": "Hello!", "pak": "en-US",
            "saved": "hello.txt",
            "blockly": "Blockly Games", "photography": "Photography",
-           "kydux": "Kydux — about",
+           "kydux": "Kydux — A game for learning Python",
            "seed_port": 8003, "ssh_port": 2223, "machine": 2},
 }
 #: The language the machine is set up in, and so of every screen and picture

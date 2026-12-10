@@ -4,9 +4,10 @@ kidux-module-kydux, a door to the Kidux family's game for learning Python
 (D120), is installed through the daemon, as the panel installs it, and
 switched on for Leo from the command line. Leo opens it by keyboard:
 Chromium's application window, filling the room above the bar, shows the
-game's question about cookies, which Leo answers *Refuse* and then *Yes,
-refuse them*, by keyboard; the game's welcome page follows, in Leo's
-language. The machine reaches the internet through QEMU's own network; a
+game's welcome page, in Leo's language, with its question about cookies
+over it, which Leo answers *Refuse* and then *Yes, refuse them*, by
+keyboard; the game keeps the answer in Leo's browser, and the welcome page
+is left alone on the screen. The machine reaches the internet through QEMU's own network; a
 site that does not answer is said so, and still fails the test. For the
 test's length the machine sends the game's counting of visits nowhere,
 since a test machine is not one of its players. Alt+F4 closes it and gives
@@ -36,6 +37,10 @@ from sessionlib import (
 #: The module's Chromium profile in Leo's home, where the game keeps its
 #: saved games and the answer about cookies (D89).
 PROFILE = f"/home/{CHILD}/.config/kidux/kydux"
+#: Where Chromium writes what a page keeps (`localStorage`), and the game's
+#: answer about cookies there: its key, and a no with its moment.
+KEPT = f"{PROFILE}/chromium/Default/Local Storage/leveldb"
+REFUSED = r"kydux\.cookies.{1,8}no@[0-9]+"
 #: The host the game counts every visit on, whatever the answer about
 #: cookies; sent to no address while the test runs.
 COUNTING = "kidux.goatcounter.com"
@@ -60,6 +65,11 @@ def kydux_window() -> dict:
 
 def title() -> str:
     return kydux_window().get("title") or ""
+
+
+def refused() -> bool:
+    """Whether the game has kept a no to its cookies in Leo's browser."""
+    return root(f"LC_ALL=C grep -raqE '{REFUSED}' '{KEPT}'").returncode == 0
 
 
 def run(machine: Machine) -> None:
@@ -93,29 +103,33 @@ def play(machine: Machine) -> None:
     machine.key("ret")
     opened = wait(lambda: "Kydux" in title(), 90, 2)
     wait(lambda: on_screen() == "kydux", 10)
-    asked = wait(lambda: "cookies" in title(), 30)
+    welcome = wait(lambda: title() == SPEAKS["kydux"], 30)
     machine.still(3)
     window = kydux_window()
     if window and not opened:
         print("      the site did not answer: the window is there, Kydux's title never came",
               flush=True)
-    report("Leo opens it by keyboard: the game asks about cookies, in Chromium, above the bar",
-           opened and asked and on_screen() == "kydux" and window.get("maximized")
+    report("Leo opens it by keyboard: the game's welcome page, in Leo's language, in Chromium, "
+           "above the bar",
+           opened and welcome and on_screen() == "kydux" and window.get("maximized")
            and not window.get("fullscreen"),
-           f"{window}\n" + launcher_log())
+           f"title {title()!r}, expected {SPEAKS['kydux']!r}\n{window}\n" + launcher_log())
 
-    # The game's own keys (phase-4h-plan.md, section 5): from the page as it
-    # loads, Tab reaches Accept and Tab again Refuse, which shows the whole
-    # of why with the focus on Accept the cookies; Tab reaches Yes, refuse
-    # them.
+    # The page asks about cookies over itself, and its title says nothing
+    # of it: the answer is read where the game keeps it. The game's own
+    # keys (phase-4h-plan.md, section 5): from the page as it loads, Tab
+    # reaches Accept and Tab again Refuse, which shows the whole of why
+    # with the focus on Accept the cookies; Tab reaches Yes, refuse them.
+    unanswered = not refused()
     for key in ("tab", "tab", "ret"):
         machine.key(key)
     machine.still(2)
     for key in ("tab", "ret"):
         machine.key(key)
-    report("Leo answers Refuse and confirms it, and the welcome page follows, in Leo's language",
-           wait(lambda: title() == SPEAKS["kydux"], 30),
-           f"title {title()!r}, expected {SPEAKS['kydux']!r}")
+    report("Leo answers Refuse and confirms it, by keyboard, and the game keeps the answer",
+           unanswered and wait(refused, 60, 2) and title() == SPEAKS["kydux"],
+           f"unanswered before: {unanswered}; title {title()!r}\n"
+           + root(f"ls -la '{KEPT}'").stdout)
     pointer(ASIDE)
     machine.still(3)
     machine.screenshot("module-kydux")

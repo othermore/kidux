@@ -18,7 +18,7 @@
 
 El juego es una historia contada por capítulos, divertida para que el niño mantenga el interés. Lecciones cortas explican los conceptos fundamentales de programación, y cada nivel se resuelve con un pequeño programa que el niño escribe con lo aprendido, y que mueve a su personaje por la escena. La dificultad sube poco a poco, y hay ayudas para que no se atranque.
 
-La primera vez, el juego pregunta si puede usar cookies, y después muestra su página de bienvenida y **Empieza a jugar**. El niño crea su personaje, elige su aspecto y pone nombre a su partida.
+El juego se abre en su página de bienvenida, que la primera vez pregunta si puede usar cookies; **Empieza a jugar** lleva al juego. El niño crea su personaje, elige su aspecto y pone nombre a su partida.
 
 ![Kydux](../../images/es/module-kydux.png)
 

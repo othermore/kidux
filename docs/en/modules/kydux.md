@@ -18,7 +18,7 @@
 
 The game is a story told in chapters, a fun one that keeps the child interested. Short lessons explain the fundamental ideas of programming, and each level is solved with a small program the child writes with what they have learnt, which moves their wizard on the scene. It gets harder little by little, and there is help so that they do not get stuck.
 
-The first time, the game asks whether it may use cookies, and then shows its welcome page and **Start playing**. The child makes their wizard, chooses its look and names their game.
+The game opens on its welcome page, which asks, the first time, whether it may use cookies; **Start playing** leads into the game. The child makes their wizard, chooses its look and names their game.
 
 ![Kydux](../../images/en/module-kydux.png)
 

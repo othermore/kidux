@@ -105,9 +105,8 @@ short script in the scratchpad. The flag is taken back at the end.
    `systemctl --user show kidux-module-kydux.scope -p MemoryPeak` as Leo.
    `memory_max` stays `3G` when the peak is over 1.5 GB and becomes `2G`,
    the default, left unwritten, otherwise.
-9. *For the session test.* The window's title at each screen (expected
-   `Kydux — cookies`, then `Kydux — ` and the welcome page's own words),
-   and the keys that answer the notice with *Refuse* and then confirm it,
+9. *For the session test.* The window's title at the welcome page, and
+   the keys that answer the notice with *Refuse* and then confirm it,
    from the page as it loads, in both languages.
 
 **Expedition Code.** With the manifest of section 6.2, its `hosts` first
@@ -231,10 +230,10 @@ without a trace, and the policy gone with the server (D100).
 3. The window is the module's, maximised and not fullscreen, above the
    bar, and its title comes to hold `Kydux` within 90 seconds. A site
    that does not answer is said so, and still fails the test.
-4. The game's question about cookies is answered *Refuse*, and the
-   question that follows confirmed, by the keys 4.40 found. The title
-   stops holding `cookies`: the welcome page is on screen, in Leo's
-   language.
+4. The welcome page is on screen, in Leo's language, by its title. Its
+   question about cookies is answered *Refuse*, and the question that
+   follows confirmed, by the keys 4.40 found: the game keeps the answer
+   in Leo's browser, where the test reads it.
 5. `machine.screenshot("module-kydux")`, the pointer aside: the picture
    the guide, the README and the website show.
 6. Alt+F4 closes it, again if the page asks first (D45), and the
@@ -563,10 +562,13 @@ dictionary, Google's account list), as for every door.
   game exported and imported, and the welcome page's link out, the game
   asked for nothing outside its five hosts; answered *Refuse*, for
   nothing but `kydux.kidux.org` and `kidux.goatcounter.com`.
-- Its first screen is the notice about cookies, with *Accept* and
-  *Refuse*, and *Refuse* asks once more. Then, for a new player, the
-  welcome page, `#about`. The window's title is `Kydux — cookies`, then
-  `Kydux — qué es` in Spanish and `Kydux — about` in English. From the
+- Its first screen, for a new player, is the welcome page, a page of
+  its own for each language, with the notice about cookies over it:
+  *Accept* and *Refuse*, and *Refuse* asks once more. The window's
+  title is the welcome page's all along, `Kydux — Un juego para aprender
+  Python` in Spanish and `Kydux — A game for learning Python` in
+  English; the answer is kept in the browser's storage, as
+  `kydux.cookies`. From the
   page as it loads, Tab, Tab, Enter answers *Refuse*, which shows the
   whole of why with the focus on *Accept the cookies*, and Tab, Enter
   answers *Yes, refuse them*; the same keys in both languages. A *no*
