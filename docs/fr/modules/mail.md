@@ -29,13 +29,13 @@ Les adultes configurent la boîte aux lettres dans la page **Modules** de l'espa
 
 Une fois les réglages enregistrés dans l'espace adulte, un adulte devrait accompagner l'enfant au premier lancement :
 - **Comptes Google ou Microsoft** : une fenêtre de connexion intégrée s'ouvre pour saisir les identifiants et valider la double authentification si elle est activée.
-- **Autres fournisseurs** : une seule demande de mot de passe apparaît ; cochez la case pour retenir le mot de passe afin qu'il soit gardé durablement.
+- **Autres fournisseurs** : une seule demande de mot de passe apparaît ; coche la case pour retenir le mot de passe afin qu'il soit gardé durablement.
 
 Thunderbird garde le mot de passe de la boîte aux lettres dans le profil propre à l'enfant. L'espace adulte de Kidux ne voit ni ne garde jamais les mots de passe de messagerie.
 
 ## À savoir
 
-- **Comptes supervisés par Google Family Link** : les enfants de moins de treize ans dont le compte Google est supervisé avec Family Link ne peuvent pas se connecter à des clients de messagerie comme Thunderbird. Utilisez le module [Gmail](gmail.md) pour ces comptes.
+- **Comptes supervisés par Google Family Link** : les enfants de moins de treize ans dont le compte Google est supervisé avec Family Link ne peuvent pas se connecter à des clients de messagerie comme Thunderbird. Utilise le module [Gmail](gmail.md) pour ces comptes.
 - **Configuration imposée** : toute modification manuelle des comptes, ou toute adresse secondaire ajoutée à la main, est annulée à chaque redémarrage de Messagerie ; la configuration reflète toujours strictement l'espace adulte. Si aucune adresse n'est indiquée dans l'espace adulte, Messagerie s'ouvre avec seulement des dossiers locaux, non connectés.
 - **Liens et pièces jointes sûrs** : les liens dans le corps des messages sont désactivés, pour éviter toute navigation sur des sites non fiables. Les pièces jointes reçues sont enregistrées en sécurité dans le dossier **Téléchargements** de l'enfant, sans jamais être ouvertes automatiquement.
 - **Messages sur l'état de la connexion** : si le serveur de messagerie est injoignable ou que la connexion à Internet est coupée, un message discret apparaît au-dessus de la barre et dans la barre d'état de la fenêtre.

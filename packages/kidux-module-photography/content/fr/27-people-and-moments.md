@@ -68,7 +68,7 @@ rafale et choisir, les photos prises sur le vif et les photos posées, les
 yeux nets, et la hauteur de l'appareil pour les visages. Il enseigne surtout
 à demander la permission et à s'arrêter quand on le demande.
 
-Parlez s'il vous plaît avec l'enfant des photos des autres, et surtout de
+Parle s'il te plaît avec l'enfant des photos des autres, et surtout de
 celles des autres enfants : elles ne se prennent qu'avec permission, et ne
 se partagent pas sans l'accord de leurs parents. Les photos du guide ne
 montrent le visage d'aucun enfant.

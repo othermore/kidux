@@ -70,7 +70,7 @@ La peinture de lumière est une pose longue dans le noir avec une source de
 lumière en mouvement : la source dessine, la personne qui la tient, non
 éclairée, n'apparaît pas. C'est sans danger et spectaculaire avec une lampe
 de poche ou la lumière d'un téléphone. Les bougies et les cierges magiques
-demandent un adulte, et les cierges magiques se font dehors ; dégagez la
+demandent un adulte, et les cierges magiques se font dehors ; dégage la
 pièce noire des câbles et des jouets sur lesquels trébucher.
 
 Faire la mise au point à l'avance puis passer en mise au point manuelle est

@@ -8,7 +8,7 @@
 </p>
 <p align="center"><a href="https://github.com/sponsors/othermore"><img src="https://img.shields.io/badge/Faire%20un%20don-GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Faire un don avec GitHub Sponsors"></a></p>
 
-**Kidux est une distribution Linux conçue pour être le premier ordinateur d'un enfant.** Vous pouvez l'installer sur n'importe quel ordinateur 64 bits, récent ou ancien, et en faire un environnement sûr, éducatif et sans distractions, pensé pour les jeunes esprits.
+**Kidux est une distribution Linux conçue pour être le premier ordinateur d'un enfant.** Tu peux l'installer sur n'importe quel ordinateur 64 bits, récent ou ancien, et en faire un environnement sûr, éducatif et sans distractions, pensé pour les jeunes esprits.
 
 Avec Kidux, chaque enfant dispose d'un espace numérique bien à lui : l'image et le prénom qu'il a choisis sur l'écran de connexion, son propre mot de passe et la langue qu'il préfère. Les adultes, eux, gardent la main sur tout : les enfants n'accèdent qu'aux modules éducatifs autorisés, et seulement pendant le temps ou les jours fixés par leur famille.
 
@@ -117,9 +117,9 @@ Kidux fonctionne sur n'importe quel ordinateur 64 bits (compatible avec presque 
 
 Il y a deux façons d'installer Kidux, et une de l'essayer d'abord :
 
-- **Télécharger l'installateur** : téléchargez [l'image de Kidux](https://iso.kidux.org/kidux-amd64.iso), environ 750 Mo, copiez-la sur une clé USB ou une carte SD et démarrez l'ordinateur dessus. L'installateur graphique vous guide pas à pas et installe Kidux en quelques minutes, sans avoir à désactiver le Secure Boot. Le guide d'utilisation détaille [chaque étape](docs/fr/user-guide.md#avec-limage-de-kidux).
+- **Télécharger l'installateur** : télécharge [l'image de Kidux](https://iso.kidux.org/kidux-amd64.iso), environ 750 Mo, copie-la sur une clé USB ou une carte SD et démarre l'ordinateur dessus. L'installateur graphique te guide pas à pas et installe Kidux en quelques minutes, sans avoir à désactiver le Secure Boot. Le guide d'utilisation détaille [chaque étape](docs/fr/user-guide.md#avec-limage-de-kidux).
 - **L'essayer d'abord dans un émulateur** : une image préparée pour VirtualBox, UTM ou QEMU démarre Kidux dans une fenêtre, sous Windows, macOS ou Linux, avec une famille déjà créée et six modules activés. Rien n'est installé sur l'ordinateur lui-même. La page [Essayer Kidux dans un émulateur](docs/fr/try.md) explique comment faire et donne les mots de passe.
-- **Sur Debian** : installez une base propre et minimale de Debian 13 « trixie » sans environnement de bureau, ajoutez le dépôt officiel de paquets de Kidux et installez les paquets du système. Le guide d'utilisation donne [les instructions détaillées pas à pas](docs/fr/user-guide.md#2-installer-kidux).
+- **Sur Debian** : installe une base propre et minimale de Debian 13 « trixie » sans environnement de bureau, ajoute le dépôt officiel de paquets de Kidux et installe les paquets du système. Le guide d'utilisation donne [les instructions détaillées pas à pas](docs/fr/user-guide.md#2-installer-kidux).
 
 ## Documentation
 

@@ -57,7 +57,7 @@ l'éditeur et appelle-la 15.
 
 ::: adult
 Ce guide enseigne BASIC une idée par chapitre, et chaque idée s'essaie
-tout de suite sur l'ordinateur. Laissez l'enfant taper les programmes ; le
+tout de suite sur l'ordinateur. Laisse l'enfant taper les programmes ; le
 bouton qui les tape est là pour les longs et pour les mains fatiguées. Un
 enfant qui veut changer un programme pour voir ce qui se passe fait
 exactement ce qu'il faut.

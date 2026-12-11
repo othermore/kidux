@@ -29,4 +29,4 @@ Les personnages peuvent marcher, sauter, tourner, changer de taille, jouer des s
 
 Les projets s'enregistrent automatiquement au fur et à mesure que l'enfant crée, dans `Documents/ScratchJR` dans le dossier personnel de l'enfant. Si le module est un jour désinstallé pour gagner de la place, les créations enregistrées restent intactes et sont disponibles dès la réinstallation.
 
-*Note technique* : ScratchJr fonctionne dans son propre environnement d'exécution autonome (environ 380 Mo) ; l'installation du paquet peut donc prendre quelques minutes selon votre connexion à Internet.
+*Note technique* : ScratchJr fonctionne dans son propre environnement d'exécution autonome (environ 380 Mo) ; l'installation du paquet peut donc prendre quelques minutes selon ta connexion à Internet.

@@ -92,7 +92,7 @@ Ce chapitre couvre la très courte durée du flash, qui fige le mouvement ;
 sa portée limitée ; le flash d'appoint à contre-jour ; les yeux rouges ; et
 les deux synchronisations avec un temps lent (premier et second rideau).
 
-Surveillez s'il vous plaît l'usage du flash : jamais près des yeux, jamais
+Surveille s'il te plaît l'usage du flash : jamais près des yeux, jamais
 vers les tout-petits, à au moins un mètre, comme le disent les consignes de
 sécurité de l'appareil. L'expérience des éclaboussures salit et amuse ; une
 serviette aide. La paire du chat est une photo d'un chat près d'une fenêtre,

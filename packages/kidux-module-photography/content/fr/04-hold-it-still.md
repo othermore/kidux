@@ -104,7 +104,7 @@ faible. C'est l'habitude qui améliore le plus les photos d'un débutant. Les
 deux photos du haut sont volontairement bougées ; la comparaison que fait
 l'enfant dans *Essaie* en apprend plus que n'importe quelle image.
 
-Les mains d'un enfant sont petites pour beaucoup d'appareils ; laissez-le
+Les mains d'un enfant sont petites pour beaucoup d'appareils ; laisse-le
 le tenir avec la dragonne autour du poignet. Le volume du bip peut se
 changer dans les menus (manuel, p. 60).
 :::

@@ -36,59 +36,59 @@ Il y a deux façons de mettre Kidux sur un ordinateur, et une troisième
 possibilité pour le voir fonctionner avant même de lui confier un
 ordinateur. Ce tableau résume laquelle convient à chaque cas :
 
-| Ce que vous voulez | Ce qu'il faut faire |
+| Ce que tu veux | Ce qu'il faut faire |
 |---|---|
 | **Installer Kidux sur un ordinateur** | **Télécharger l'installateur**, le copier sur une clé USB et démarrer l'ordinateur dessus. C'est la façon habituelle et la plus rapide, expliquée juste après, dans [Avec l'image de Kidux](#avec-limage-de-kidux). |
-| **Essayer Kidux d'abord**, sur l'ordinateur que vous utilisez tous les jours | Télécharger une image préparée pour un émulateur, sous Windows, macOS ou Linux, avec une famille déjà dedans. Rien n'est installé sur l'ordinateur lui-même. La page [Essayer Kidux dans un émulateur](try.md) explique comment faire. |
-| **L'installer sur une Debian** que vous préparez vous-même | C'est expliqué plus bas, dans [Sur Debian](#sur-debian). Le résultat est exactement le même Kidux, mais cela prend environ une heure. |
+| **Essayer Kidux d'abord**, sur l'ordinateur que tu utilises tous les jours | Télécharger une image préparée pour un émulateur, sous Windows, macOS ou Linux, avec une famille déjà dedans. Rien n'est installé sur l'ordinateur lui-même. La page [Essayer Kidux dans un émulateur](try.md) explique comment faire. |
+| **L'installer sur une Debian** que tu prépares toi-même | C'est expliqué plus bas, dans [Sur Debian](#sur-debian). Le résultat est exactement le même Kidux, mais cela prend environ une heure. |
 
 ### Avec l'image de Kidux
 
 L'installateur de Kidux est l'image d'une clé USB : un seul fichier,
-d'environ 750 Mo, avec tout ce dont Kidux a besoin. Vous le copiez sur une
-clé, vous démarrez l'ordinateur dessus et, en quelques minutes, Kidux est
+d'environ 750 Mo, avec tout ce dont Kidux a besoin. Tu le copies sur une
+clé, tu démarres l'ordinateur dessus et, en quelques minutes, Kidux est
 installé sur tout le disque de l'ordinateur. Il n'a besoin d'aucune
 connexion réseau pendant l'installation.
 
-Gardez à l'esprit que tout ce qui se trouve sur le disque de l'ordinateur
-est effacé. S'il y a quelque chose que vous voulez garder, copiez-le
+Garde à l'esprit que tout ce qui se trouve sur le disque de l'ordinateur
+est effacé. S'il y a quelque chose que tu veux garder, copie-le
 ailleurs avant.
 
-1. **Téléchargez l'installateur.** Sur un autre ordinateur, téléchargez le
+1. **Télécharge l'installateur.** Sur un autre ordinateur, télécharge le
    fichier [kidux-amd64.iso](https://iso.kidux.org/kidux-amd64.iso). Le nom
-   complet du fichier indique la version de Kidux qu'il installe. Si vous
-   voulez vérifier que le téléchargement est arrivé entier, sa somme
+   complet du fichier indique la version de Kidux qu'il installe. Si tu
+   veux vérifier que le téléchargement est arrivé entier, sa somme
    SHA-256 se trouve dans [SHA256SUMS](https://iso.kidux.org/SHA256SUMS),
    et la signature de cette liste, faite avec la clé de Kidux, dans
    [SHA256SUMS.sign](https://iso.kidux.org/SHA256SUMS.sign).
 
-2. **Copiez-le sur une clé USB** de 2 Go ou plus. Vous pouvez utiliser un
-   programme comme [balenaEtcher](https://etcher.balena.io/) : choisissez
-   le fichier, choisissez la clé et lancez l'écriture. Tout ce qui se
+2. **Copie-le sur une clé USB** de 2 Go ou plus. Tu peux utiliser un
+   programme comme [balenaEtcher](https://etcher.balena.io/) : choisis
+   le fichier, choisis la clé et lance l'écriture. Tout ce qui se
    trouvait sur la clé est effacé. Une carte SD, ou tout autre support
    externe sur lequel l'ordinateur peut démarrer, fonctionne exactement de
    la même façon.
 
-3. **Démarrez l'ordinateur sur la clé.** Branchez la clé, allumez
-   l'ordinateur et ouvrez son menu de démarrage. En général, il faut pour
+3. **Démarre l'ordinateur sur la clé.** Branche la clé, allume
+   l'ordinateur et ouvre son menu de démarrage. En général, il faut pour
    cela appuyer sur F12, F11, F8, Échap ou F2 juste après l'avoir allumé ;
    sur un Mac, maintenir la touche Option enfoncée. Dans ce menu,
-   choisissez la clé. Si l'ordinateur a le **Secure Boot** activé, inutile
+   choisis la clé. Si l'ordinateur a le **Secure Boot** activé, inutile
    de le désactiver : la clé démarre telle quelle.
 
-4. **Choisissez la langue.** Le menu de Kidux propose deux options :
+4. **Choisis la langue.** Le menu de Kidux propose deux options :
    **Instalar Kidux**, en espagnol, et **Install Kidux**, en anglais.
-   Choisissez **Install Kidux** : l'installateur sera en anglais, mais
+   Choisis **Install Kidux** : l'installateur sera en anglais, mais
    c'est au premier démarrage que Kidux demande sa propre langue, et le
-   français y est proposé. Si vous ne choisissez rien, la première option
+   français y est proposé. Si tu ne choisis rien, la première option
    démarre d'elle-même au bout de dix secondes. Si l'écran reste noir ou
-   brouillé, redémarrez l'ordinateur et choisissez **Gráficos seguros /
+   brouillé, redémarre l'ordinateur et choisis **Gráficos seguros /
    Safe graphics**, qui propose les deux mêmes options avec un affichage
    plus simple.
 
    ![Le menu de démarrage de Kidux, avec Install Kidux choisi](../images/en/install-boot-menu.png)
 
-5. **Répondez à l'installateur.** Ses étapes sont listées dans la colonne
+5. **Réponds à l'installateur.** Ses étapes sont listées dans la colonne
    de gauche, et le bouton **Next** (Suivant) passe de l'une à l'autre.
    Voici ce que demande chaque étape :
 
@@ -96,9 +96,9 @@ ailleurs avant.
    |---|---|
    | **Welcome** (Bienvenue) | Rien. Elle vérifie que l'ordinateur a assez de disque et de mémoire. |
    | **Location** (Emplacement) | Le fuseau horaire. Il se choisit sur la carte. |
-   | **Keyboard** (Clavier) | La disposition du clavier, qu'on peut essayer dans la case en dessous. Ne vous inquiétez pas si vous hésitez : Kidux redemande sa propre langue et son clavier à son premier démarrage. |
+   | **Keyboard** (Clavier) | La disposition du clavier, qu'on peut essayer dans la case en dessous. Ne t'inquiète pas si tu hésites : Kidux redemande sa propre langue et son clavier à son premier démarrage. |
    | **Partitions** | Rien à choisir. L'installateur efface tout le disque et le découpe comme Kidux en a besoin : le système sur une partie et le travail des enfants sur une autre. La page montre le disque avant et après. |
-   | **Users** (Utilisateurs) | Un compte pour vous, l'adulte qui s'occupe de l'ordinateur. Elle demande votre nom, un nom d'utilisateur, le nom de l'ordinateur (`kidux` est déjà écrit) et un mot de passe, deux fois. Les enfants auront leurs propres comptes dans Kidux. Ce mot de passe n'est pas non plus celui qui ouvre l'espace adulte, qui se choisit au premier démarrage. Laissez **Log in automatically** (Se connecter automatiquement) décoché : Kidux démarre toujours sur son propre écran de connexion. |
+   | **Users** (Utilisateurs) | Un compte pour toi, l'adulte qui s'occupe de l'ordinateur. Elle demande ton nom, un nom d'utilisateur, le nom de l'ordinateur (`kidux` est déjà écrit) et un mot de passe, deux fois. Les enfants auront leurs propres comptes dans Kidux. Ce mot de passe n'est pas non plus celui qui ouvre l'espace adulte, qui se choisit au premier démarrage. Laisse **Log in automatically** (Se connecter automatiquement) décoché : Kidux démarre toujours sur son propre écran de connexion. |
    | **Summary** (Résumé) | Montre ce qui va se passer. Le bouton **Install** (Installer) lance l'installation, après une dernière question de confirmation. |
    | **Install** (Installation) | Une barre montre l'avancement. Cela prend quelques minutes. |
    | **Finish** (Fin) | Kidux est maintenant installé. Avec la case **Restart now** (Redémarrer maintenant) cochée, le bouton **Done** (Terminé) redémarre l'ordinateur. |
@@ -111,7 +111,7 @@ ailleurs avant.
 
    ![La page Partitions, avec le disque avant et après](../images/en/install-partitions.png)
 
-   Votre compte, celui de l'adulte :
+   Ton compte, celui de l'adulte :
 
    ![La page Users, remplie](../images/en/install-users.png)
 
@@ -123,7 +123,7 @@ ailleurs avant.
 
    ![La page Finish, avec Restart now coché](../images/en/install-finished.png)
 
-6. **Retirez la clé** quand l'ordinateur redémarre. En démarrant, il
+6. **Retire la clé** quand l'ordinateur redémarre. En démarrant, il
    affiche le logo de Kidux et commence son premier démarrage. La section
    suivante, *Le premier démarrage*, décrit ce qui se passe alors.
 
@@ -132,45 +132,45 @@ ailleurs avant.
 Kidux est construit sur [Debian](https://www.debian.org/), et il s'installe
 par-dessus une Debian 13 sur laquelle il n'y a rien d'autre. L'ensemble
 prend environ une heure, surtout de l'attente. Une partie se tape dans une
-console texte, et chaque ligne que vous aurez à taper est écrite ici.
+console texte, et chaque ligne que tu auras à taper est écrite ici.
 
-Tout ce qui se trouve sur le disque de l'ordinateur est effacé. Copiez
-ailleurs avant tout ce que vous voulez garder.
+Tout ce qui se trouve sur le disque de l'ordinateur est effacé. Copie
+ailleurs avant tout ce que tu veux garder.
 
-1. **Téléchargez Debian.** Sur un autre ordinateur, allez sur
-   [debian.org/download](https://www.debian.org/download) et téléchargez
+1. **Télécharge Debian.** Sur un autre ordinateur, va sur
+   [debian.org/download](https://www.debian.org/download) et télécharge
    la petite image d'installation. C'est un fichier dont le nom ressemble à
    `debian-13.x.0-amd64-netinst.iso`.
 
-2. **Copiez-la sur une clé USB** de 1 Go ou plus, avec un programme comme
-   [balenaEtcher](https://etcher.balena.io/) : choisissez le fichier,
-   choisissez la clé et lancez l'écriture. Tout ce qui se trouve sur la clé
+2. **Copie-la sur une clé USB** de 1 Go ou plus, avec un programme comme
+   [balenaEtcher](https://etcher.balena.io/) : choisis le fichier,
+   choisis la clé et lance l'écriture. Tout ce qui se trouve sur la clé
    est effacé.
 
-3. **Démarrez l'ordinateur sur la clé.** Branchez la clé. Si l'ordinateur a
-   une prise pour un câble réseau, branchez-en un aussi. Allumez
-   l'ordinateur et ouvrez son menu de démarrage. En général, il faut
+3. **Démarre l'ordinateur sur la clé.** Branche la clé. Si l'ordinateur a
+   une prise pour un câble réseau, branches-en un aussi. Allume
+   l'ordinateur et ouvre son menu de démarrage. En général, il faut
    appuyer sur F12, F11, F8, Échap ou F2 juste après l'avoir allumé, ou
-   maintenir la touche Option enfoncée sur un Mac. Choisissez la clé, puis
+   maintenir la touche Option enfoncée sur un Mac. Choisis la clé, puis
    **Graphical install**.
 
    ![Le premier menu de l'installateur de Debian](../images/en/install-debian-menu.png)
 
-4. **Répondez à l'installateur.** Il pose une question à la fois, et
+4. **Réponds à l'installateur.** Il pose une question à la fois, et
    **Continuer** passe à la suivante. La plupart des questions peuvent être
    laissées telles quelles. Voici celles qui comptent pour Kidux (les
    noms sont ceux de l'installateur de Debian en français) :
 
    | L'installateur demande | Réponse |
    |---|---|
-   | Langue, pays, clavier | Les vôtres. Kidux demande sa propre langue et son clavier à son premier démarrage. |
-   | Réseau | Avec un câble, il ne demande rien. Sans câble, choisissez votre Wi-Fi et tapez son mot de passe. |
-   | Nom de machine et domaine | N'importe quel nom, `kidux` par exemple. Laissez le domaine vide. |
-   | Mot de passe du superutilisateur (root) | Laissez les deux cases **vides**. L'utilisateur créé ensuite pourra alors s'occuper de l'ordinateur. |
-   | Nom complet, identifiant et mot de passe | Un compte pour vous, l'adulte. Les enfants auront les leurs dans Kidux. |
+   | Langue, pays, clavier | Les tiens. Kidux demande sa propre langue et son clavier à son premier démarrage. |
+   | Réseau | Avec un câble, il ne demande rien. Sans câble, choisis ton Wi-Fi et tape son mot de passe. |
+   | Nom de machine et domaine | N'importe quel nom, `kidux` par exemple. Laisse le domaine vide. |
+   | Mot de passe du superutilisateur (root) | Laisse les deux cases **vides**. L'utilisateur créé ensuite pourra alors s'occuper de l'ordinateur. |
+   | Nom complet, identifiant et mot de passe | Un compte pour toi, l'adulte. Les enfants auront les leurs dans Kidux. |
    | Partitionner les disques | **Assisté - utiliser un disque entier**, le disque de l'ordinateur, et **Partition /home séparée** : le système sur une partie du disque et le travail des enfants sur une autre. Puis **Terminer le partitionnement et appliquer les changements**, et **Oui** quand il demande s'il faut appliquer les changements ; **Non** est coché d'avance. |
    | Miroir de l'archive Debian, mandataire, enquête sur les paquets | Ce qui est choisi d'avance. |
-   | Sélection des logiciels | Décochez **environnement de bureau Debian** et **GNOME**, et ne laissez cochés que les **utilitaires usuels du système**. Pas de bureau : Kidux apporte ses propres écrans. |
+   | Sélection des logiciels | Décoche **environnement de bureau Debian** et **GNOME**, et ne laisse cochés que les **utilitaires usuels du système**. Pas de bureau : Kidux apporte ses propres écrans. |
    | Programme de démarrage GRUB | La question n'est posée que sur un ordinateur ancien. **Oui**, sur le disque de l'ordinateur. |
 
    Le mot de passe du superutilisateur, laissé vide :
@@ -185,14 +185,14 @@ ailleurs avant tout ce que vous voulez garder.
 
    ![La sélection des logiciels, avec seulement « utilitaires usuels du système » coché](../images/en/install-debian-software.png)
 
-   Quand l'installateur a terminé, retirez la clé et laissez l'ordinateur
+   Quand l'installateur a terminé, retire la clé et laisse l'ordinateur
    redémarrer.
 
-5. **Connectez-vous à Debian.** L'ordinateur démarre sur un écran texte qui
-   demande un identifiant. Tapez le nom d'utilisateur et le mot de passe
+5. **Connecte-toi à Debian.** L'ordinateur démarre sur un écran texte qui
+   demande un identifiant. Tape le nom d'utilisateur et le mot de passe
    donnés à l'installateur.
 
-6. **Installez Kidux.** Tapez ces lignes, une à la fois. Les trois
+6. **Installe Kidux.** Tape ces lignes, une à la fois. Les trois
    premières récupèrent et installent l'adresse d'où viennent les paquets
    de Kidux, et la clé avec laquelle ils sont signés. Les deux dernières
    installent Kidux.
@@ -205,29 +205,29 @@ ailleurs avant tout ce que vous voulez garder.
    sudo apt install kidux-base
    ```
 
-   La première ligne qui commence par `sudo` demande votre mot de passe. La
+   La première ligne qui commence par `sudo` demande ton mot de passe. La
    dernière montre ce qu'elle va installer et demande s'il faut continuer :
-   appuyez sur Entrée. Cela prend quelques minutes.
+   appuie sur Entrée. Cela prend quelques minutes.
 
    ![Les deux premières lignes, tapées sur l'écran texte de Debian](../images/en/install-debian-console.png)
 
-7. **Si l'ordinateur est en Wi-Fi, confiez le Wi-Fi à Kidux.** Avec un
-   câble réseau, sautez cette étape.
+7. **Si l'ordinateur est en Wi-Fi, confie le Wi-Fi à Kidux.** Avec un
+   câble réseau, saute cette étape.
 
    L'installateur de Debian a écrit le Wi-Fi auquel il s'est connecté dans
    un fichier à lui, `/etc/network/interfaces`. L'espace adulte de Kidux a
    une page **Réseau** pour se connecter à des réseaux Wi-Fi et en changer,
-   mais elle ne peut pas changer un réseau écrit dans ce fichier. Retirez-le
+   mais elle ne peut pas changer un réseau écrit dans ce fichier. Retire-le
    donc du fichier maintenant.
 
-   Ouvrez le fichier :
+   Ouvre le fichier :
 
    ```
    sudo nano /etc/network/interfaces
    ```
 
-   Il ressemble à ceci. Le nom de votre carte Wi-Fi commence par `wl`, et
-   le nom de votre réseau est sur la ligne qui commence par `wpa-ssid` :
+   Il ressemble à ceci. Le nom de ta carte Wi-Fi commence par `wl`, et
+   le nom de ton réseau est sur la ligne qui commence par `wpa-ssid` :
 
    ```
    # This file describes the network interfaces available on your system
@@ -246,9 +246,9 @@ ailleurs avant tout ce que vous voulez garder.
            wpa-psk  son-mot-de-passe
    ```
 
-   Supprimez les lignes qui nomment la carte Wi-Fi : celles qui commencent
+   Supprime les lignes qui nomment la carte Wi-Fi : celles qui commencent
    par `allow-hotplug` et `iface`, et les lignes en dessous qui commencent
-   par `wpa-`. Laissez le reste tel quel :
+   par `wpa-`. Laisse le reste tel quel :
 
    ```
    # This file describes the network interfaces available on your system
@@ -261,9 +261,9 @@ ailleurs avant tout ce que vous voulez garder.
    iface lo inet loopback
    ```
 
-   Enregistrez avec Ctrl+O et Entrée, et quittez avec Ctrl+X.
+   Enregistre avec Ctrl+O et Entrée, et quitte avec Ctrl+X.
 
-8. **Redémarrez.**
+8. **Redémarre.**
 
    ```
    sudo reboot
@@ -272,7 +272,7 @@ ailleurs avant tout ce que vous voulez garder.
    L'ordinateur affiche le logo de Kidux et démarre pour la première fois.
    La section suivante décrit ce qui se passe alors. Maintenant que le
    Wi-Fi n'est plus dans le fichier, l'ordinateur n'est connecté à aucun
-   réseau tant que vous ne vous reconnectez pas depuis la page **Réseau** de
+   réseau tant que tu ne te reconnectes pas depuis la page **Réseau** de
    l'espace adulte (section 8).
 
 ## 3. Le premier démarrage
@@ -282,26 +282,26 @@ le premier écran soit prêt.
 
 ![Le logo de Kidux pendant le démarrage de l'ordinateur](../images/en/boot-splash.png)
 
-La première fois que l'ordinateur démarre, il se configure avec vous. Cela
-prend quelques minutes. Vous n'avez besoin d'aucun raccourci clavier ni
+La première fois que l'ordinateur démarre, il se configure avec toi. Cela
+prend quelques minutes. Tu n'as besoin d'aucun raccourci clavier ni
 d'aucun terminal : il y a six écrans, l'un après l'autre.
 
-1. **La langue.** Choisissez la langue de l'ordinateur. Chaque langue est
-   écrite dans ses propres mots, pour que vous trouviez la vôtre quelle que
+1. **La langue.** Choisis la langue de l'ordinateur. Chaque langue est
+   écrite dans ses propres mots, pour que tu trouves la tienne quelle que
    soit la langue de l'écran.
 
    ![Le choix de la langue](../images/en/first-start-language.png)
 
-2. **Le clavier.** Choisissez le clavier de votre ordinateur. L'écran
+2. **Le clavier.** Choisis le clavier de ton ordinateur. L'écran
    redémarre de lui-même pour l'utiliser. À partir de là, chaque mot de
    passe se tape avec ce clavier, sur chaque écran qui en demande un.
 
    ![Le choix du clavier](../images/en/first-start-keyboard.png)
 
-3. **Le mot de passe adulte.** Tapez-le deux fois. Ce mot de passe ouvre
-   l'espace adulte, où vous décidez de tout ce qui concerne les enfants.
-   Choisissez-en un que les enfants ne devineront pas, et ne les laissez
-   pas vous voir le taper. Il n'y a aucune règle sur sa longueur ni sur ses
+3. **Le mot de passe adulte.** Tape-le deux fois. Ce mot de passe ouvre
+   l'espace adulte, où tu décides de tout ce qui concerne les enfants.
+   Choisis-en un que les enfants ne devineront pas, et ne les laisse
+   pas te voir le taper. Il n'y a aucune règle sur sa longueur ni sur ses
    caractères. Un mot de passe plus long est simplement plus difficile à
    deviner.
 
@@ -312,8 +312,8 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    Kidux. Avec cet interrupteur activé, il y ajoute un identifiant créé
    pour cet ordinateur seul, afin que le projet le compte comme un
    ordinateur. Rien d'autre n'est envoyé : ni nom, ni version, rien qui
-   concerne un enfant. Il est activé ; désactivez-le si vous préférez,
-   maintenant ou plus tard dans la page Système, rubrique Avancé. Appuyez
+   concerne un enfant. Il est activé ; désactive-le si tu préféres,
+   maintenant ou plus tard dans la page Système, rubrique Avancé. Appuie
    sur **Continuer**.
 
    ![Le partage des statistiques d'utilisation](../images/en/first-start-statistics.png)
@@ -329,7 +329,7 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    - la façon dont il peut utiliser l'ordinateur (section 6). Au départ,
      c'est une heure par jour.
 
-   Un prénom et un mot de passe suffisent. Appuyez sur **Ajouter**.
+   Un prénom et un mot de passe suffisent. Appuie sur **Ajouter**.
 
    ![Le premier enfant](../images/en/first-start-child.png)
 
@@ -369,10 +369,10 @@ n'est pas le bon mot de passe, et laisse l'enfant réessayer.
 ![Un mauvais mot de passe](../images/en/wrong-password.png)
 
 Si l'enfant a utilisé tout son temps de la journée, l'écran le dit et
-propose **Demander plus de temps à un adulte**. Touchez-le et tapez le mot
+propose **Demander plus de temps à un adulte**. Touche-le et tape le mot
 de passe adulte. L'écran indique alors combien de temps il reste à
 l'enfant, et propose quinze, trente ou soixante minutes, ou un nombre de
-votre choix. Choisissez-en un, et l'enfant entre.
+ton choix. Choisis-en un, et l'enfant entre.
 
 ![Un enfant qui a utilisé tout son temps](../images/en/time-spent.png)
 
@@ -594,8 +594,8 @@ qu'une clé est branchée, un bouton avec une clé dessus se trouve dans la
 barre, à côté de la cloche. Il liste les clés, et **Retirer** à côté de
 l'une d'elles la prépare à partir, comme sur n'importe quel ordinateur :
 une bulle dit quand on peut la débrancher. Si un module a encore un de ses
-fichiers ouvert, la bulle le dit et la clé reste : fermez le fichier dans
-le module et réessayez. Le bouton d'éjection à côté d'une clé dans les
+fichiers ouvert, la bulle le dit et la clé reste : ferme le fichier dans
+le module et réessaie. Le bouton d'éjection à côté d'une clé dans les
 fenêtres **Ouvrir** et **Enregistrer** d'un module fait la même chose. Une
 clé retirée est de nouveau prête une fois rebranchée. Rien de ce qui se
 trouve sur une clé ne s'exécute comme un programme sur l'ordinateur.
@@ -664,7 +664,7 @@ L'écran de verrouillage propose quatre choses :
 
 - **Continuer.** L'enfant tape son propre mot de passe et reprend, tant
   qu'il lui reste du temps.
-- **Adulte.** Tapez le mot de passe adulte, puis choisissez l'une de quatre
+- **Adulte.** Tape le mot de passe adulte, puis choisis l'une de quatre
   choses :
   - **donner plus de temps**, avec sous les yeux le temps qu'il reste à
     l'enfant ;
@@ -688,18 +688,18 @@ qu'un programme de l'enfant aurait dessiné pour lui ressembler.
 
 ### L'ouvrir et le fermer
 
-Appuyez sur **Adulte** sur l'écran de connexion, ou sur **Adulte** puis
-**Espace adulte** sur l'écran de verrouillage, et tapez le mot de passe
+Appuie sur **Adulte** sur l'écran de connexion, ou sur **Adulte** puis
+**Espace adulte** sur l'écran de verrouillage, et tape le mot de passe
 adulte. L'espace adulte couvre tout l'écran. Il se ferme avec **Fermer**,
 avec la touche Échap, ou de lui-même après cinq minutes sans contact (ou
 après les minutes réglées dans la page **Système** pour un ordinateur
 laissé sans activité). Personne ne peut le laisser ouvert par erreur.
 
-Une habitude garde le mot de passe adulte pour vous seul : **appuyez sur le
+Une habitude garde le mot de passe adulte pour toi seul : **appuie sur le
 bouton d'alimentation de l'ordinateur avant de le taper**, chaque fois
 qu'un enfant a utilisé l'ordinateur. Le bouton d'alimentation fait toujours
 apparaître l'écran de verrouillage, qui appartient à Kidux. L'écran sur
-lequel vous tapez ensuite n'est donc jamais quelque chose qu'un programme
+lequel tu tapes ensuite n'est donc jamais quelque chose qu'un programme
 de l'enfant a dessiné.
 
 L'espace adulte a cinq pages : **Enfants**, **Modules**, **Fichiers**,
@@ -709,7 +709,7 @@ modifie sur place, sans passer d'un écran à l'autre.
 Quand une page contient plus que ce que l'écran peut afficher, avec
 beaucoup d'enfants ou de modules, ou sur un petit écran, une barre apparaît
 à sa droite ou le long de son bas, et une ombre apparaît sur le bord où la
-page continue. Faites glisser la barre, ou faites défiler, pour voir la
+page continue. Fais glisser la barre, ou fais défiler, pour voir la
 suite. Tous les écrans de Kidux font de même.
 
 ### Enfants
@@ -721,7 +721,7 @@ En dessous se trouve le temps de l'enfant choisi :
 
 - le temps qu'il a utilisé aujourd'hui ;
 - des boutons pour **donner plus de temps** tout de suite ;
-- **Reste aujourd'hui** : le nombre de minutes qu'il lui reste. Vous pouvez
+- **Reste aujourd'hui** : le nombre de minutes qu'il lui reste. Tu peux
   le changer pour n'importe quel nombre, zéro compris, et appuyer sur
   **Définir**. Le mettre à zéro termine son temps maintenant, même s'il est
   en train d'utiliser l'ordinateur : l'écran de verrouillage apparaît
@@ -732,12 +732,12 @@ En dessous se trouve tout ce qui concerne l'enfant :
 - son prénom ;
 - son image ;
 - sa langue ;
-- un nouveau mot de passe, si vous voulez le changer ;
+- un nouveau mot de passe, si tu veux le changer ;
 - la façon dont il peut utiliser l'ordinateur (section 6), et les **jours**
   de la semaine où elle s'applique, du lundi au dimanche ;
 - **Fenêtres**, expliqué plus bas.
 
-Modifiez ce que vous voulez et appuyez sur **Enregistrer**. Ce qui ne peut
+Modifie ce que tu veux et appuie sur **Enregistrer**. Ce qui ne peut
 pas être enregistré est signalé à son emplacement, et le reste est
 enregistré. **Ajouter un enfant** montre la même page, vide.
 
@@ -794,10 +794,10 @@ n'importe quel module peut être activé pour n'importe quel enfant.
 Les deux listes sont classées par âge recommandé, des modules pour les plus
 jeunes à ceux pour les plus grands. La case de recherche **Trouver un
 module**, en haut, filtre les listes pour ne montrer que les modules dont
-le nom ou la description correspond à ce que vous tapez.
+le nom ou la description correspond à ce que tu tapes.
 
 Chaque module a un interrupteur pour chaque enfant, sous l'image de
-l'enfant. Un interrupteur est enregistré dès que vous le basculez, et
+l'enfant. Un interrupteur est enregistré dès que tu le bascules, et
 l'écran de l'enfant suit aussitôt, même s'il est en train d'utiliser
 l'ordinateur.
 
@@ -811,7 +811,7 @@ avec les mêmes âges et les modules à faire d'abord.
   installés, avec une barre qui montre où en est l'installation, à
   l'endroit où seront ses interrupteurs. Quand c'est fait, le module est
   désactivé pour chaque enfant, et un message en bas de la page le dit. La
-  page reste à vous pendant ce temps : vous pouvez la faire défiler, et
+  page reste à ta disposition pendant ce temps : tu peux la faire défiler, et
   installer ou supprimer d'autres modules. Ils attendent leur tour, chaque
   ligne indiquant *En attente…*, et passent l'un après l'autre.
 - **Réglages** apparaît sur la ligne d'un module qui a des réglages. Il
@@ -846,7 +846,7 @@ comme le fait le bouton de la barre d'un enfant. **Ouvrir les fichiers**
 ouvre un gestionnaire de fichiers par-dessus l'espace adulte, avec le
 dossier de chaque enfant à son nom, dans **Enfants**, et les clés, sous
 **Clés USB et cartes**. Un fichier copié dans le dossier d'un enfant
-appartient à cet enfant, comme s'il l'avait créé. Fermez sa fenêtre pour
+appartient à cet enfant, comme s'il l'avait créé. Ferme sa fenêtre pour
 revenir à la page.
 
 Ce qui est supprimé là ne peut pas être récupéré : il n'y a pas de
@@ -864,25 +864,25 @@ les dossiers des enfants et les clés.
 La page **Système** contient, de haut en bas :
 
 - **La version de Kidux**, et en dessous, en plus petit, la version de
-  chacune de ses parties. C'est ce qu'il faut donner à quiconque vous aide
+  chacune de ses parties. C'est ce qu'il faut donner à quiconque t'aide
   à trouver ce qui ne va pas. À côté de la version se trouvent les mises à
   jour (section 10).
 - **Le mot de passe de secours.** Il permet de démarrer l'ordinateur
   autrement depuis le menu de démarrage, si Kidux ne démarre plus
-  (section 11). Notez-le en lieu sûr.
+  (section 11). Note-le en lieu sûr.
 - **Le changement du mot de passe adulte**, en tapant l'actuel puis le
   nouveau deux fois.
 - **La langue et le clavier de l'ordinateur.**
 - **La taille de tout ce qui est à l'écran.** Elle est sur
-  **Automatique** tant que vous ne choisissez pas, et la taille qui en
+  **Automatique** tant que tu ne choisis pas, et la taille qui en
   résulte est indiquée entre parenthèses : **Automatique (175 %\*)**, par
   exemple. Automatique veut dire aussi grand que l'écran le permet en
-  gardant de la place. Choisissez une taille plus petite pour avoir plus
+  gardant de la place. Choisis une taille plus petite pour avoir plus
   de place sur un grand écran, ou plus grande pour tout agrandir.
 
   Les tailles marquées d'un \* ne sont pas des multiples entiers de 100 %.
   Un module d'apprentissage fait pour X11, l'ancien système d'affichage de
-  Linux, peut paraître flou à l'une d'elles. Si c'est le cas, choisissez
+  Linux, peut paraître flou à l'une d'elles. Si c'est le cas, choisis
   une taille sans \*.
 
   Une taille plus grande laisse moins de place. À 200 %, un écran de 1280
@@ -892,15 +892,15 @@ La page **Système** contient, de haut en bas :
 - **Sans activité** : après combien de minutes sans contact la session
   d'un enfant se verrouille d'elle-même (cinq, au départ), et après combien
   n'importe quel écran de l'ordinateur s'éteint (dix). Le premier nombre
-  est aussi la durée pendant laquelle cet espace reste ouvert. Changez l'un
-  ou l'autre nombre, puis appuyez sur **Définir**. L'espace adulte prend
+  est aussi la durée pendant laquelle cet espace reste ouvert. Change l'un
+  ou l'autre nombre, puis appuie sur **Définir**. L'espace adulte prend
   les nouveaux nombres aussitôt ; la session d'un enfant les prend la
   prochaine fois que l'enfant entre.
 
-La langue, le clavier et la taille sont enregistrés dès que vous les
-choisissez :
+La langue, le clavier et la taille sont enregistrés dès que tu les
+choisis :
 
-- sur l'écran de connexion, ils s'appliquent quand vous fermez l'espace
+- sur l'écran de connexion, ils s'appliquent quand tu fermes l'espace
   adulte. L'écran redémarre avec eux, ce qui prend un instant ;
 - sur l'écran de verrouillage, ils s'appliquent au prochain démarrage d'un
   écran, puisque l'écran de verrouillage ne peut pas redémarrer par-dessus
@@ -923,7 +923,7 @@ de verrouillage et cet espace gardent les réglages propres à l'ordinateur.
 Deux doigts sur un pavé tactile font défiler la page. En *Normal*, ils la
 font défiler deux fois moins loin que la plupart des ordinateurs, ce qui
 convient aux petits mouvements d'un enfant, et *Beaucoup plus rapide*
-correspond à la plupart des ordinateurs. Essayez un cran avec les doigts
+correspond à la plupart des ordinateurs. Essaie un cran avec les doigts
 de l'enfant avant de le garder.
 
 **Options de Chromium** sert pour un module d'apprentissage fait de pages
@@ -935,9 +935,9 @@ Chromium dessine. Elle prend effet la prochaine fois que le module est
 ouvert.
 
 Sous la case, la page liste les options qui valent la peine d'être
-essayées, dans l'ordre où les essayer, chacune avec ce qu'elle fait. Vous
-pouvez sélectionner leurs lettres et les copier dans la case. Laissez la
-case vide, sauf si vous savez de quelle option votre ordinateur a besoin :
+essayées, dans l'ordre où les essayer, chacune avec ce qu'elle fait. Tu
+peux sélectionner leurs lettres et les copier dans la case. Laisse la
+case vide, sauf si tu sais de quelle option ton ordinateur a besoin :
 vide, c'est ce que Kidux fait de lui-même.
 
 ![Avancé : le pointeur et les options de Chromium](../images/en/panel-system-advanced.png)
@@ -946,7 +946,7 @@ vide, c'est ce que Kidux fait de lui-même.
 qui connaît Linux. **Ouvrir** affiche une connexion en mode texte sur un
 écran à part et ferme l'espace adulte. Elle demande le nom d'utilisateur et
 le mot de passe de l'administrateur, le compte créé à l'installation de
-Kidux, et non le mot de passe adulte. Tapez `exit` pour revenir. Une
+Kidux, et non le mot de passe adulte. Tape `exit` pour revenir. Une
 connexion à laquelle personne ne répond disparaît au bout de deux minutes,
 et le bouton d'alimentation de l'ordinateur ramène toujours l'écran de
 connexion.
@@ -963,7 +963,7 @@ s'éteindre : sur certains ordinateurs, le démarrage suivant ne parvient pas
 à restaurer ce qui a été enregistré, et l'ordinateur ne démarre plus.
 
 **À la fermeture du capot** peut être **Mettre en veille**, ce que fait
-Kidux tant que vous ne choisissez pas, ou **Rien** : le capot ne fait que
+Kidux tant que tu ne choisis pas, ou **Rien** : le capot ne fait que
 verrouiller la session et éteindre l'écran. C'est pareil sur batterie et
 sur secteur. Si un autre écran est branché, fermer le capot éteint
 seulement l'écran du portable, et l'ordinateur reste allumé. Le choix
@@ -971,8 +971,8 @@ s'applique dès qu'il est fait.
 
 **En cas d'inactivité** est ce qui se passe quand personne ne touche
 l'ordinateur pendant quelques minutes, vingt au départ : **Mettre en
-veille**, ou **Éteindre seulement l'écran**. Choisissez l'un des deux et
-les minutes, puis appuyez sur **Définir**. Les écrans de connexion et de
+veille**, ou **Éteindre seulement l'écran**. Choisis l'un des deux et
+les minutes, puis appuie sur **Définir**. Les écrans de connexion et de
 verrouillage le prennent à leur prochain démarrage, la session d'un enfant
 à la prochaine connexion de l'enfant. L'écran peut s'éteindre plus tôt :
 c'est la ligne **Sans activité** de la page Système. Rien ne se passe
@@ -1027,24 +1027,24 @@ d'utilisateur ne peut pas être configuré ici.
 Si la page Réseau indique que le Wi-Fi a été configuré à l'installation de
 Debian, elle montre la connexion mais ne peut pas la modifier, car
 l'installateur de Debian a configuré le Wi-Fi à sa façon. Pour le modifier
-depuis la page, confiez-le à Kidux une fois pour toutes. Faites-le devant
+depuis la page, confie-le à Kidux une fois pour toutes. Fais-le devant
 l'ordinateur lui-même, pas depuis un autre ordinateur connecté à lui par ce
 Wi-Fi.
 
-1. Ouvrez une console texte. La section 11 explique comment.
+1. Ouvre une console texte. La section 11 explique comment.
 
-2. Ouvrez le fichier de l'installateur :
+2. Ouvre le fichier de l'installateur :
 
    ```
    sudo nano /etc/network/interfaces
    ```
 
-3. Trouvez les lignes qui commencent par `allow-hotplug` ou `iface` et qui
-   nomment la carte Wi-Fi. Son nom commence par `wl`. Supprimez ces lignes,
-   et les lignes en dessous qui commencent par `wpa-`. Enregistrez le
+3. Trouve les lignes qui commencent par `allow-hotplug` ou `iface` et qui
+   nomment la carte Wi-Fi. Son nom commence par `wl`. Supprime ces lignes,
+   et les lignes en dessous qui commencent par `wpa-`. Enregistre le
    fichier.
 
-4. Redémarrez l'ordinateur :
+4. Redémarre l'ordinateur :
 
    ```
    sudo reboot
@@ -1052,8 +1052,8 @@ Wi-Fi.
 
 La façon dont l'installateur faisait fonctionner le Wi-Fi s'arrête avec le
 redémarrage. À partir de là, c'est Kidux qui fait fonctionner la carte
-Wi-Fi. Quand l'écran de connexion est revenu, ouvrez l'espace adulte, allez
-dans **Réseau**, et connectez-vous au Wi-Fi depuis la page avec son mot de
+Wi-Fi. Quand l'écran de connexion est revenu, ouvre l'espace adulte, va
+dans **Réseau**, et connecte-toi au Wi-Fi depuis la page avec son mot de
 passe. Dès lors, la page peut le modifier.
 
 ## 9. Modules d'apprentissage
@@ -1204,9 +1204,9 @@ tutoriels ne se lisent pas : elles sont sur un site web, et un module ne
 montre que ses propres pages.
 
 Pour garder un projet, l'enfant choisit **Fichier**, puis **Sauvegarder
-sur votre ordinateur**. Une fenêtre des dossiers de l'enfant s'ouvre, dans
+sur ton ordinateur**. Une fenêtre des dossiers de l'enfant s'ouvre, dans
 **Téléchargements**, pour choisir où garder le projet et sous quel nom, et
-**Enregistrer** le garde. **Fichier**, puis **Charger depuis votre
+**Enregistrer** le garde. **Fichier**, puis **Charger depuis ton
 ordinateur**, ouvre la même fenêtre pour y choisir un projet. Un projet
 enregistré depuis Scratch s'ouvre aussi dans TurboWarp, et inversement.
 
@@ -1218,7 +1218,7 @@ Pour en savoir plus : [la page de Scratch](modules/scratch.md).
 
 **TurboWarp**, c'est Scratch en plus rapide : le même éditeur, les mêmes
 blocs et les mêmes fichiers de projet, avec un compilateur qui fait tourner
-les projets bien plus vite. Choisissez-le à la place de Scratch sur un
+les projets bien plus vite. Choisis-le à la place de Scratch sur un
 ordinateur lent, ou quand Scratch ne tourne pas bien sur celui-ci. Ce qui
 est dit plus haut de Scratch vaut aussi pour TurboWarp : sa bibliothèque
 vient d'Internet, et un projet est gardé dans les dossiers de l'enfant,
@@ -1531,15 +1531,15 @@ requête dit qu'elle vient d'un ordinateur Kidux et rien de plus : ni nom, ni
 version, rien qui concerne un enfant. **Partager les statistiques
 d'utilisation**, dans la page Système, rubrique Avancé, ajoute un
 identifiant créé pour cet ordinateur seul, afin qu'il soit compté comme un
-ordinateur plutôt que comme une adresse ; il est activé tant que vous ne le
-désactivez pas.
+ordinateur plutôt que comme une adresse ; il est activé tant que tu ne le
+désactives pas.
 
-Si vous voulez les installer tout de suite, sans attendre le lendemain
-matin, utilisez la page **Système** de l'espace adulte :
+Si tu veux les installer tout de suite, sans attendre le lendemain
+matin, utilise la page **Système** de l'espace adulte :
 
-1. Appuyez sur **Chercher des mises à jour**. La page indique combien il y
+1. Appuie sur **Chercher des mises à jour**. La page indique combien il y
    a de mises à jour, et lesquelles.
-2. Appuyez sur **Installer**. Une barre montre où en est l'installation.
+2. Appuie sur **Installer**. Une barre montre où en est l'installation.
 3. Si une mise à jour demande de redémarrer l'ordinateur, la page le dit,
    avec **Redémarrer maintenant**.
 
@@ -1555,7 +1555,7 @@ L'ordinateur ne s'éteint pas et ne redémarre pas au milieu d'une mise à
 jour. Si on le lui demande pendant qu'une mise à jour s'installe, depuis
 l'écran de connexion, l'écran de verrouillage ou **Redémarrer maintenant**,
 il dit qu'il termine une mise à jour et qu'il s'éteindra, ou redémarrera,
-tout seul quand ce sera fini, et propose **Annuler**. Laissez-le branché
+tout seul quand ce sera fini, et propose **Annuler**. Laisse-le branché
 pendant ce temps. Le bouton d'alimentation de l'ordinateur, maintenu
 enfoncé quelques secondes, l'éteint quand même, comme sur n'importe quel
 ordinateur ; et une mise à jour interrompue, par ce bouton, une coupure de
@@ -1571,21 +1571,21 @@ démarrage suivant, avant qu'aucun enfant ne puisse se connecter.
 Après une mise à jour, l'ordinateur peut démarrer comme il démarrait avant
 elle, sans mot de passe :
 
-1. Allumez l'ordinateur, et appuyez une fois sur Échap pendant la première
+1. Allume l'ordinateur, et appuie une fois sur Échap pendant la première
    seconde, avant que le logo n'apparaisse. Un menu s'affiche.
-2. Choisissez la deuxième ligne, **Kidux (the version before)**, avec les
-   flèches du clavier, et appuyez sur Entrée.
+2. Choisis la deuxième ligne, **Kidux (the version before)**, avec les
+   flèches du clavier, et appuie sur Entrée.
 
 Si l'écran demande un nom d'utilisateur au lieu d'afficher le menu, c'est
-qu'Échap a été pressée une fois de trop : éteignez l'ordinateur,
-rallumez-le, et appuyez dessus une seule fois.
+qu'Échap a été pressée une fois de trop : éteins l'ordinateur,
+rallume-le, et appuie dessus une seule fois.
 
 L'ordinateur garde aussi la façon de démarrer propre à Debian, derrière le
 mot de passe de secours, celui qu'affiche la page **Système** de l'espace
 adulte.
 
-1. Ouvrez le menu comme ci-dessus.
-2. Choisissez la première entrée Debian. Le menu demande un nom
+1. Ouvre le menu comme ci-dessus.
+2. Choisis la première entrée Debian. Le menu demande un nom
    d'utilisateur et un mot de passe. Le nom d'utilisateur est `kidux`. Le
    mot de passe est le mot de passe de secours.
 
@@ -1600,13 +1600,13 @@ ouvre une pour l'administrateur : dans la page **Système**, **Avancé**,
 puis **Console texte** et **Ouvrir** (section 8). Elle demande le nom et le
 mot de passe propres à l'administrateur.
 
-Sur un ordinateur dont l'espace adulte est inaccessible, retrouvez-en une
+Sur un ordinateur dont l'espace adulte est inaccessible, retrouves-en une
 depuis le menu de démarrage, le temps d'une réparation :
 
-1. Ouvrez le menu comme ci-dessus.
-2. Appuyez sur `e` sur l'entrée **Kidux**.
-3. Ajoutez `kidux.console` à la fin de la ligne qui commence par `linux`.
-4. Appuyez sur F10.
+1. Ouvre le menu comme ci-dessus.
+2. Appuie sur `e` sur l'entrée **Kidux**.
+3. Ajoute `kidux.console` à la fin de la ligne qui commence par `linux`.
+4. Appuie sur F10.
 
 Les connexions en mode texte reviennent pour ce démarrage seulement.
 
@@ -1630,12 +1630,12 @@ branché ou que le capot est déjà rouvert.
 
 ### Retirer Kidux d'un ordinateur
 
-Supprimez le paquet `kidux-session` et redémarrez. L'ordinateur redevient
+Supprime le paquet `kidux-session` et redémarre. L'ordinateur redevient
 une machine Debian ordinaire. Les comptes des enfants, leurs fichiers et
 chaque réglage restent, si bien que Kidux peut être remis plus tard
 exactement comme il était.
 
 ## 12. Obtenir de l'aide
 
-Ouvrez une demande (« issue ») sur la page GitHub du projet, en anglais ou
+Ouvre une demande (« issue ») sur la page GitHub du projet, en anglais ou
 en espagnol.

@@ -90,7 +90,7 @@ liseré ou une silhouette. La paire du coin de village et les trois photos de
 l'ours sont créées par un ordinateur, chacune la même scène où seule la
 lumière change ; les expériences de *Essaie* donnent à l'enfant les siennes.
 
-Veillez s'il vous plaît à ce que l'enfant ne regarde jamais le soleil à
+Veille s'il te plaît à ce que l'enfant ne regarde jamais le soleil à
 travers l'appareil et ne laisse pas l'objectif tourné vers lui ; les
 consignes de sécurité de l'appareil disent la même chose (p. 94 et 95).
 :::

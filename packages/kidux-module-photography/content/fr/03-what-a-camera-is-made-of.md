@@ -108,9 +108,9 @@ et la molette arrière passe de l'une à la suivante (manuel, p. 11).
 ::: adult
 Ce chapitre donne le vocabulaire de tout le cours (objectif, diaphragme et
 ouverture, obturateur, capteur, pixel, carte) et fait prendre à l'enfant
-une première photo en mode entièrement automatique, sans réglages. Aidez-le
-s'il vous plaît avec la batterie et la carte mémoire la première fois, et
-montrez-lui où va la dragonne : autour du poignet, toujours.
+une première photo en mode entièrement automatique, sans réglages. Aide-le
+s'il te plaît avec la batterie et la carte mémoire la première fois, et
+montre-lui où va la dragonne : autour du poignet, toujours.
 
 La liste « s'y retrouver » est là parce que la plupart des familles n'auront
 pas le XZ-2. N'importe quel appareil avec une molette de modes (P, A, S, M)

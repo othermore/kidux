@@ -97,7 +97,7 @@ un trou dans une boîte noire projette une image renversée. Tout le reste
 du cours repose sur elle. La pièce plongée dans le noir est l'expérience
 qui en vaut la peine ; un enfant qui a vu sa propre rue à l'envers sur un
 drap comprend les appareils photo autrement que celui qui l'a lu. Il faut
-une pièce très sombre (scotchez les bords du carton), une journée
+une pièce très sombre (scotche les bords du carton), une journée
 lumineuse, et de la patience pendant que les yeux s'habituent. L'image est
 faible parce que le trou est petit ; ce compromis entre luminosité et
 netteté est justement le sujet du chapitre 2 (l'objectif) et du chapitre 7

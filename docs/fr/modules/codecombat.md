@@ -36,6 +36,6 @@ Si aucun compte n'a été indiqué, l'écran explique qu'un adulte peut fournir 
 
 ## À savoir
 
-- **Abonnements et niveaux payants** : les premiers niveaux sont gratuits ; les mondes avancés de la campagne demandent un abonnement actif, acheté directement auprès de CodeCombat. Pour la sécurité de l'enfant et celle de vos finances, l'achat doit se faire depuis un autre appareil, puisque le module n'ouvre aucun autre site que CodeCombat.
-- **Connexion par des services tiers** : les boutons de connexion par réseau social (Google, Facebook, Clever) ne fonctionnent pas dans cet environnement isolé ; utilisez directement l'adresse e-mail et le mot de passe.
-- **Cookies et données** : le site peut demander vos préférences en matière de cookies au premier lancement. La progression et les statistiques du jeu sont enregistrées à distance sur les serveurs de CodeCombat, sans rien laisser sur le disque de l'ordinateur.
+- **Abonnements et niveaux payants** : les premiers niveaux sont gratuits ; les mondes avancés de la campagne demandent un abonnement actif, acheté directement auprès de CodeCombat. Pour la sécurité de l'enfant et celle de tes finances, l'achat doit se faire depuis un autre appareil, puisque le module n'ouvre aucun autre site que CodeCombat.
+- **Connexion par des services tiers** : les boutons de connexion par réseau social (Google, Facebook, Clever) ne fonctionnent pas dans cet environnement isolé ; utilise directement l'adresse e-mail et le mot de passe.
+- **Cookies et données** : le site peut demander tes préférences en matière de cookies au premier lancement. La progression et les statistiques du jeu sont enregistrées à distance sur les serveurs de CodeCombat, sans rien laisser sur le disque de l'ordinateur.

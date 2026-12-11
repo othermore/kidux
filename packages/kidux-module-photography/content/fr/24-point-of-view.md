@@ -59,7 +59,7 @@ retourne-le pour que l'objectif soit plus près du sol.
 Le point de vue change une photo plus que n'importe quel réglage : les
 contre-plongées rendent un sujet imposant, les plongées montrent les motifs
 et les dispositions, et photographier les enfants et les animaux à hauteur de
-leurs yeux les respecte. Attendez-vous à ce que l'enfant s'allonge par terre
+leurs yeux les respecte. Attends-toi à ce que l'enfant s'allonge par terre
 et monte sur des chaises ; une main sur la chaise est une bonne idée.
 
 Les deux photos de l'ours sont créées par un ordinateur, le même ours et la

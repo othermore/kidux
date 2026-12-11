@@ -83,7 +83,7 @@ Ce chapitre enseigne l'habitude de relire ses photos : vérifier la netteté
 en agrandissant, et lire les données de prise de vue pour comprendre un
 échec. C'est ainsi que les chapitres précédents se mettent en pratique.
 
-Copiez s'il vous plaît régulièrement les photos de la carte avec l'enfant,
-dans un dossier à lui, et gardez-en aussi une copie ailleurs ; une carte
+Copie s'il te plaît régulièrement les photos de la carte avec l'enfant,
+dans un dossier à lui, et garde-en aussi une copie ailleurs ; une carte
 n'est pas un endroit sûr pour l'unique copie.
 :::

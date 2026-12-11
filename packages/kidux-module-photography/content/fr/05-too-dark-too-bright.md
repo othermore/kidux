@@ -104,7 +104,7 @@ plus claire en multipliant sa lumière, ce qui est exactement ce que font
 deux IL d'exposition ; les trois avec histogramme sont de nouveau les
 mêmes, chaque histogramme étant calculé à partir de la photo elle-même.
 
-Rappelez à l'enfant de remettre la correction à zéro quand il a fini : un
+Rappelle à l'enfant de remettre la correction à zéro quand il a fini : un
 appareil laissé à +2 rend toutes les photos suivantes trop claires. L'idée
 que l'appareil se fait tromper par les choses blanches et noires d'une
 façon prévisible est développée au chapitre 10.

@@ -50,7 +50,7 @@ msgstr ""
 #: packages/kidux-common/kidux/drives.py:25
 #, python-brace-format
 msgid "«{name}» is still being used. Close the files and try again."
-msgstr "« {name} » est encore utilisé. Fermez les fichiers et réessayez."
+msgstr "« {name} » est encore utilisé. Ferme les fichiers et réessaie."
 
 #: packages/kidux-common/kidux/drives.py:27
 #, python-brace-format
@@ -180,7 +180,7 @@ msgstr[1] "{count} minutes"
 
 #: packages/kidux-common/kidux/vocabulary.py:86
 msgid "Whenever they like"
-msgstr "Quand il veut"
+msgstr "À tout moment"
 
 #: packages/kidux-common/kidux/vocabulary.py:87
 msgid "A set time each day"
@@ -266,16 +266,16 @@ msgstr "Quel clavier a cet ordinateur ?"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:23
 msgid "Choose the adult password"
-msgstr "Choisissez le mot de passe adulte"
+msgstr "Choisis le mot de passe adulte"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:25
 msgid ""
 "It opens the adult panel, where you decide what each child may use. Choose "
 "one the children will not guess, and do not let them see you type it."
 msgstr ""
-"Il ouvre l'espace adulte, où vous décidez de ce que chaque enfant peut "
-"utiliser. Choisissez-en un que les enfants ne devineront pas, et ne les "
-"laissez pas vous voir le taper."
+"Il ouvre l'espace adulte, où tu décides de ce que chaque enfant peut "
+"utiliser. Choisis-en un que les enfants ne devineront pas, et ne les laisse "
+"pas te voir le taper."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:28
 msgid "A longer password is harder to guess."
@@ -297,7 +297,7 @@ msgstr ""
 "Kidux qu'il s'agit d'un ordinateur Kidux. Avec cette option activée, il y "
 "ajoute un identifiant créé pour cet ordinateur seul, afin qu'il soit compté "
 "comme un ordinateur et non comme une adresse. Rien d'autre n'est envoyé : ni "
-"nom, ni version, rien qui concerne un enfant. Vous pourrez le modifier plus "
+"nom, ni version, rien qui concerne un enfant. Tu pourras le modifier plus "
 "tard dans la page Système, rubrique Avancé."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:37
@@ -316,11 +316,11 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:43
 msgid "Type it again"
-msgstr "Tapez-le une seconde fois"
+msgstr "Tape-le une seconde fois"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:44
 msgid "The two passwords are not the same. Try again."
-msgstr "Les deux mots de passe ne sont pas identiques. Réessayez."
+msgstr "Les deux mots de passe ne sont pas identiques. Réessaie."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:45
 msgid "The password cannot be empty."
@@ -329,7 +329,7 @@ msgstr "Le mot de passe ne peut pas être vide."
 #: packages/kidux-greeter/kidux_greeter/words.py:46
 msgid "Type the adult password to finish setting up the computer."
 msgstr ""
-"Tapez le mot de passe adulte pour terminer la configuration de l'ordinateur."
+"Tape le mot de passe adulte pour terminer la configuration de l'ordinateur."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:47
 msgid "Everything is ready."
@@ -339,16 +339,16 @@ msgstr "Tout est prêt."
 msgid ""
 "You can add more children and change anything later from the adult panel."
 msgstr ""
-"Vous pourrez ajouter d'autres enfants et tout modifier plus tard depuis "
+"Tu pourras ajouter d'autres enfants et tout modifier plus tard depuis "
 "l'espace adulte."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:52
 msgid "Add the first child"
-msgstr "Ajoutez le premier enfant"
+msgstr "Ajoute le premier enfant"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:53
 msgid "Write the child's name."
-msgstr "Écrivez le prénom de l'enfant."
+msgstr "Écris le prénom de l'enfant."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:54
 msgid "The child types it to sign in. For a young child it can be very simple."
@@ -357,7 +357,7 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:55
 msgid "How may they use the computer?"
-msgstr "Comment peut-il utiliser l'ordinateur ?"
+msgstr "Quel accès à l'ordinateur ?"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:56
 msgid "Minutes a day"
@@ -405,12 +405,12 @@ msgstr "Ajouter"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:63
 msgid "This was not saved. Check it and try again."
-msgstr "Cela n'a pas été enregistré. Vérifiez et réessayez."
+msgstr "Cela n'a pas été enregistré. Vérifie et réessaie."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:64
 msgid "Some changes were not saved. Look at the fields marked below."
 msgstr ""
-"Certaines modifications n'ont pas été enregistrées. Regardez les champs "
+"Certaines modifications n'ont pas été enregistrées. Regarde les champs "
 "signalés ci-dessous."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:68
@@ -517,7 +517,7 @@ msgid ""
 "choose a size without *."
 msgstr ""
 "Les tailles marquées d'un * peuvent rendre flou un module qui utilise "
-"XWayland ; si c'est le cas, choisissez une taille sans *."
+"XWayland ; si c'est le cas, choisis une taille sans *."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:105
 msgid "Windows"
@@ -528,8 +528,8 @@ msgid ""
 "Modules in windows they move, resize and put full screen, several at once; "
 "from their next sign-in."
 msgstr ""
-"Des modules dans des fenêtres qu'il déplace, redimensionne et met en plein "
-"écran, plusieurs à la fois ; à partir de sa prochaine connexion."
+"Des modules dans des fenêtres à déplacer, redimensionner et mettre en plein "
+"écran, plusieurs à la fois ; dès la prochaine connexion."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:109
 msgid "Needs windows"
@@ -665,8 +665,8 @@ msgid ""
 "or leaving it idle only locks it and turns the screen off."
 msgstr ""
 "Attention : cet ordinateur ne peut pas se mettre en veille. Quel que soit "
-"votre choix, fermer le capot ou le laisser inactif ne fait que le "
-"verrouiller et éteindre l'écran."
+"ton choix, fermer le capot ou le laisser inactif ne fait que le verrouiller "
+"et éteindre l'écran."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:148
 msgid "Chromium's options"
@@ -681,7 +681,7 @@ msgid ""
 msgstr ""
 "Si un module web, Scratch par exemple, ou ScratchJr, qui est Chromium à "
 "l'intérieur, s'affiche mal sur cet ordinateur, avec du bruit ou des restes "
-"d'anciennes images, essayez celles-ci, une à la fois et dans cet ordre, en "
+"d'anciennes images, essaie celles-ci, une à la fois et dans cet ordre, en "
 "enregistrant chacune et en rouvrant le module. Une option par ligne ; vide, "
 "c'est ce que Kidux fait de lui-même."
 
@@ -808,7 +808,7 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:197
 msgid "Set. Type a new one to change it."
-msgstr "Défini. Tapez-en un nouveau pour le changer."
+msgstr "Défini. Tapes-en un nouveau pour le changer."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:198
 #: packages/kidux-greeter/kidux_greeter/words.py:277
@@ -865,7 +865,7 @@ msgstr "Les mises à jour sont installées."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:212
 msgid "Restart the computer to finish."
-msgstr "Redémarrez l'ordinateur pour terminer."
+msgstr "Redémarre l'ordinateur pour terminer."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:213
 msgid "Restart now"
@@ -900,7 +900,7 @@ msgid ""
 "to start. Keep it somewhere safe."
 msgstr ""
 "Il permet de démarrer l'ordinateur autrement, depuis le menu de démarrage, "
-"si Kidux ne démarre plus. Gardez-le en lieu sûr."
+"si Kidux ne démarre plus. Garde-le en lieu sûr."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:223
 msgid "Show"
@@ -960,7 +960,7 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:239
 msgid "The adult panel has closed. Open it again with the adult password."
-msgstr "L'espace adulte s'est fermé. Rouvrez-le avec le mot de passe adulte."
+msgstr "L'espace adulte s'est fermé. Rouvre-le avec le mot de passe adulte."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:245
 #, python-brace-format
@@ -1120,7 +1120,7 @@ msgstr ""
 
 #: packages/kidux-greeter/kidux_greeter/words.py:299
 msgid "The network is busy. Try again in a moment."
-msgstr "Le réseau est occupé. Réessayez dans un instant."
+msgstr "Le réseau est occupé. Réessaie dans un instant."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:303
 msgid "Files"
@@ -1132,9 +1132,9 @@ msgid ""
 "card: a saved game, a drawing, a project. You can also delete what is no "
 "longer wanted."
 msgstr ""
-"Consultez les fichiers de chaque enfant, et copiez-les vers ou depuis une "
-"clé USB ou une carte mémoire : une partie sauvegardée, un dessin, un projet. "
-"Vous pouvez aussi supprimer ce qui ne sert plus."
+"Consulte les fichiers de chaque enfant, et copie-les vers ou depuis une clé "
+"USB ou une carte mémoire : une partie sauvegardée, un dessin, un projet. Tu "
+"peux aussi supprimer ce qui ne sert plus."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:307
 msgid "No USB stick or card is connected."
@@ -1150,7 +1150,7 @@ msgstr "Ouvrir les fichiers"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:310
 msgid "The files are open. Close their window to come back here."
-msgstr "Les fichiers sont ouverts. Fermez leur fenêtre pour revenir ici."
+msgstr "Les fichiers sont ouverts. Ferme leur fenêtre pour revenir ici."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:311
 msgid "Close the files"
@@ -1168,7 +1168,7 @@ msgid ""
 msgstr ""
 "Pour les réparations, par quelqu'un qui connaît Linux. Elle demande le nom "
 "d'utilisateur et le mot de passe de l'administrateur, le compte créé à "
-"l'installation de Kidux, et non le mot de passe adulte. Tapez exit pour "
+"l'installation de Kidux, et non le mot de passe adulte. Tape exit pour "
 "revenir."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:319
