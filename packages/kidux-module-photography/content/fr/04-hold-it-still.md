@@ -19,7 +19,7 @@ l'appareil.
 En plein jour, le tremblement est plus petit, mais il est toujours là, et
 il rend un jouet mou et flou, comme vu à travers une vitre sale.
 
-![Un jouet à faire de la neige, photographié avec l'appareil en mouvement](shaken-toy.jpg)
+![Une dameuse jouet, photographié avec l'appareil en mouvement](shaken-toy.jpg)
 
 ## Comment tenir un appareil
 
@@ -32,7 +32,7 @@ il rend un jouet mou et flou, comme vu à travers une vitre sale.
   balancer.
 - **Les doigts loin de l'avant** : pas sur l'objectif, et pas sur le flash.
 
-![Tenir un appareil à deux mains, les coudes rentrés, droit et à l'horizontale](holding.svg)
+![Tenir un appareil à deux mains, les coudes rentrés, l'appareil bien droit et de niveau](holding.svg)
 
 ## Appuyer doucement, en deux temps
 

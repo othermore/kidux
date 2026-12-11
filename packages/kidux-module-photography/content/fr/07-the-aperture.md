@@ -81,7 +81,7 @@ Ce chapitre présente le diaphragme et son nombre f, pourquoi un nombre plus
 petit est une ouverture plus grande (le nombre f est la focale divisée par
 le diamètre de l'ouverture), et les crans de la série standard. La photo
 des lamelles est celle de l'objectif d'un autre appareil compact, ouvert ;
-celles du XZ-2 se ressemblent beaucoup.
+celles du XZ-2 leur ressemblent beaucoup.
 
 La profondeur de champ, deuxième effet de l'ouverture, n'est que citée ici
 et enseignée vraiment au chapitre 18. Le dernier *Continue d'essayer* est

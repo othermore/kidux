@@ -13,7 +13,7 @@ travers un grand trou, sa lumière s'étale en passant et arrive sous forme
 d'une grande tache ronde. Chaque point du monde devient une tache, les
 taches se superposent, et toute l'image est floue.
 
-Un **objectif** règle ce problème. Une lentille est un morceau de verre
+Une **lentille** règle ce problème. Une lentille est un morceau de verre
 plus épais au milieu que sur les bords, et un verre de cette forme **courbe
 la lumière**. La lumière de la lampe passe par tout le grand trou, étalée,
 et la lentille la rassemble, pour qu'elle se rejoigne en un seul point.

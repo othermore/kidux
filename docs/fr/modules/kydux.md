@@ -8,7 +8,7 @@
 |---|---|
 | **Âge recommandé** | Enfants à partir de 8 ans qui lisent avec aisance |
 | **Connexion à Internet** | Nécessaire chaque fois qu'il est utilisé |
-| **Langues** | Anglais et espagnol : celle de l'enfant |
+| **Langues** | Anglais et espagnol ; le jeu n'existe pas en français |
 | **Compte** | Aucun |
 | **Prix** | Gratuit |
 | **Service web** | [kydux.kidux.org](https://kydux.kidux.org), de la famille Kidux. Logiciel libre sous la licence publique générale GNU, version 3 ou ultérieure ; son code se trouve sur [github.com/othermore/kydux](https://github.com/othermore/kydux). |

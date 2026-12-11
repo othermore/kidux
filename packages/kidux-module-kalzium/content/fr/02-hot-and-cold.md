@@ -22,7 +22,7 @@ le tableau.
    Continue : ils se mettent à bouillir.
 
 > [point] Le mercure, **Hg**, est liquide à température ambiante : c'est
-> l'argenté à l'intérieur d'un vieux thermomètre. Le brome, **Br**, est
+> le liquide argenté à l'intérieur d'un vieux thermomètre. Le brome, **Br**, est
 > l'autre.
 
 ::: try

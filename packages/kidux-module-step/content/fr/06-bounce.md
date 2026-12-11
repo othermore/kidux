@@ -27,7 +27,7 @@ sait comment.
 1. Un nouveau monde. Une **Boîte** depuis la palette, dessinée large et
    plate.
 2. **Point d'ancrage** depuis la palette, puis clique sur la boîte : elle
-   reste où elle est, quoi qui la tire.
+   reste où elle est, quelle que soit la force qui la tire.
 3. Un **Disque** au-dessus. **ForcePesanteur**, et clique sur le plan.
 4. Simule. Un nouveau monde a déjà son solveur de collisions.
 

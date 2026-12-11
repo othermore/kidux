@@ -53,7 +53,7 @@ keys = "g h"
 intro = ["Les index s'étirent vers le milieu :", "le gauche sur le g, le droit sur le h."]
 fingers = ["Reviens toujours sur le f et le j", "après chaque lettre."]
 drill = "fgf jhj gh hg fgh jhg"
-words = "glisse gel sigle elfe"
+words = "glisse gel hisse sigle elfe"
 
 [[lesson]]
 keys = "r u"
@@ -130,9 +130,9 @@ drill = "màm lçl mùm à ç ù àçù"
 words = "à ça où voilà garçon leçon"
 
 [[lesson]]
-keys = "ê î ô"
+keys = "â ê î ô û"
 name = "accent circonflexe"
 intro = ["L'accent circonflexe se tape avant :", "d'abord la touche ^ à droite du p,", "puis la voyelle."]
-fingers = ["La touche ^ avec l'auriculaire droit ;", "ê, î et ô avec les doigts de e, i et o."]
-drill = "eê iî oô ê î ô êîô ôîê"
-words = "fête forêt île hôtel tête"
+fingers = ["La touche ^ avec l'auriculaire droit ;", "â ê î ô û avec le doigt de la voyelle."]
+drill = "aâ eê iî oô uû â ê î ô û"
+words = "gâteau fête île hôtel flûte"

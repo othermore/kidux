@@ -56,8 +56,7 @@ espaces. La ligne 60 renvoie à A la lettre qui suit Z.
 
 ::: adult
 Ces numéros sont les codes ASCII, les mêmes sur presque tous les
-ordinateurs. Les lettres accentuées n'en font pas partie, ce qui explique
-aussi pourquoi ce BASIC écrit sans accents. Un code qui déplace chaque
-lettre d'un nombre fixe de places s'appelle un chiffre de César, d'après
-Jules César, qui en aurait utilisé un.
+ordinateurs. Un code qui déplace chaque lettre d'un nombre fixe de places
+s'appelle un chiffre de César, d'après Jules César, qui en aurait utilisé
+un.
 :::

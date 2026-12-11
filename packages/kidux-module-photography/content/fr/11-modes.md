@@ -90,7 +90,7 @@ de soleil, feux d'artifice, et plage et neige (manuel, p. 20), et
 
 - Fais le portrait d'un ami avec la scène portrait de SCN, et en A à la
   plus grande ouverture. L'appareil a-t-il choisi la même ouverture ?
-- Prends une photo en ART avec le filtre sténopé. De quel chapitre te
+- Prends une photo en ART avec le filtre sténopé. À quel chapitre te
   fait-il penser ?
 - Trouve la molette de modes d'un autre appareil, ou le mode « pro » d'un
   téléphone. Quelles lettres a-t-il ?

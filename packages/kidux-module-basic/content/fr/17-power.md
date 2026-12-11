@@ -82,7 +82,7 @@ garde environ seize chiffres, comme un `PRINT` :
 
 > [point] De même que `$` à la fin d'un nom veut dire une boîte pour les
 > mots, `#` veut dire une boîte avec de la place pour plus de chiffres.
-> Utilise-en une quand un nombre est long et que chaque chiffre compte,
+> Utilises-en une quand un nombre est long et que chaque chiffre compte,
 > comme pour l'horloge de l'ordinateur au chapitre 30.
 
 ## Continue d'essayer

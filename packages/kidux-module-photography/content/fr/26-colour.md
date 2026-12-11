@@ -33,8 +33,8 @@ et il corrige toutes les autres couleurs avec.
 
 Une image en **noir et blanc** enlève la couleur, et laisse la lumière, les
 ombres et les formes. Parfois, c'est tout ce dont une image a besoin. Et il
-y a une astuce de l'époque de la pellicule : un **filtre rouge** rend un ciel
-bleu sombre, pour que les nuages blancs et les bâtiments ressortent dessus.
+y a une astuce de l'époque de la pellicule : un **filtre rouge** assombrit un
+ciel bleu, pour que les nuages blancs et les bâtiments ressortent dessus.
 
 ::: compare
 ![Deux maisons en couleur, sous un ciel bleu](colour-houses.jpg)

@@ -405,7 +405,7 @@ msgstr "Ajouter"
 
 #: packages/kidux-greeter/kidux_greeter/words.py:63
 msgid "This was not saved. Check it and try again."
-msgstr "Rien n'a été enregistré. Vérifiez et réessayez."
+msgstr "Cela n'a pas été enregistré. Vérifiez et réessayez."
 
 #: packages/kidux-greeter/kidux_greeter/words.py:64
 msgid "Some changes were not saved. Look at the fields marked below."
