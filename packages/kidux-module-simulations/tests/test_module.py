@@ -66,7 +66,7 @@ def built(tmp_path) -> dict:
 def test_the_page_lists_every_group_and_title_in_each_language(tmp_path):
     pages = built(tmp_path)
 
-    assert set(pages) == {"en", "es"}
+    assert set(pages) == {"en"} | {po.stem for po in (PACKAGE / "po").glob("*.po")}
     assert [g["name"] for g in pages["es"]["groups"]][:2] == ["Números y formas", "Más números"]
     assert pages["es"]["groups"][0]["ages"] == "De 6 a 10 años"
     assert pages["en"]["groups"][0]["ages"] == "Ages 6 to 10"

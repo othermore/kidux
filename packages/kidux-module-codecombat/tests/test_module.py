@@ -91,7 +91,7 @@ def test_the_connecting_page_holds_every_language_s_words(tmp_path):
 
     html = output.read_text()
     words = json.loads(html.split("const WORDS = ", 1)[1].split(";\n", 1)[0])
-    assert set(words) == {"en", "es"}
+    assert set(words) == {"en"} | {po.stem for po in (PACKAGE / "po").glob("*.po")}
     assert words["es"]["connecting"] == "Conectándose a CodeCombat…"
     assert set(words["en"]) == {"connecting", "refused", "unreachable", "again", "notset",
                                 "byhand"}
