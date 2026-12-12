@@ -1204,10 +1204,11 @@ tutoriels ne se lisent pas : elles sont sur un site web, et un module ne
 montre que ses propres pages.
 
 Pour garder un projet, l'enfant choisit **Fichier**, puis **Sauvegarder
-sur ton ordinateur**. Une fenêtre des dossiers de l'enfant s'ouvre, dans
+sur votre ordinateur**. Une fenêtre des dossiers de l'enfant s'ouvre, dans
 **Téléchargements**, pour choisir où garder le projet et sous quel nom, et
-**Enregistrer** le garde. **Fichier**, puis **Charger depuis ton
-ordinateur**, ouvre la même fenêtre pour y choisir un projet. Un projet
+**Enregistrer** le garde. **Fichier**, puis **Load from your computer**
+(Scratch laisse cette entrée en anglais), ouvre la même fenêtre pour y
+choisir un projet. Un projet
 enregistré depuis Scratch s'ouvre aussi dans TurboWarp, et inversement.
 
 ![Scratch](../images/en/module-scratch.png)

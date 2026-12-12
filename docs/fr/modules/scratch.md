@@ -28,6 +28,6 @@ L'espace de travail contient tous les outils habituels de Scratch : la scène en
 
 ## Enregistrer et ouvrir des projets
 
-Pour enregistrer un projet, clique sur **Fichier > Sauvegarder sur ton ordinateur**. Une fenêtre de choix de fichier s'ouvre pour choisir un dossier et un nom de fichier dans le dossier personnel de l'enfant. Pour reprendre un fichier existant, clique sur **Fichier > Charger depuis ton ordinateur**.
+Pour enregistrer un projet, clique sur **Fichier > Sauvegarder sur votre ordinateur**. Une fenêtre de choix de fichier s'ouvre pour choisir un dossier et un nom de fichier dans le dossier personnel de l'enfant. Pour reprendre un fichier existant, clique sur **Fichier > Load from your computer** : Scratch laisse cette entrée en anglais.
 
 Les projets enregistrés utilisent le format standard `.sb3` et sont entièrement compatibles avec [TurboWarp](turbowarp.md) et avec n'importe quelle installation de Scratch sur d'autres ordinateurs.

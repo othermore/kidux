@@ -28,6 +28,6 @@ En plus de sa vitesse d'exécution, TurboWarp propose des options de personnalis
 
 ## Enregistrement des projets et compatibilité
 
-La gestion des projets est la même que dans Scratch : clique sur **Fichier > Sauvegarder sur ton ordinateur** pour enregistrer les projets au format standard `.sb3` dans le dossier de documents de l'enfant. Pour reprendre un projet, utilise **Fichier > Charger depuis ton ordinateur**.
+Les projets s'enregistrent au format standard `.sb3`, comme dans Scratch : clique sur **Fichier > Enregistrer sous…** pour les garder dans le dossier de documents de l'enfant. Pour reprendre un projet, utilise **Fichier > Importer depuis votre ordinateur**.
 
 Les projets sont entièrement interchangeables : tout fichier `.sb3` enregistré dans Scratch s'ouvre sans problème dans TurboWarp, et inversement. Pour la sécurité des enfants en ligne, le téléchargement de projets publics de la communauté Scratch par leur numéro est désactivé ; tout le travail est ouvert et enregistré sous forme de fichiers de projet locaux.
