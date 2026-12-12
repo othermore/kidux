@@ -312,7 +312,7 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    Kidux. Avec cet interrupteur activé, il y ajoute un identifiant créé
    pour cet ordinateur seul, afin que le projet le compte comme un
    ordinateur. Rien d'autre n'est envoyé : ni nom, ni version, rien qui
-   concerne un enfant. Il est activé ; désactive-le si tu préféres,
+   concerne un enfant. Il est activé ; désactive-le si tu préfères,
    maintenant ou plus tard dans la page Système, rubrique Avancé. Appuie
    sur **Continuer**.
 
