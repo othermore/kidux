@@ -1,0 +1,277 @@
+# The website's words in French. Every language's file has the same keys
+# (tests/project/site.py); a sentence is kept short, the page is read fast.
+
+[language]
+name = "Français"
+
+[meta]
+title = "Kidux : le premier ordinateur d'un enfant, sûr et prêt pour apprendre"
+description = "Un système d'exploitation complet, sûr et sans distractions pour les enfants. Des modules d'apprentissage prêts à l'emploi, sur un ordinateur neuf ou ancien. Un logiciel libre, gratuit pour tous."
+
+[nav]
+label = "Sections"
+what = "Présentation"
+modules = "Modules"
+kydux = "Kydux"
+docs = "Guide"
+adults = "Espace adulte"
+licence = "Licence"
+contact = "Contact"
+support = "Soutenir"
+
+[hero]
+title = "Son premier ordinateur. Sûr, sans distractions, prêt pour apprendre."
+lead = "Kidux transforme n'importe quel ordinateur en un environnement éducatif protégé, pensé pour les enfants. Offre à ton enfant son propre ordinateur, l'esprit tranquille."
+get = "Obtenir Kidux"
+docs = "Lire le guide"
+support = "Soutenir le projet"
+note = "Gratuit pour tous · Français, anglais et espagnol · Logiciel libre"
+picture = "L'écran d'un enfant dans Kidux, avec une tuile pour chaque module d'apprentissage"
+
+[pillars.safe]
+title = "Un système complet et sûr"
+text = "Kidux n'est pas une simple application ni un filtre posé sur autre chose : c'est le système d'exploitation tout entier. Pas de publicité, pas de boutique d'applications, pas d'accès libre au web. L'enfant n'accède qu'à ce que tu autorises."
+
+[pillars.focus]
+title = "Une activité à la fois"
+text = "Par défaut, chaque activité s'ouvre en plein écran pour limiter les distractions et aider à se concentrer. Quand ton enfant grandit et se sent prêt, tu peux activer les fenêtres pour lui faire découvrir un bureau classique."
+
+[pillars.learn]
+title = "Apprendre tout de suite, sans rien régler"
+text = "Programmation par blocs et en texte, logique, mathématiques, sciences, lecture et dactylographie. Tous les modules sont déjà configurés, tournés vers les sciences et le numérique, et prêts à explorer."
+
+[pillars.hardware]
+title = "Fonctionne sur le matériel que tu as déjà"
+text = "Tourne sans peine sur presque n'importe quel PC ou portable 64 bits fabriqué depuis 2008. Offre une seconde vie utile à ce vieil ordinateur de la maison."
+soon = "Raspberry Pi 5, bientôt"
+
+[kydux]
+title = "Kydux : apprendre Python avec de la magie"
+# The lead, with a link to the game in its middle: what comes before, the link and what comes after.
+lead = "Un jeu à nous, de la famille Kidux, fait pour offrir une"
+lead_link = "alternative à CodeCombat"
+lead_after = ". Un jeune sorcier arrive dans une école de magie, et chaque pas s'y fait en écrivant du code Python."
+text = "Avec une histoire captivante et de courtes leçons qui expliquent les idées fondamentales de la programmation, chaque niveau se résout avec un programme que l'enfant doit écrire, avec une aide qui grandit peu à peu pour qu'il ne reste pas bloqué. À partir de 8 ans, en anglais et en espagnol, gratuit et sans compte."
+play = "Jouer à Kydux"
+guide = "Kydux dans le guide"
+note = "Il est livré comme module dans Kidux, et se joue aussi dans le navigateur web de n'importe quel ordinateur, sans rien installer."
+picture = "La page d'accueil de Kydux, ouverte dans Kidux au-dessus de la barre"
+# The heading of the user guide's section on Kydux, as its address has it.
+anchor = "kydux"
+
+[child]
+title = "Un ordinateur rien qu'à lui"
+lead = "Son propre avatar, son propre nom et son propre mot de passe. À l'intérieur, un espace personnel avec seulement les activités choisies par sa famille."
+point1 = "Chaque enfant se connecte avec son avatar et son mot de passe personnel."
+point2 = "Une interface propre et protégée : pas de bureau encombré, pas de réglages du système à casser, et aucune porte de sortie."
+point3 = "Frères et sœurs partagent facilement le même ordinateur à tour de rôle, chacun avec son travail, ses limites et sa langue."
+picture = "L'écran de connexion, avec l'avatar de chaque enfant"
+
+[grow]
+title = "Grandit avec ton enfant"
+lead = "Commence par une interface guidée et sans distractions, et débloque les fonctions avancées quand il est prêt."
+single_title = "Mode plein écran"
+single_text = "Le point de départ idéal : une seule activité remplit l'écran pour garder l'attention, avec une barre en bas toute simple pour revenir à l'accueil."
+single_picture = "Un module d'apprentissage en plein écran au-dessus de la barre"
+windows_title = "Mode fenêtres"
+windows_text = "Pour les plus grands : plusieurs applications visibles en même temps, qu'on déplace, redimensionne et organise comme sur un bureau classique."
+windows_picture = "Deux modules d'apprentissage ouverts dans des fenêtres"
+guide = "Plusieurs modules ont un panneau latéral intégré avec des leçons pas à pas, des missions pratiques et des idées créatives dans la langue de l'enfant."
+
+[modules]
+title = "Plein de façons d'apprendre, de 2 à 16 ans"
+lead = "Des outils éducatifs reconnus, utilisés dans les écoles du monde entier, installés et gérés par toi. Tu choisis quelles activités chaque enfant peut utiliser."
+more = "Chaque module a son chapitre dans le guide, qui détaille ses objectifs pédagogiques, les âges conseillés, ce qu'il demande et les réglages pour la famille."
+guide = "Découvrir les modules dans le guide"
+# The heading of the user guide's modules section, as its address has it.
+anchor = "9-modules-dapprentissage"
+doors = "Il y a aussi des modules pour deux jeux de programmation en ligne d'autres auteurs :"
+doors_and = "et"
+
+[modules.gcompris]
+name = "GCompris"
+age = "De 2 à 10 ans"
+text = "Plus de 100 activités éducatives et ludiques : lecture, calcul, sciences, couleurs, et maîtrise du clavier et de la souris. Fonctionne sans Internet une fois ses voix téléchargées."
+anchor = "gcompris"
+
+[modules.scratchjr]
+name = "ScratchJr"
+age = "De 5 à 7 ans"
+text = "Une première initiation à la programmation, où les jeunes enfants créent des histoires interactives avec des blocs visuels intuitifs, même avant de savoir lire."
+anchor = "scratchjr"
+
+[modules.blockly]
+name = "Jeux Blockly"
+age = "De 6 à 12 ans"
+text = "Une suite d'énigmes progressives conçues par Google, qui enseignent pas à pas les principes de la programmation, sans connexion à Internet."
+anchor = "jeux-blockly"
+
+[modules.tuxtype]
+name = "Tux Typing"
+age = "De 6 à 12 ans"
+text = "Apprendre à taper au clavier avec des jeux d'arcade amusants : aide Tux à attraper les poissons qui tombent et à protéger les comètes en tapant juste et vite."
+anchor = "tux-typing"
+
+[modules.scratch]
+name = "Scratch"
+age = "À partir de 8 ans"
+text = "L'environnement de programmation par blocs le plus utilisé au monde dans les écoles, pour créer des jeux, des animations et des histoires interactives, en toute sécurité et sur l'ordinateur."
+anchor = "scratch"
+
+[modules.turbowarp]
+name = "TurboWarp"
+age = "À partir de 8 ans"
+text = "Un compilateur optimisé et rapide pour les projets Scratch, pour que les jeux et les programmes complexes tournent bien, même sur un ordinateur ancien ou modeste."
+anchor = "turbowarp"
+
+[modules.basic]
+name = "BASIC"
+age = "De 8 à 14 ans"
+text = "Découvrir la programmation classique en BASIC, comme sur les premiers ordinateurs familiaux, avec un tutoriel interactif en 30 chapitres."
+anchor = "basic"
+
+[modules.wikipedia]
+name = "Wikipédia"
+age = "À partir de 8 ans"
+text = "Toute l'encyclopédie Wikipédia dans la langue de l'enfant, avec ses projets frères de référence, et le reste d'Internet bloqué."
+anchor = "wikipédia"
+
+[modules.codecombat]
+name = "CodeCombat"
+anchor = "codecombat"
+
+[modules.expedition]
+name = "Expedition Code"
+anchor = "expedition-code"
+
+[modules.mail]
+name = "Messagerie"
+age = "À partir de 8 ans"
+text = "Un logiciel de courriel simple et sûr, basé sur Thunderbird et configuré par un adulte, pour que l'enfant lise et écrive des messages sans rien avoir à régler."
+anchor = "messagerie"
+
+[modules.gmail]
+name = "Gmail"
+age = "À partir de 8 ans"
+text = "Un accès direct à la version web de Gmail, idéal pour les comptes d'enfant gérés avec Google Family Link, avec tous les autres sites bloqués."
+anchor = "gmail"
+
+[modules.kig]
+name = "Kig"
+age = "De 10 à 14 ans"
+text = "La géométrie dynamique et interactive : place des points, des droites et des polygones qui gardent leurs propriétés quand on les déplace. Avec des leçons guidées et des missions pratiques."
+anchor = "kig"
+
+[modules.kalzium]
+name = "Kalzium"
+age = "À partir de 10 ans"
+text = "Explorer le tableau périodique avec des photos en haute résolution, des modèles d'atomes, des simulations des états de la matière et des leçons guidées pas à pas, sans Internet."
+anchor = "kalzium"
+
+[modules.step]
+name = "Step"
+age = "À partir de 10 ans"
+text = "Un laboratoire de physique interactif pour simuler en temps réel forces, ressorts, gravité et vitesses. Avec des expériences guidées et des défis."
+anchor = "step"
+
+[modules.simulations]
+name = "Simulations"
+age = "De 6 à 14 ans"
+text = "Une sélection de 51 simulations interactives de sciences et de mathématiques de PhET (Université du Colorado), installées sur l'ordinateur pour expérimenter sans Internet."
+anchor = "simulations"
+
+[modules.photography]
+name = "Photographie"
+age = "De 8 à 12 ans"
+text = "Un tutoriel de photographie complet en trente chapitres pour apprendre avec un vrai appareil : lumière, vitesse d'obturation, ouverture, mise au point et cadrage, avec des exercices pratiques."
+anchor = "photographie"
+
+[adults]
+title = "C'est toi qui fixes les règles. D'un seul endroit."
+lead = "Un espace adulte dédié, protégé par un mot de passe qui ne se tape jamais devant les enfants."
+point1 = "Fixe le temps d'ordinateur quotidien et les jours de la semaine autorisés."
+point2 = "Choisis, pour chaque enfant, les modules éducatifs auxquels il a accès."
+point3 = "Accorde du temps en plus sur le moment ou ajuste à tout moment les minutes restantes."
+point4 = "Quand le temps est écoulé, l'écran se verrouille sans perdre le travail en cours."
+picture = "Le profil d'un enfant dans l'espace adulte, avec ses limites de temps et ses jours"
+
+[get]
+title = "Obtenir Kidux"
+lead = "Télécharge l'installateur pour un ordinateur à part, ou essaie d'abord Kidux dans un émulateur."
+now = "Disponible dès aujourd'hui"
+needs = "Configuration requise"
+need1 = "Un ordinateur 64 bits : presque n'importe quel PC ou portable fabriqué depuis 2008."
+need2 = "2 Go de mémoire vive (4 Go conseillés pour plus de fluidité)."
+need3 = "32 Go d'espace de stockage (tout le disque est utilisé)."
+need4 = "Un écran d'au moins 1280 × 800 pixels. 1920 × 1080 ou un écran haute densité (comme l'écran Retina d'un MacBook) est conseillé. Sur un écran plus petit, certaines activités peuvent avoir des parties cachées ou mal fonctionner."
+
+[get.image]
+title = "Télécharger l'installateur"
+text = "Télécharge l'image de Kidux (environ 750 Mo), copie-la sur une clé USB et démarre l'ordinateur dessus. L'installateur graphique installe Kidux en quelques minutes, sans avoir à désactiver le Secure Boot."
+download = "Télécharger Kidux"
+guide = "Comment l'installer, pas à pas et en images"
+# The heading of the user guide the link leads to, as its address has it.
+anchor = "avec-limage-de-kidux"
+
+[get.try]
+title = "L'essayer d'abord"
+text = "Une image préparée pour VirtualBox, UTM ou QEMU lance Kidux dans une fenêtre, sous Windows, macOS ou Linux, avec un enfant et six modules déjà prêts. Rien n'est installé sur l'ordinateur lui-même."
+button = "Essayer Kidux dans un émulateur"
+
+[get.debian]
+title = "Sur Debian 13"
+text = "Installe un Debian 13 « trixie » minimal sans environnement de bureau, ajoute le dépôt officiel de paquets de Kidux et installe le logiciel. Le guide décrit chaque étape."
+button = "Lire les étapes d'installation"
+# The heading of the user guide the button leads to, as its address has it.
+anchor = "2-installer-kidux"
+
+[licence]
+title = "Un logiciel libre, pour tous"
+lead = "Kidux est publié sous la licence publique générale GNU, version 3 ou ultérieure : des conditions claires, honnêtes et les mêmes pour tous."
+
+[licence.home]
+title = "À la maison : entièrement gratuit"
+text = "Utilisation gratuite et sans limite pour toi et les enfants dont tu t'occupes à la maison. Pas de compte obligatoire, pas de licence à demander, et pas de petits caractères."
+
+[licence.schools]
+title = "Écoles et associations"
+text = "Gratuit aussi pour les écoles, les centres de formation et les projets associatifs, sans rien à demander. Nous serions simplement ravis d'avoir de tes nouvelles, pour savoir où Kidux aide des enfants."
+button = "Parle-nous de ton école"
+subject = "Kidux dans notre école"
+
+[licence.code]
+title = "Un code que chacun peut étudier et modifier"
+text = "Chaque ligne du code source est publiée sur GitHub sous licence GNU GPLv3, et chacun peut l'utiliser, l'étudier, la modifier et la partager."
+button = "Voir le code"
+
+[support]
+title = "Soutenir Kidux"
+text = "Kidux est un projet communautaire indépendant, développé le week-end et sur du temps libre. Les dons volontaires aident à payer les serveurs et nous motivent à continuer d'améliorer et d'enrichir le système."
+button = "Faire un don avec GitHub Sponsors"
+frame = "Soutenir le développeur de Kidux sur GitHub"
+note = "Toutes les contributions, quel que soit leur montant, sont précieuses. Merci de ton soutien."
+
+[contact]
+title = "Contact"
+text = "Que tu aies des questions, des remarques, ou que tu représentes une école qui veut utiliser Kidux, nous serions ravis d'avoir de tes nouvelles."
+who = "Développé par"
+email = "Courriel"
+code = "Code et suivi des problèmes"
+code_text = "Kidux sur GitHub"
+mastodon = "Mastodon"
+mastodon_text = "@kidux@fosstodon.org"
+
+[footer]
+rights = "© 2026"
+licence = "Kidux est un logiciel libre, publié sous la licence publique générale GNU, version 3 ou ultérieure."
+visits = "Les visites sont aussi comptées avec GoatCounter, sans cookies de suivi."
+others = "GCompris, ScratchJr, Jeux Blockly, Tux Typing, Scratch, TurboWarp, wwwBASIC, CodeCombat, Expedition Code, Wikipédia, Kig, Kalzium, Step et les simulations PhET appartiennent à leurs auteurs respectifs et gardent leurs licences d'origine. Kidux est construit sur Debian et n'est affilié à aucun d'eux."
+family = "De la famille Kidux :"
+kydux = "Kydux, apprendre Python avec de la magie"
+
+[cookies]
+title = "Pouvons-nous utiliser des cookies pour compter les visites ?"
+text = "Nous mesurons les visites du site avec Google Analytics. Accepter les cookies permet à l'outil de distinguer les nouveaux visiteurs de ceux qui reviennent. Si tu refuses, les visites sont comptées sans rien enregistrer dans ton navigateur."
+accept = "Accepter les cookies"
+reject = "Continuer sans cookies"
+footer = "Réglages des cookies"
