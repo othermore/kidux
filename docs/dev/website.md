@@ -2,7 +2,7 @@
 
 Kidux's website is its shop window: one page that tells a parent, in a
 minute, what Kidux is and why they want it, shows it, says what it costs
-whom, and asks for a donation (D79). It is in English and Spanish, and
+whom, and asks for a donation (D79). It is in English, Spanish and French, and
 published on GitHub Pages.
 
 ## 1. What it is made of
@@ -14,6 +14,7 @@ site/site.toml       the facts, the same in every language: the site's address,
 site/page.html       the page, once, with {{ key }} where a word or a fact goes
 site/en.toml         the words, one file per language, the same keys in each
 site/es.toml
+site/fr.toml
 site/style.css       the brand's colours and type (branding/README.md)
 site/fonts/          Andika, as WOFF2, with its licence
 ci/build-site.py     builds all of it into build/site/

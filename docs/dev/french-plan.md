@@ -103,7 +103,7 @@ Read on 2026-12-14, in the pull request at `d0b9ebc`, whose base is
 | L3 | The battery, the release and the guide's pictures take the third language | M |
 | L4 | The image's boot menu, its installation and the trial image in French | M |
 | L5 | The computer's keyboard, any of them | M |
-| L6 | The website in French, merged after the release | S |
+| L6 | The website in French, the translator's words | S |
 | L7 | The documents, D132 and D133, and closing | M |
 
 L2 is done before the others: what it finds decides whether French is
@@ -306,11 +306,9 @@ of the list and of the child's page looked at in the three languages.
 
 `site/fr.toml`, with the keys of `site/en.toml`, which
 `tests/project/site.py` holds them to. Its words are the translator's,
-and came as pull request 5. Nothing is built for it in this plan: the
-owner merges it after the release, when `docs/images/fr/` is on `main`,
-since `ci/build-site.py` refuses a language without its pictures; until
-then the site stays in two languages, which `ci/build-site.py` does by
-itself.
+merged from pull request 5 once the release had put `docs/images/fr/` on
+`main`, since `ci/build-site.py` refuses a language without its pictures.
+The site is in the three languages, the French page at `/fr/`.
 
 ### L7 — The documents, D132 and D133, and closing
 
