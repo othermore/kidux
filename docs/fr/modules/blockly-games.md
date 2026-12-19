@@ -1,15 +1,15 @@
-# Blockly Games
+# Jeux Blockly
 
 *[English version](../../en/modules/blockly-games.md) · [Versión en español](../../es/modules/blockly-games.md)* · [Retour au guide d'utilisation](../user-guide.md#9-modules-dapprentissage) · De la famille Kidux : [Kydux, apprendre Python avec la magie](https://kydux.kidux.org)
 
-**Blockly Games** est une série d'énigmes éducatives interactives développées par Google pour faire découvrir les bases de l'informatique et la pensée algorithmique avec des blocs de programmation visuels, en progressant en douceur.
+**Jeux Blockly** est une série d'énigmes éducatives interactives développées par Google pour faire découvrir les bases de l'informatique et la pensée algorithmique avec des blocs de programmation visuels, en progressant en douceur.
 
 | | |
 |---|---|
 | **Âge recommandé** | Enfants de 6 à 12 ans qui savent un peu lire |
 | **Recommandé avant** | ScratchJr |
 | **Connexion à Internet** | Non nécessaire (fonctionne entièrement hors ligne, sur l'ordinateur) |
-| **Logiciel utilisé** | [Blockly Games](https://blockly.games/), développé par Google sous licence Apache-2.0, empaqueté pour fonctionner hors ligne dans Kidux |
+| **Logiciel utilisé** | [Jeux Blockly](https://blockly.games/), développé par Google sous licence Apache-2.0, empaqueté pour fonctionner hors ligne dans Kidux |
 
 ## Ce que c'est et comment ça marche
 
@@ -17,7 +17,7 @@ Chaque jeu est organisé en dix niveaux progressifs. Dans les premiers niveaux, 
 
 L'enfant fait glisser et emboîte des blocs dans l'espace de travail, puis clique sur le bouton pour lancer le programme et vérifier si son personnage suit la bonne suite d'instructions jusqu'à l'objectif. Si la solution est incomplète ou rencontre un obstacle, des indices visuels aident l'enfant à trouver l'erreur et à essayer d'autres idées, sans pénalité. Toutes les consignes, étiquettes et dialogues s'affichent dans la langue choisie pour l'enfant.
 
-![Blockly Games](../../images/fr/module-blockly-games.png)
+![Jeux Blockly](../../images/fr/module-blockly-games.png)
 
 ## Les activités
 

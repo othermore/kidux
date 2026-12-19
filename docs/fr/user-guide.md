@@ -1172,9 +1172,9 @@ Supprimer le module les y laisse.
 
 Pour en savoir plus : [la page de ScratchJr](modules/scratchjr.md).
 
-### Blockly Games
+### Jeux Blockly
 
-**Blockly Games**, ce sont des énigmes qui apprennent les idées de la
+**Jeux Blockly**, ce sont des énigmes qui apprennent les idées de la
 programmation avec des blocs, un cran plus difficile à chaque fois :
 guider un personnage dans un labyrinthe, faire voler un oiseau, dessiner
 avec une tortue, faire un film et faire de la musique. Elles sont destinées
@@ -1183,9 +1183,9 @@ de l'enfant, et fonctionnent sans Internet. Les jeux se souviennent de
 l'endroit où l'enfant en est arrivé, et supprimer le module le conserve
 pour son retour.
 
-![Blockly Games](../images/fr/module-blockly-games.png)
+![Jeux Blockly](../images/fr/module-blockly-games.png)
 
-Pour en savoir plus : [la page de Blockly Games](modules/blockly-games.md).
+Pour en savoir plus : [la page des Jeux Blockly](modules/blockly-games.md).
 
 ### Scratch
 

@@ -17,7 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Blockly Games"
-msgstr "Blockly Games"
+msgstr "Jeux Blockly"
 
 msgid ""
 "Educational programming puzzles, from a maze to drawing, animation and "
