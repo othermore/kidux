@@ -12,6 +12,7 @@ anything.
 """
 
 from kidux import idle as kidux_idle
+from kidux import keyboards
 from kidux import vocabulary
 
 from .daemon import DaemonError, DaemonUnavailableError, NoTimeLeft
@@ -201,9 +202,10 @@ class SignIn:
             # Still left alone, the computer sleeps, as the adult chose (D119).
             "KIDUX_IDLE_SLEEP_SECONDS": str(kidux_idle.sleep_seconds(self._config)),
         }
+        # The child's own keyboard, or the computer's when he has none (D133).
         keyboard = self._child.get("keyboard") or self._config.get("default_keyboard")
         if keyboard:
-            environment["XKB_DEFAULT_LAYOUT"] = keyboard
+            environment.update(keyboards.environment(keyboard))
         if self._child.get("windows"):
             # The launcher opens this child's modules in windows (D46).
             environment["KIDUX_WINDOWS"] = "1"

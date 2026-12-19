@@ -22,7 +22,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
-from kidux import avatars, i18n, paths, scroll, vocabulary  # noqa: E402
+from kidux import avatars, i18n, keyboards, paths, scroll, vocabulary  # noqa: E402
 from kidux import drives as kidux_drives  # noqa: E402
 from kidux import screen as kidux_screen  # noqa: E402
 from kidux.corner import CSS as CORNER_CSS, Corner  # noqa: E402
@@ -31,6 +31,7 @@ from . import words  # noqa: E402
 from .flow import FINAL, GRANT_CHOICES, Screen  # noqa: E402
 from .screen import only_progress_differs  # noqa: E402
 from . import laptop  # noqa: E402
+from .keymap import Keymap  # noqa: E402
 from .panel import (  # noqa: E402
     IDLE_LOCK_MINUTES, IDLE_LOCK_RANGE, IDLE_SLEEP_MINUTES, IDLE_SLEEP_RANGE, MODES,
     SCREEN_OFF_MINUTES, SCREEN_OFF_RANGE, parse_access, size_label,
@@ -73,6 +74,8 @@ FOCUS_MARGIN = 24
 #: kept is taken as it is (keep_place), in milliseconds.
 SETTLE_MS = 200
 AVATAR_SIZE_SMALL = 96
+#: How tall the list of keyboards stands on its page; it scrolls in there.
+KEYBOARD_LIST_HEIGHT = 420
 #: How tall the Files page's drives may stand before they scroll: three
 #: rows, so that the page fits 1280x800 with any number plugged in.
 DRIVE_ROWS_HEIGHT = 210
@@ -1274,7 +1277,23 @@ class View:
         language = self._dropdown([label for _, label in locales],
                                   [code for code, _ in locales].index(value("language"))
                                   if value("language") in [code for code, _ in locales] else 0)
-        self._field(grid, words.LANGUAGE, language, errors.get("language"))
+        # The language and the keyboard on one row, as on the System page:
+        # the computer's keyboard, his own if he was given one, and the list
+        # to give him another (D133).
+        own = value("keyboard") or ""
+        keyboard_codes = ["", *([own] if own else [])]
+        keyboard = self._dropdown(
+            [self._(words.COMPUTERS_KEYBOARD),
+             *([(data.get("keyboard_labels") or {}).get(own, own)] if own else []),
+             self._(words.ANOTHER_KEYBOARD)],
+            keyboard_codes.index(own))
+        language_keyboard = Gtk.Box(spacing=12)
+        language_keyboard.append(language)
+        language_keyboard.append(Gtk.Label(label=self._(words.KEYBOARD),
+                                           css_classes=["kidux-field-label"]))
+        language_keyboard.append(keyboard)
+        self._field(grid, words.LANGUAGE, language_keyboard,
+                    errors.get("language") or errors.get("keyboard"))
 
         # The password and the same again on one row, under the one label,
         # the second said by its placeholder.
@@ -1306,10 +1325,13 @@ class View:
         def fields() -> dict:
             chosen_picture = picture.get_selected()
             chosen_language = language.get_selected()
+            chosen_keyboard = keyboard.get_selected()
             return {
                 "display_name": name.get_text(),
                 "avatar": pictures[chosen_picture] if 0 <= chosen_picture < len(pictures) else "",
                 "language": locales[chosen_language][0] if 0 <= chosen_language < len(locales) else "",
+                "keyboard": keyboard_codes[chosen_keyboard]
+                if 0 <= chosen_keyboard < len(keyboard_codes) else own,
                 "password": password.get_text(),
                 "again": again.get_text(),
                 "access": read_access(),
@@ -1318,6 +1340,12 @@ class View:
 
         def go(*_args):
             self.run(go_method, fields())
+
+        def keyboard_changed(*_args):
+            if keyboard.get_selected() == len(keyboard_codes):
+                self.run("another_keyboard", fields())
+
+        keyboard.connect("notify::selected", keyboard_changed)
 
         # Enter moves on through what a new child needs, and saves at the end;
         # for a child who exists, Enter in their name saves straight away.
@@ -1353,11 +1381,125 @@ class View:
 
     def _draw_wiz_keyboard(self, screen, page, middle, bottom):
         middle.append(self._heading(words.WHICH_KEYBOARD))
-        middle.append(self._choices(
-            [(layout, self._(label)) for layout, label in screen.data["keyboards"]],
-            "choose_keyboard"))
+        middle.append(self._choices(screen.data["keyboards"], "choose_keyboard"))
+        middle.append(self._row(self._button(words.ANOTHER_KEYBOARD,
+                                             self._ask("another_keyboard"), quiet=True)))
         self._back(bottom)
         self._power_row(bottom, adult=False)
+
+    def _draw_wiz_keyboards(self, screen, page, middle, bottom):
+        middle.append(self._heading(words.WHICH_KEYBOARD))
+        middle.append(self._keyboard_list(screen.data["keyboards"], "choose_layout"))
+        self._back(bottom)
+        self._power_row(bottom, adult=False)
+
+    def _draw_wiz_variants(self, screen, page, middle, bottom):
+        pairs = screen.data["keyboards"]
+        middle.append(self._heading_as_is(pairs[0][1]))
+        middle.append(self._keyboard_list(pairs, "choose_variant"))
+        self._back(bottom)
+        self._power_row(bottom, adult=False)
+
+    def _draw_wiz_keyboard_try(self, screen, page, middle, bottom):
+        """The keyboard chosen, to try on a line before it is kept; the
+        adult password, typed next, is typed on it."""
+        data = screen.data
+        middle.append(self._heading_as_is(data["label"]))
+        line = self._try_line(data["keyboard"], screen.language)
+        middle.append(line)
+        keep = self._button(vocabulary.CONTINUE,
+                            self._ask("keep_keyboard", data["keyboard"]), suggested=True)
+        line.connect("activate", lambda *_a: self.run("keep_keyboard", data["keyboard"]))
+        middle.append(self._row(keep))
+        self._focus = line
+        self._back(bottom)
+        self._power_row(bottom, adult=False)
+
+    # --- choosing a keyboard (D133) --------------------------------------------
+
+    def _heading_as_is(self, text: str) -> Gtk.Label:
+        """A heading that is a name, not a message: a keyboard's."""
+        heading = Gtk.Label(label=text, wrap=True, justify=Gtk.Justification.CENTER)
+        heading.add_css_class("kidux-title")
+        heading.set_max_width_chars(36)
+        return heading
+
+    def _keyboard_list(self, pairs, method: str) -> Gtk.Widget:
+        """A long list of keyboards, one a row, in a room of its own that
+        scrolls: the arrows move along it, Enter or a tap chooses, and a name
+        typed goes to the first that begins with it."""
+        rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE,
+                           activate_on_single_click=True)
+        rows.add_css_class("kidux-keyboards")
+        found = []
+        for code, label in pairs:
+            row = Gtk.ListBoxRow()
+            row.set_child(Gtk.Label(label=label, xalign=0.0, margin_start=12, margin_end=12,
+                                    margin_top=6, margin_bottom=6))
+            rows.append(row)
+            found.append((row, code, keyboards.sort_key(label)))
+        codes = {row: code for row, code, _ in found}
+        rows.connect("row-activated", lambda _rows, row: self.run(method, codes[row]))
+        typed = {"text": "", "at": 0.0}
+
+        def key_pressed(_controller, keyval, _keycode, state):
+            character = chr(Gdk.keyval_to_unicode(keyval) or 0)
+            if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK):
+                return False
+            now = GLib.get_monotonic_time() / 1e6
+            recent = now - typed["at"] < 1.0
+            # A space goes on with a name being typed; alone, it chooses.
+            if not character.isprintable() or (character == " " and not recent):
+                return False
+            typed["text"] = (typed["text"] if recent else "") + character
+            typed["at"] = now
+            wanted = keyboards.sort_key(typed["text"])
+            row = next((row for row, _, key in found if key.startswith(wanted)), None)
+            if row is not None:
+                row.grab_focus()
+            return True
+
+        controller = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        controller.connect("key-pressed", key_pressed)
+        rows.add_controller(controller)
+        room = scroll.scroller(rows, horizontal=False, expand=False)
+        room.set_propagate_natural_height(True)
+        room.set_max_content_height(KEYBOARD_LIST_HEIGHT)
+        room.set_size_request(560, -1)
+        room.set_halign(Gtk.Align.CENTER)
+        if found:
+            self._focus = found[0][0]
+        return room
+
+    def _typed_on(self, entry: Gtk.Editable, keymap: Keymap) -> None:
+        """`entry` typed on `keymap`'s keyboard, not on the screen's: each
+        key gives what the chosen keyboard gives in its place."""
+        if not keymap.ready:
+            return
+        controller = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+
+        def pressed(_controller, _keyval, keycode, _state):
+            text = keymap.press(keycode)
+            if text is None:
+                return False
+            if text:
+                entry.delete_selection()
+                entry.set_position(entry.insert_text(text, entry.get_position()))
+            return True
+
+        controller.connect("key-pressed", pressed)
+        controller.connect("key-released",
+                           lambda _controller, _keyval, keycode, _state: keymap.release(keycode))
+        entry.add_controller(controller)
+        # The keyboard's state lives as long as the line does.
+        entry.kidux_keymap = keymap
+
+    def _try_line(self, keyboard: str, language: str) -> Gtk.Entry:
+        line = self._entry(placeholder=words.TRY_KEYBOARD)
+        line.set_size_request(520, -1)
+        line.set_halign(Gtk.Align.CENTER)
+        self._typed_on(line, Keymap(keyboard, language))
+        return line
 
     def _draw_wiz_password(self, screen, page, middle, bottom):
         middle.append(self._heading(words.CHOOSE_ADULT_PASSWORD))
@@ -1922,6 +2064,50 @@ class View:
             act(words.LOOK_FOR_UPDATES, "look_for_updates")
         return row
 
+    def _keyboard_page(self, page, bottom, tab: str) -> None:
+        """A page of choosing a keyboard: the panel's tabs, Back to the page
+        it was opened from, and *Close* in the other corner."""
+        self._adult(page)
+        self._tab_bar(page, bottom, tab)
+        self._back(bottom)
+        bottom.set_end_widget(self._button(words.CLOSE, self._ask("close"), quiet=True))
+
+    def _draw_panel_keyboards(self, screen, page, middle, bottom):
+        self._keyboard_page(page, bottom, "children" if screen.data.get("child") else "system")
+        middle.append(self._title(words.KEYBOARD))
+        middle.append(self._keyboard_list(screen.data["keyboards"], "choose_layout"))
+
+    def _draw_panel_variants(self, screen, page, middle, bottom):
+        pairs = screen.data["keyboards"]
+        self._keyboard_page(page, bottom, "children" if screen.data.get("child") else "system")
+        middle.append(self._heading_as_is(pairs[0][1]))
+        middle.append(self._keyboard_list(pairs, "choose_variant"))
+
+    def _draw_panel_keyboard_try(self, screen, page, middle, bottom):
+        """Another keyboard for the computer, tried on a line, and kept once
+        the adult password was typed on it: the password the sign-in screen
+        will ask on it."""
+        data = screen.data
+        self._keyboard_page(page, bottom, "system")
+        middle.append(self._heading_as_is(data["label"]))
+        middle.append(self._text(words.KEEP_KEYBOARD_EXPLAINED))
+        line = self._try_line(data["keyboard"], screen.language)
+        middle.append(line)
+        password = self._secret(vocabulary.ADULT_PASSWORD)
+        password.set_size_request(520, -1)
+        password.set_halign(Gtk.Align.CENTER)
+        self._typed_on(password, Keymap(data["keyboard"], screen.language))
+        middle.append(password)
+
+        def keep(*_args):
+            self.run("keep_keyboard", data["keyboard"], password.get_text())
+
+        line.connect("activate", lambda *_a: password.grab_focus())
+        password.connect("activate", keep)
+        middle.append(self._row(self._button(words.SAVE, keep, suggested=True,
+                                             text=self._(words.SAVE))))
+        self._focus = line
+
     def _draw_panel_system(self, screen, page, middle, bottom):
         self._adult(page)
         self._tab_bar(page, bottom, "system")
@@ -1983,9 +2169,12 @@ class View:
         codes = [code for code, _ in locales]
         language = self._dropdown([label for _, label in locales],
                                   codes.index(data["language"]) if data.get("language") in codes else 0)
+        # The language's keyboards, the computer's if it is another, and the
+        # list of every one; a keyboard chosen is tried before it is kept.
         keyboards = data.get("keyboards") or []
         layouts = [layout for layout, _ in keyboards]
-        keyboard = self._dropdown([self._(label) for _, label in keyboards],
+        keyboard = self._dropdown([label for _, label in keyboards]
+                                  + [self._(words.ANOTHER_KEYBOARD)],
                                   layouts.index(data["keyboard"]) if data.get("keyboard") in layouts else 0)
         # The language and the keyboard on one row, so that the page, with
         # the row for a computer left alone, fits 1280x800 whole.
@@ -1999,12 +2188,14 @@ class View:
         def language_changed(*_args):
             chosen = language.get_selected()
             if 0 <= chosen < len(codes) and codes[chosen] != data.get("language"):
-                self.run("set_language_keyboard", codes[chosen], "")
+                self.run("set_language", codes[chosen])
 
         def keyboard_changed(*_args):
             chosen = keyboard.get_selected()
-            if 0 <= chosen < len(layouts) and layouts[chosen] != data.get("keyboard"):
-                self.run("set_language_keyboard", data.get("language"), layouts[chosen])
+            if chosen == len(layouts):
+                self.run("another_keyboard")
+            elif 0 <= chosen < len(layouts) and layouts[chosen] != data.get("keyboard"):
+                self.run("try_keyboard", layouts[chosen])
 
         language.connect("notify::selected", language_changed)
         keyboard.connect("notify::selected", keyboard_changed)

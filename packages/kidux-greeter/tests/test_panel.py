@@ -7,6 +7,8 @@ are kept, a lost token closing the panel, and no screen without a way
 forward.
 """
 
+from pathlib import Path
+
 import pytest
 
 from kidux import vocabulary
@@ -18,6 +20,16 @@ from kidux_greeter.panel import (PANEL_ACTIONS, WIZARD_ACTIONS, access_of, parse
                                  username_for)
 
 from test_flow import ADULT, FakeDaemon, FakeGreetd
+
+#: A few of xkeyboard-config's keyboards, as its list has them.
+RULES = Path(__file__).parent / "evdev.xml"
+
+
+@pytest.fixture(autouse=True)
+def few_keyboards(monkeypatch):
+    from kidux_greeter import panel as panel_module
+
+    monkeypatch.setattr(panel_module._KeyboardChoice, "_rules", RULES)
 
 
 class ManagedDaemon(FakeDaemon):
@@ -360,12 +372,17 @@ def test_choosing_a_language_speaks_it_and_offers_its_keyboards(fresh):
     assert [layout for layout, _ in screen.data["keyboards"]] == ["es", "latam"]
 
 
-def test_the_keyboard_is_saved_then_the_screen_restarts_to_apply_it(fresh):
+def test_the_keyboard_is_tried_then_saved_then_the_screen_restarts_to_apply_it(fresh):
     signin = SignIn(fresh, FakeGreetd())
     signin.start()
     signin.wizard.choose_language("es_ES.UTF-8")
 
     screen = signin.wizard.choose_keyboard("es")
+    assert (screen.name, screen.data["keyboard"]) == ("wiz_keyboard_try", "es")
+    assert not [c for c in fresh.calls if c[0] == "set_config"]
+    assert signin.wizard.back("wiz_keyboard_try").name == "wiz_keyboard"
+
+    screen = signin.wizard.keep_keyboard("es")
 
     assert screen.name == "restarting"
     assert signin.exit_requested
@@ -423,7 +440,8 @@ def test_the_whole_wizard_ends_with_a_child_on_the_sign_in_screen(fresh):
                                "again": "lucia-pw", "access": "daily:90"})
 
     assert screen.name == "wiz_done"
-    assert ("create_child", "lucia", "Lucía", "en_US.UTF-8", "us", "fox") in fresh.calls
+    # None of her own: she types on the computer's (D133).
+    assert ("create_child", "lucia", "Lucía", "en_US.UTF-8", "", "fox") in fresh.calls
     assert ("set_policy", "lucia", "daily", 90, "1111111") in fresh.calls
     assert ("set_config", {"setup_complete": True}) in fresh.calls
     assert ("lock_panel", "token") in fresh.calls
@@ -525,7 +543,9 @@ def test_every_changed_field_is_saved_through_its_own_call(panel, daemon):
 
     assert ("set_profile", "ana", {"display_name": "Anita"}) in daemon.calls
     assert ("set_profile", "ana", {"avatar": "whale"}) in daemon.calls
-    assert ("set_profile", "ana", {"language": "en_US.UTF-8", "keyboard": "us"}) in daemon.calls
+    # Her language changes no keyboard (D133).
+    assert ("set_profile", "ana", {"language": "en_US.UTF-8"}) in daemon.calls
+    assert not [c for c in daemon.calls if c[0] == "set_profile" and "keyboard" in c[2]]
     assert ("set_child_password", "ana") in daemon.calls
     assert ("set_policy", "ana", "manual", 60, "1111111") in daemon.calls
     assert (screen.name, screen.notice) == ("panel_children", words.SAVED)
@@ -648,7 +668,7 @@ def test_adding_a_child_from_the_same_form(panel, daemon):
     screen = panel.add_child({"display_name": "Zoe", "avatar": "whale", "password": "z",
                               "again": "z", "access": "unlimited:0"})
 
-    assert ("create_child", "zoe", "Zoe", "en_US.UTF-8", "us", "whale") in daemon.calls
+    assert ("create_child", "zoe", "Zoe", "en_US.UTF-8", "", "whale") in daemon.calls
     assert ("set_policy", "zoe", "unlimited", 60, "1111111") in daemon.calls
     assert (screen.notice, screen.data["selected"]) == (words.CHILD_ADDED, "zoe")
 
@@ -723,7 +743,7 @@ def test_the_modules_page_has_a_switch_per_module_and_child(panel, daemon, insta
 
 
 def test_the_modules_are_named_in_the_machines_language(panel, daemon, installed):
-    panel.set_language_keyboard("es_ES.UTF-8", "es")
+    panel.set_language("es_ES.UTF-8")
 
     hello = panel.tab("modules").data["modules"][0]
 
@@ -782,7 +802,7 @@ def test_who_a_module_is_for_and_what_to_do_first_by_name(panel, daemon, install
         'id = "paint"\nname = "Paint"\nmin_age = 6\nmax_age = 12\n'
         'recommended_before = ["hello", "gcompris"]\nlaunch = { exec = "/usr/bin/paint" }\n')
     daemon.offered = [{**GCOMPRIS, "min_age": 2, "max_age": 0, "before": ["hello", "gone"]}]
-    panel.set_language_keyboard("es_ES.UTF-8", "es")
+    panel.set_language("es_ES.UTF-8")
 
     screen = panel.tab("modules")
 
@@ -1018,13 +1038,21 @@ def test_changing_the_adult_password_on_the_system_page(panel, daemon):
 
 
 def test_the_machines_language_keyboard_and_scale(panel, daemon):
-    screen = panel.set_language_keyboard("es_ES.UTF-8", "")
-    assert ("set_config", {"default_language": "es_ES.UTF-8", "default_keyboard": "es"}) in daemon.calls
+    # The language changes no keyboard: the computer keeps the one it has,
+    # offered after the language's own (D133).
+    screen = panel.set_language("es_ES.UTF-8")
+    assert ("set_config", {"default_language": "es_ES.UTF-8"}) in daemon.calls
     assert (screen.name, screen.language) == ("panel_system", "es_ES.UTF-8")
-    assert [layout for layout, _ in screen.data["keyboards"]] == ["es", "latam"]
+    assert [layout for layout, _ in screen.data["keyboards"]] == ["es", "latam", "us"]
+    assert screen.data["keyboard"] == "us"
 
-    screen = panel.set_language_keyboard("es_ES.UTF-8", "latam")
-    assert ("set_config", {"default_language": "es_ES.UTF-8", "default_keyboard": "latam"}) in daemon.calls
+    screen = panel.try_keyboard("latam")
+    assert (screen.name, screen.data["keyboard"]) == ("panel_keyboard_try", "latam")
+    assert panel.keep_keyboard("latam", "wrong").notice == vocabulary.WRONG_PASSWORD
+    assert not [c for c in daemon.calls if c[0] == "set_config" and "default_keyboard" in c[1]]
+    screen = panel.keep_keyboard("latam", ADULT)
+    assert ("set_config", {"default_keyboard": "latam"}) in daemon.calls
+    assert (screen.name, screen.data["keyboard"]) == ("panel_system", "latam")
 
     screen = panel.set_scale(2.0)
     assert ("set_config", {"display_scale": 2.0}) in daemon.calls
@@ -1152,7 +1180,8 @@ def test_every_wizard_screen_has_a_way_forward(fresh):
     screens = [signin.start()]
     w = signin.wizard
     screens += [w.choose_language("es_ES.UTF-8"), w.back("wiz_keyboard"),
-                w.choose_language("en_US.UTF-8"), w.choose_keyboard("us")]
+                w.choose_language("en_US.UTF-8"), w.another_keyboard(), w.choose_layout("ch"),
+                w.choose_keyboard("us"), w.keep_keyboard("us")]
     fresh.settings["language_chosen"] = True
     screens += [signin.start()]
     w = signin.wizard
@@ -1162,8 +1191,7 @@ def test_every_wizard_screen_has_a_way_forward(fresh):
                 w.add_child({"display_name": "Ana", "password": "x", "again": "x"})]
     for screen in screens:
         check(screen, WIZARD_ACTIONS)
-    assert {"wiz_language", "wiz_keyboard", "restarting", "wiz_password", "wiz_statistics",
-            "wiz_child", "wiz_done"} <= set(names(screens))
+    assert set(WIZARD_ACTIONS) - {"wiz_unlock"} <= set(names(screens))
 
 
 def test_every_panel_screen_has_a_way_forward(panel, daemon, with_settings):
@@ -1174,7 +1202,8 @@ def test_every_panel_screen_has_a_way_forward(panel, daemon, with_settings):
                panel.ask_remove_module("hello"), panel.install_module("gcompris"),
                panel.poll_modules(), panel.remove_module("hello"), panel.look_for_modules(),
                panel.tab("files"), panel.open_files(),
-               panel.tab("system"), panel.show_recovery(),
+               panel.tab("system"), panel.show_recovery(), panel.another_keyboard(),
+               panel.choose_layout("ch"), panel.try_keyboard("gb"),
                panel.look_for_updates(), panel.restart_now(), panel.advanced(), panel.power(),
                panel.tab("network"), panel.ask_wifi_password("Neighbours"),
                panel.ask_forget_wifi("Home")]

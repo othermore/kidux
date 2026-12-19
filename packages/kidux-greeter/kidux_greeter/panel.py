@@ -21,9 +21,10 @@ import os
 import pwd
 import re
 import unicodedata
+from pathlib import Path
 
 from kidux import screen as kidux_screen
-from kidux import avatars, drives, paths, vocabulary
+from kidux import avatars, drives, i18n, keyboards, paths, vocabulary
 from kidux import modules as kidux_modules
 
 from . import words
@@ -41,8 +42,9 @@ from .screen import GRANT_CHOICES, Screen
 #: of them finds it. Never translated.
 LANGUAGE_NAMES = {"es": "Español", "en": "English", "fr": "Français"}
 
-#: The layouts offered for each language, first the most likely, by the name
-#: an adult knows them by. The daemon accepts any layout name.
+#: The keyboards offered first for each language, first the most likely, by
+#: the name an adult knows them by. Any other is chosen from
+#: xkeyboard-config's list, by its name there (D133).
 KEYBOARDS = {
     "es": (("es", words.KEYBOARD_ES), ("latam", words.KEYBOARD_LATAM)),
     "en": (("us", words.KEYBOARD_US), ("gb", words.KEYBOARD_GB)),
@@ -143,6 +145,16 @@ def keyboards_for(locale: str) -> tuple:
     return KEYBOARDS.get(locale.split("_")[0], (("us", words.KEYBOARD_US),))
 
 
+def keyboard_label(keyboard: str, language: str, rules: Path = keyboards.RULES) -> str:
+    """A keyboard's name in `language`: the one an adult knows it by, for a
+    language's own keyboards, and xkeyboard-config's for any other."""
+    for offered in KEYBOARDS.values():
+        for code, message in offered:
+            if code == keyboard:
+                return i18n.translations(language).gettext(message)
+    return keyboards.name(keyboard, keyboards.names(language), rules)
+
+
 def languages() -> list[tuple[str, str]]:
     return [(locale, language_name(locale)) for locale in shipped_languages()]
 
@@ -220,6 +232,76 @@ def _without_passwords(fields: dict) -> dict:
     return {k: v for k, v in fields.items() if k not in ("password", "again")}
 
 
+class _KeyboardChoice:
+    """A keyboard chosen from xkeyboard-config's list (D133): the
+    computer's, from the first start's keyboard page and the System page,
+    or a child's own, from his form. *Another keyboard…* opens the list of
+    every layout, the language's own first and the others in the order of
+    their names; a layout with variants then offers them, the plain one
+    first.
+
+    The class using it provides `_screen`, `_language`, `_prefix`, the first
+    word of its screens' names, `_child_keyboard(draft)`, the child's form
+    again with what was chosen, `_computer_keyboard(keyboard)`, the page to
+    try the computer's on, and `_computer_keyboards()`, the page the list
+    was opened from for the computer's.
+    """
+
+    _rules = keyboards.RULES
+    #: The child's form, without its passwords, while a keyboard is chosen
+    #: for him; None while the computer's is.
+    _keyboard_draft: dict | None = None
+
+    def _labelled(self, codes) -> list[tuple[str, str]]:
+        return [(code, keyboard_label(code, self._language, self._rules)) for code in codes]
+
+    def another_keyboard(self, draft: dict | None = None) -> Screen:
+        """The list of every layout; `draft` is the child's form it was
+        opened from, None for the computer's keyboard."""
+        if draft is not None:
+            self._keyboard_draft = _without_passwords(draft)
+        listed = keyboards.layouts(self._rules)
+        own = [code for code, _ in keyboards_for(self._language) if code in listed]
+        others = sorted(self._labelled(code for code in listed if code not in own),
+                        key=lambda pair: keyboards.sort_key(pair[1]))
+        return self._screen(f"{self._prefix}_keyboards", keyboards=self._labelled(own) + others,
+                            child=self._keyboard_draft is not None)
+
+    def choose_layout(self, layout: str) -> Screen:
+        """A layout from the list: its variants, if it has any."""
+        found = keyboards.variants(layout, self._rules)
+        if len(found) > 1:
+            return self._screen(f"{self._prefix}_variants", layout=layout,
+                                keyboards=self._labelled(found),
+                                child=self._keyboard_draft is not None)
+        if found:
+            return self._keyboard_chosen(layout)
+        return self.another_keyboard()
+
+    def choose_variant(self, keyboard: str) -> Screen:
+        if not keyboards.known(keyboard, self._rules):
+            return self.another_keyboard()
+        return self._keyboard_chosen(keyboard)
+
+    def _keyboard_chosen(self, keyboard: str) -> Screen:
+        if self._keyboard_draft is not None:
+            draft, self._keyboard_draft = self._keyboard_draft, None
+            return self._child_keyboard({**draft, "keyboard": keyboard})
+        return self._computer_keyboard(keyboard)
+
+    def _keyboard_back(self, screen: str) -> Screen | None:
+        """Back from the list, to the page it was opened from, or from the
+        variants, to the list; None from any other screen."""
+        if screen == f"{self._prefix}_variants":
+            return self.another_keyboard()
+        if screen == f"{self._prefix}_keyboards":
+            if self._keyboard_draft is not None:
+                draft, self._keyboard_draft = self._keyboard_draft, None
+                return self._child_keyboard(draft)
+            return self._computer_keyboards()
+        return None
+
+
 class _NewChild:
     """Creating a child from the form: shared by the wizard and the panel.
 
@@ -227,15 +309,20 @@ class _NewChild:
     `_keyboard`, the machine's.
     """
 
-    def _form_data(self, *, errors=None, draft=None) -> dict:
+    def _form_data(self, *, errors=None, draft=None, keyboard: str = "") -> dict:
+        """The child's form; `keyboard`, the child's own as he has it."""
+        draft = dict(draft or {})
+        own = [code for code in (draft.get("keyboard"), keyboard) if code]
         return {
             "avatars": avatars.available(),
             "languages": languages(),
             "modes": MODES,
             "errors": dict(errors or {}),
-            "draft": dict(draft or {}),
+            "draft": draft,
             "defaults": {"language": self._language, "access": NEW_ACCESS,
-                         "avatar": (avatars.available() or [""])[0]},
+                         "avatar": (avatars.available() or [""])[0], "keyboard": ""},
+            # The names of the keyboards the form may show as the child's own.
+            "keyboard_labels": dict(self._labelled(dict.fromkeys(own))),
         }
 
     def _create(self, fields: dict) -> tuple[str | None, dict]:
@@ -257,7 +344,8 @@ class _NewChild:
         available = avatars.available()
         avatar = fields.get("avatar") or (available[0] if available else "")
         language = fields.get("language") or self._language
-        keyboard = self._keyboard if language == self._language else keyboards_for(language)[0][0]
+        # None of his own unless the adult gave him one (D133).
+        keyboard = fields.get("keyboard") or ""
         mode, minutes, days = parse_access(fields.get("access"))
         username = username_for(name)
         try:
@@ -277,7 +365,7 @@ class _NewChild:
         return username, {}
 
 
-class Wizard(_NewChild):
+class Wizard(_KeyboardChoice, _NewChild):
     """The first start of a machine (panel.md section 2)."""
 
     def __init__(self, daemon, *, on_done) -> None:
@@ -289,6 +377,8 @@ class Wizard(_NewChild):
         #: Set when the screen must restart for a new keyboard layout to
         #: apply: cage takes the layout when it starts, and at no other time.
         self.exit_requested = False
+
+    _prefix = "wiz"
 
     def _screen(self, name: str, notice: str | None = None, **data) -> Screen:
         return Screen(name, self._language, data, notice, owner="wizard")
@@ -305,16 +395,34 @@ class Wizard(_NewChild):
 
     def choose_language(self, locale: str) -> Screen:
         self._language = locale
-        return self._screen("wiz_keyboard", keyboards=keyboards_for(locale))
+        return self._computer_keyboards()
 
-    def choose_keyboard(self, layout: str) -> Screen:
+    def _computer_keyboards(self) -> Screen:
+        return self._screen("wiz_keyboard", keyboards=self._labelled(
+            code for code, _ in keyboards_for(self._language)))
+
+    def choose_keyboard(self, keyboard: str) -> Screen:
+        """One of the language's keyboards, to try before it is kept."""
+        if not keyboards.known(keyboard, self._rules):
+            return self._computer_keyboards()
+        return self._computer_keyboard(keyboard)
+
+    def _computer_keyboard(self, keyboard: str, notice: str | None = None) -> Screen:
+        return self._screen("wiz_keyboard_try", notice, keyboard=keyboard,
+                            label=keyboard_label(keyboard, self._language, self._rules))
+
+    def _child_keyboard(self, draft: dict) -> Screen:
+        return self._child_form(draft=draft)
+
+    def keep_keyboard(self, keyboard: str) -> Screen:
+        """The keyboard tried, the computer's from now on: the screen starts
+        again on it, and the adult password, typed next, is typed on it."""
         try:
             self._daemon.set_config("", {"default_language": self._language,
-                                         "default_keyboard": layout})
+                                         "default_keyboard": keyboard})
         except (DaemonUnavailableError, DaemonError):
-            return self._screen("wiz_keyboard", notice=words.SOMETHING_WENT_WRONG,
-                                keyboards=keyboards_for(self._language))
-        self._keyboard = layout
+            return self._computer_keyboard(keyboard, words.SOMETHING_WENT_WRONG)
+        self._keyboard = keyboard
         self.exit_requested = True
         return self._screen("restarting")
 
@@ -366,8 +474,14 @@ class Wizard(_NewChild):
         return self._screen("wiz_done")
 
     def back(self, screen: str = "") -> Screen:
-        """Back from the keyboard to the languages; the first child has no step
-        before it once the password is set."""
+        """Back from the keyboard to the languages, and from the list, its
+        variants and the try to the keyboard page; the first child has no
+        step before it once the password is set."""
+        found = self._keyboard_back(screen)
+        if found is not None:
+            return found
+        if screen == "wiz_keyboard_try":
+            return self._computer_keyboards()
         if screen == "wiz_child":
             return self._child_form()
         return self.start({"default_language": self._language,
@@ -377,7 +491,7 @@ class Wizard(_NewChild):
         return self._on_done()
 
 
-class Panel(_NewChild):
+class Panel(_KeyboardChoice, _NewChild):
     """The adult panel (panel.md section 3). Open while it holds a token."""
 
     def __init__(self, daemon, token: str, config: dict, *, on_close, lock_mode: bool) -> None:
@@ -425,6 +539,8 @@ class Panel(_NewChild):
         #: the panel restarts the screen, so that the adult sees it applied.
         self._restart_on_close = False
 
+    _prefix = "panel"
+
     def _screen(self, name: str, notice: str | None = None, **data) -> Screen:
         # Every page says how long the panel may be left alone: the minutes
         # a child's session may be, which the adult sets (D67).
@@ -455,10 +571,11 @@ class Panel(_NewChild):
             self._selected = names[0] if names else None
         elif self._selected is not None and self._selected not in names:
             self._selected = names[0] if names else None
+        child = next((c for c in kids if c["username"] == self._selected), {})
         data = {"children": kids, "selected": self._selected, "grant": GRANT_CHOICES,
-                **self._form_data(errors=errors, draft=draft)}
+                **self._form_data(errors=errors, draft=draft,
+                                  keyboard=child.get("keyboard") or "")}
         if self._selected is not None:
-            child = next(c for c in kids if c["username"] == self._selected)
             policy = self._daemon.policy(self._selected)
             used, left = self._daemon.usage(self._selected)
             current = access_of(policy)
@@ -467,6 +584,7 @@ class Panel(_NewChild):
                                  "avatar": avatars.resolve(child.get("avatar"))
                                  if avatars.available() else child.get("avatar", ""),
                                  "language": child.get("language") or self._language,
+                                 "keyboard": child.get("keyboard") or "",
                                  "access": current,
                                  "windows": bool(child.get("windows"))},
                         confirm_remove=confirm_remove)
@@ -516,11 +634,14 @@ class Panel(_NewChild):
             attempt("avatar", lambda: self._daemon.set_profile(self._token, username, {"avatar": avatar}))
         language = fields.get("language")
         if language and language != child.get("language"):
-            # A child's keyboard follows their language inside their session;
-            # passwords are always typed in the machine's layout (D29).
-            layout = keyboards_for(language)[0][0]
             attempt("language", lambda: self._daemon.set_profile(
-                self._token, username, {"language": language, "keyboard": layout}))
+                self._token, username, {"language": language}))
+        # His own keyboard, or none, the computer's: his language never
+        # changes it, and his password is typed on the computer's (D29, D133).
+        keyboard = fields.get("keyboard")
+        if keyboard is not None and keyboard != (child.get("keyboard") or ""):
+            attempt("keyboard", lambda: self._daemon.set_profile(
+                self._token, username, {"keyboard": keyboard}))
         password, again = fields.get("password") or "", fields.get("again") or ""
         if password or again:
             if not password:
@@ -842,7 +963,9 @@ class Panel(_NewChild):
                             scale=scale, scales=SCALES, automatic=automatic,
                             languages=languages(),
                             language=self._language, keyboard=self._keyboard,
-                            keyboards=keyboards_for(self._language),
+                            keyboards=self._labelled(dict.fromkeys(
+                                [code for code, _ in keyboards_for(self._language)]
+                                + [self._keyboard])),
                             recovery=self._recovery, errors=dict(errors or {}),
                             idle_lock=self._idle_lock_minutes(),
                             screen_off=self._screen_off_minutes(),
@@ -956,15 +1079,54 @@ class Panel(_NewChild):
             return result
         return self.system(words.SAVED)
 
-    def set_language_keyboard(self, locale: str, layout: str) -> Screen:
-        if layout not in [code for code, _ in keyboards_for(locale)]:
-            layout = keyboards_for(locale)[0][0]
+    def set_language(self, locale: str) -> Screen:
+        """The computer's language; its keyboard stays the one it has, since
+        a keyboard is what the computer has, whatever it says (D133)."""
         result = self._guard(lambda: self._daemon.set_config(
-            self._token, {"default_language": locale, "default_keyboard": layout}))
+            self._token, {"default_language": locale}))
         if isinstance(result, Screen):
             return result
-        self._language, self._keyboard = locale, layout
-        self._config.update(default_language=locale, default_keyboard=layout)
+        self._language = locale
+        self._config.update(default_language=locale)
+        return self.system(self._applies())
+
+    def try_keyboard(self, keyboard: str) -> Screen:
+        """Another of the language's keyboards for the computer, to try
+        before it is kept."""
+        if not keyboards.known(keyboard, self._rules):
+            return self.system()
+        return self._computer_keyboard(keyboard)
+
+    def _computer_keyboard(self, keyboard: str, notice: str | None = None) -> Screen:
+        return self._screen("panel_keyboard_try", notice, keyboard=keyboard,
+                            label=keyboard_label(keyboard, self._language, self._rules))
+
+    def _computer_keyboards(self) -> Screen:
+        return self.system()
+
+    def _child_keyboard(self, draft: dict) -> Screen:
+        return self.children(draft=draft)
+
+    def keep_keyboard(self, keyboard: str, password: str) -> Screen:
+        """The computer's keyboard, kept once the adult password was typed on
+        it, on the page to try it: a keyboard the password cannot be typed on
+        never reaches the sign-in screen. Typed right, it unlocks the panel
+        again, which gives it a new token in place of the old."""
+        if not keyboards.known(keyboard, self._rules):
+            return self.system()
+        try:
+            token = self._daemon.unlock_panel(password) if password else None
+        except (DaemonUnavailableError, DaemonError):
+            return self._computer_keyboard(keyboard, words.SOMETHING_WENT_WRONG)
+        if not token:
+            return self._computer_keyboard(keyboard, vocabulary.WRONG_PASSWORD)
+        self._token = token
+        result = self._guard(lambda: self._daemon.set_config(
+            self._token, {"default_keyboard": keyboard}))
+        if isinstance(result, Screen):
+            return result
+        self._keyboard = keyboard
+        self._config.update(default_keyboard=keyboard)
         return self.system(self._applies())
 
     def set_scale(self, scale: float) -> Screen:
@@ -1291,9 +1453,15 @@ class Panel(_NewChild):
 
     def back(self, screen: str = "") -> Screen:
         """Escape and *Close*: the panel closes, and nothing unsaved is kept;
-        from a module's settings, Back is the Modules page."""
+        from a module's settings, Back is the Modules page; from a keyboard's
+        list, its variants or its try, the page they were opened from."""
         if screen == "panel_module_settings":
             return self.modules()
+        found = self._keyboard_back(screen)
+        if found is not None:
+            return found
+        if screen == "panel_keyboard_try":
+            return self.system()
         return self.close()
 
     def idle(self) -> Screen:
@@ -1306,25 +1474,32 @@ class Panel(_NewChild):
 #: well, answered by the sign-in screen itself.
 WIZARD_ACTIONS = {
     "wiz_language": ("choose_language",),
-    "wiz_keyboard": ("choose_keyboard", "back"),
+    "wiz_keyboard": ("choose_keyboard", "another_keyboard", "back"),
+    "wiz_keyboards": ("choose_layout", "back"),
+    "wiz_variants": ("choose_variant", "back"),
+    "wiz_keyboard_try": ("keep_keyboard", "back"),
     "wiz_password": ("submit_adult_password",),
     "wiz_statistics": ("set_statistics",),
     "wiz_unlock": ("submit_unlock",),
-    "wiz_child": ("add_child",),
+    "wiz_child": ("add_child", "another_keyboard"),
     "wiz_done": ("finish",),
     "restarting": (),
 }
 
 PANEL_ACTIONS = {
     "panel_children": ("select", "new_child", "save_child", "add_child", "give_time",
-                       "set_time_left",
+                       "set_time_left", "another_keyboard",
                        "ask_remove", "remove", "tab", "close"),
+    "panel_keyboards": ("choose_layout", "back", "tab", "close"),
+    "panel_variants": ("choose_variant", "back", "tab", "close"),
+    "panel_keyboard_try": ("keep_keyboard", "back", "tab", "close"),
     "panel_modules": ("set_module", "install_module", "ask_remove_module", "remove_module",
                       "look_for_modules", "poll_modules", "module_settings", "tab", "close"),
     "panel_module_settings": ("set_module_setting", "back", "tab", "close"),
     "panel_files": ("open_files", "take_out", "drives_changed", "tab", "close"),
     "panel_files_open": ("close_files", "poll_files", "close"),
-    "panel_system": ("show_recovery", "save_adult_password", "set_language_keyboard",
+    "panel_system": ("show_recovery", "save_adult_password", "set_language", "try_keyboard",
+                     "another_keyboard",
                      "set_scale", "set_idle", "look_for_updates", "install_updates",
                      "poll_updates",
                      "restart_now", "advanced", "power", "tab", "close"),

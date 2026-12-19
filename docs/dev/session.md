@@ -78,7 +78,9 @@ user = "_greetd"
 ```
 
 `/usr/lib/kidux/greeter-session` asks the daemon (`GetConfig`) for the
-machine's language, keyboard layout and display scale, exports them, and
+machine's language, keyboard and display scale, exports them, the keyboard
+as `XKB_DEFAULT_LAYOUT` and, when it has one, `XKB_DEFAULT_VARIANT`
+(`kidux.keyboards.environment`), and
 `exec`s `cage -- /usr/lib/kidux/session-inner /usr/libexec/kidux-greeter`,
 through `/usr/lib/kidux/compositor` (below):
 the inner step of section 3 sets the scale and the idle dimming for the
@@ -111,9 +113,9 @@ graphics card last had in memory, stripes of noise, while the sign-in screen
 draws where nobody sees it. The journal says how long it waited, and for
 which sessions.
 
-The keyboard layout of both trusted screens is always the machine's, never a
-child's (D29). A password has to be typed the way it was set, and passwords
-are set in the adult panel, which is a trusted screen too.
+The keyboard of both trusted screens is always the computer's, never a
+child's own (D29, D133). A password has to be typed the way it was set, and
+passwords are set in the adult panel, which is a trusted screen too.
 
 `vt = 7` is greetd's own default, and its unit already conflicts with
 `getty@tty7`. No auto-login (D10). The greeter runs under
@@ -279,8 +281,10 @@ trying each piece is labwc-notes.md.
   (`<xwaylandPersistence>no`). `DISPLAY` is set for every program the
   session starts.
 
-The keyboard layout comes from `XKB_DEFAULT_LAYOUT` in the environment,
-which `labwc` reads when its configuration names none. What the
+The keyboard comes from `XKB_DEFAULT_LAYOUT` and `XKB_DEFAULT_VARIANT` in
+the environment, which `labwc` reads when its configuration names none:
+the greeter sets them to the child's own keyboard when an adult gave them
+one, and to the computer's otherwise (D133). What the
 configuration cannot close is the compositor's own Ctrl+Alt+F*n*, which
 asks logind to switch terminals and is refused
 (section 6). The trusted screens keep `cage`, run without `-s`, so no
@@ -750,10 +754,12 @@ and `kidux-launcher`, reboot, and then —
 
 1. the Kidux entry booted, with the quiet command line, into the sign-in
    screen on terminal 7;
-2. the first-run wizard, by keyboard, in Spanish: language, keyboard (the
-   screen restarts in it), the adult password, the first child with their
-   picture, password and access; the machine is set up, and that child signs
-   in with the password the wizard gave them;
+2. the first-run wizard, by keyboard, in Spanish: language, keyboard, the
+   United States' from the list of every keyboard, tried on a line (the
+   screen restarts in it), the adult password typed on it, the first child
+   with their picture, password and access, and no keyboard of their own;
+   the machine is set up, and that child signs in with the password the
+   wizard gave them, their session on the computer's keyboard;
 3. two more children are added from the command line; the power button,
    with nobody signed in, asks before turning anything off;
 4. Ctrl+Alt+F2 leaves terminal 7 where it is, and Alt+SysRq+B leaves the
@@ -867,7 +873,17 @@ and `kidux-launcher`, reboot, and then —
     and `exit` back to the sign-in screen, the prompt gone after two
     minutes, Ctrl+Alt+Escape, and from the lock screen with a child's
     session still frozen after it;
-22. `apt purge kidux-session`, reboot, and Ctrl+Alt+F2 reaches a login
+22. keyboards (D133, `44-keyboards.py`): a child whose language is not
+    the computer's types on the computer's keyboard; a child given another
+    keyboard from the panel, a layout's variant from the list of every
+    keyboard, types on it, the variant in the session's environment, while
+    the sign-in screen stays on the computer's; given the computer's again,
+    the child has none of their own; the System page gives the computer a
+    keyboard whose letters are elsewhere, from the same list: the adult
+    password typed on the old keyboard's keys is refused, typed on the new
+    one's (`kidux_greeter/keymap.py`) it keeps it, and the sign-in screen
+    starts again on it;
+23. `apt purge kidux-session`, reboot, and Ctrl+Alt+F2 reaches a login
     prompt: the machine is Debian again.
 
 Each step is a `PASS`/`FAIL` line and the whole thing is one command.

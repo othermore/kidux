@@ -80,10 +80,11 @@ def run(machine: Machine) -> None:
     machine.shown("choose", before)
 
     # On his page the focus is in the name: past the picture, the language,
-    # the two passwords, the mode and the minutes, to the days, Monday
-    # first; Space ticks today's; back to the name, and Enter saves.
+    # the keyboard, the two passwords, the mode and the minutes, to the
+    # days, Monday first; Space ticks today's; back to the name, and Enter
+    # saves.
     report("the panel opens, on Leo's page", open_panel(machine), greeter_log())
-    forward = 6 + today + 1
+    forward = 7 + today + 1
     for _ in range(forward):
         machine.key("tab")
     machine.key("spc")

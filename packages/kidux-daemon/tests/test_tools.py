@@ -19,7 +19,7 @@ from kiduxd.logind import FakeLogind
 from kiduxd.service import Service
 from kiduxd.tokens import Tokens
 
-from conftest import LANGUAGES
+from conftest import LANGUAGES, RULES
 from test_service import ADMIN, ADULT_PASSWORD, ANA, GREETER, FakeAuthority
 
 
@@ -88,7 +88,7 @@ def machine(fast_hasher):
         logind=logind,
         adults=AdultPassword(fast_hasher),
         tokens=Tokens(300, clock=clock),
-        children=Children(accounts, logind, LANGUAGES),
+        children=Children(accounts, logind, LANGUAGES, RULES),
         emit=lambda *signal: emitted.append(signal),
         audit=lambda action, outcome, **fields: audit_log.append((action, outcome, fields)),
         tools_machine=tools,

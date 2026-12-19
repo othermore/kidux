@@ -30,7 +30,7 @@ import time
 
 from gi.repository import Gio, GLib
 
-from kidux import idle
+from kidux import idle, keyboards
 
 BUS = "org.kidux.Daemon1"
 PATH = "/org/kidux/Daemon1"
@@ -62,7 +62,8 @@ def environment(username: str | None) -> dict:
     env["LANG"] = child.get("language") or config.get("default_language", "C.UTF-8")
     keyboard = config.get("default_keyboard", "")
     if keyboard:
-        env["XKB_DEFAULT_LAYOUT"] = keyboard
+        # A layout, or a layout and its variant (D133).
+        env.update(keyboards.environment(keyboard))
     env["KIDUX_DISPLAY_SCALE"] = str(config.get("display_scale", 0.0))
     # A trusted screen left alone turns off; it has no session to lock (D67).
     env["KIDUX_SCREEN_OFF_SECONDS"] = str(int(config.get("screen_off_minutes", 10)) * 60)

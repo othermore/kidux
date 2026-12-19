@@ -2308,3 +2308,21 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   (`set fallback`, by the entry's number, which GRUB 2.12 follows and the
   id it does not), and *Kidux* is only ever a whole kernel; a kernel that
   loads and cannot start is left to Escape and the second line.
+
+- **D133 — The keyboard is the computer's, and any keyboard
+  xkeyboard-config has can be chosen, whatever the language.** Decided
+  2026-12-14 by the owner, on french-plan.md. The one chosen at the first
+  start or on the System page is every session's, unless the adult gives
+  a child one of their own on the child's page; a child's language never
+  changes a keyboard, at the child's making or afterwards. The language's
+  own few are offered first, and *Another keyboard…* leads to every
+  layout and its variants, named by xkeyboard-config's own translations,
+  so that Kidux's catalogue names no keyboard but a language's own; a
+  child's keyboard is chosen from the same list. A keyboard chosen for
+  the computer is tried on a line before it is kept, typed on it by
+  libxkbcommon, since the screen takes a keyboard only when it starts;
+  on the System page the adult password, typed on it, keeps it, so that
+  the sign-in screen never gets a keyboard the password cannot be typed
+  on. At the upgrade no existing child has a keyboard of their own: every
+  keyboard stored until then came from the child's language, and none was
+  chosen. The trusted screens are typed on the computer's keyboard (D29).

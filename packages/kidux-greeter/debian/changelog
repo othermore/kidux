@@ -7,6 +7,14 @@ kidux-greeter (0.2.62) trixie; urgency=medium
     left on the next, and the password and the same again side by side.
   * A child's name with a comma, a colon or an equals sign, which the
     computer cannot keep, is marked under the name with the reason.
+  * Any keyboard for the computer: after the language's own, "Another
+    keyboard…" lists every one, in the screen's language, and then a
+    layout's variants. The keyboard chosen is tried on a line before it
+    is kept; on the System page, the adult password typed on it keeps it.
+  * A child types on the computer's keyboard unless the adult gives them
+    another on their page, beside their language; a child's language no
+    longer changes a keyboard.
+  * Needs python3-kidux 0.1.63.
 
  -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:42 +0100
 

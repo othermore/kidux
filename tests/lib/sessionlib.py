@@ -25,14 +25,16 @@ BASE = VM / "debian-13-genericcloud-amd64.qcow2"
 
 #: What a run expects of the machine it sets up in each language: how many
 #: Tabs past the wizard's first language, English, it presses; the locale and
-#: keyboard the machine saves; two of the folders a child's home gets; the
-#: tests' hello modules' words in it, and the file hello-web saves; the name
-#: of Chromium's translation it loads; two modules' names, and the title of
-#: Kydux's welcome page, which a website gives in the browser's language;
-#: and the ports the run uses, its own, so that the battery runs every
-#: language at once.
+#: keyboard the machine saves; the keyboards the screens offer in it before
+#: *Another keyboard…*, as kidux_greeter/panel.py's KEYBOARDS has them; two
+#: of the folders a child's home gets; the tests' hello modules' words in it,
+#: and the file hello-web saves; the name of Chromium's translation it loads;
+#: two modules' names, and the title of Kydux's welcome page, which a website
+#: gives in the browser's language; and the ports the run uses, its own, so
+#: that the battery runs every language at once.
 LANGUAGES = {
     "es": {"tabs": 1, "locale": "es_ES.UTF-8", "keyboard": "es", "lang": "es",
+           "keyboards": ("es", "latam"),
            "folders": ("Documentos", "Descargas"),
            "hello": "[Prueba] Hola", "done": "Hecho", "heading": "¡Hola!", "pak": "es",
            "saved": "hola.txt",
@@ -40,6 +42,7 @@ LANGUAGES = {
            "kydux": "Kydux — Un juego para aprender Python",
            "seed_port": 8002, "ssh_port": 2222, "machine": 1},
     "en": {"tabs": 0, "locale": "en_US.UTF-8", "keyboard": "us", "lang": "en",
+           "keyboards": ("us", "gb"),
            "folders": ("Documents", "Downloads"),
            "hello": "[Test] Hello", "done": "Done", "heading": "Hello!", "pak": "en-US",
            "saved": "hello.txt",
@@ -47,6 +50,7 @@ LANGUAGES = {
            "kydux": "Kydux — A game for learning Python",
            "seed_port": 8003, "ssh_port": 2223, "machine": 2},
     "fr": {"tabs": 2, "locale": "fr_FR.UTF-8", "keyboard": "fr", "lang": "fr",
+           "keyboards": ("fr", "be", "ca"),
            "folders": ("Documents", "Téléchargements"),
            "hello": "[Test] Bonjour", "done": "Terminé", "heading": "Bonjour !", "pak": "fr",
            "saved": "bonjour.txt",

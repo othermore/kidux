@@ -43,8 +43,8 @@ there are no children. A machine with children goes to them, set up or not:
 it was set up some other way, and is usable. From there:
 
 ```
-language ──▶ keyboard ──▶ (the screen restarts in them) ──▶ adult password
-   ──▶ usage statistics ──▶ the first child's form
+language ──▶ keyboard ──▶ tried on a line ──▶ (the screen restarts in them)
+   ──▶ adult password ──▶ usage statistics ──▶ the first child's form
    ──▶ done: the sign-in screen, with the child on it
 ```
 
@@ -52,9 +52,21 @@ language ──▶ keyboard ──▶ (the screen restarts in them) ──▶ ad
    `/usr/share/kidux/locales`, each written in its own language ("Español",
    "English"), so an adult who reads only one of them can find it. Tapping
    one redraws the wizard in it at once, with `kidux.i18n.translations()`.
-2. **Keyboard.** The layouts that go with the chosen language (section 8).
-   There is no line to try them on: the layout only changes
-   when the screen restarts, so such a line would show the old one.
+2. **Keyboard.** The keyboards that go with the chosen language (section
+   8), and after them *Another keyboard…*, which lists every layout
+   xkeyboard-config has (`kidux.keyboards`, from
+   `/usr/share/X11/xkb/rules/evdev.xml`), named in the wizard's language by
+   xkeyboard-config's own catalogue: the language's own first, then the
+   others in the order of their names, accents and capitals aside. The
+   arrows move along the list, a name typed goes to the first that begins
+   with it, and Enter or a tap chooses. A layout with variants then offers
+   them, the plain one first (D133).
+   The keyboard chosen gets a page of its own, with its name and a line to
+   try it on. The screen still has the layout it started with, so the line
+   is typed on the chosen one by `keymap.py`: libxkbcommon takes each key
+   by its place and gives what that keyboard gives there, dead keys and
+   the locale's compose table included. *Continue*, or Enter in the line,
+   keeps it.
 3. **Saved, then restarted.** `Daemon1.SetConfig` (section 5) writes the
    language and keyboard, and the greeter exits on purpose. greetd starts it
    again; `greeter-session` hands `cage` the new layout; the wizard resumes at
@@ -84,7 +96,9 @@ language ──▶ keyboard ──▶ (the screen restarts in them) ──▶ ad
    `Parental1.Lock(token)`, and the sign-in screen, where the new child's
    picture is waiting.
 
-*Back* from the keyboard to the languages, and *Turn off* always. Leaving the
+*Back* from the keyboard to the languages, from the list of every keyboard
+to the keyboard page, from the variants to the list and from the page that
+tries a keyboard to the keyboard page, and *Turn off* always. Leaving the
 wizard half-way leaves a machine that is still not set up, and the next
 start of the greeter resumes it at the first step not done, worked out from
 what the daemon says, never from a file of the greeter's own.
@@ -117,7 +131,7 @@ space before it:
 |---|---|---|
 | Name | a text field; a name with a comma, a colon or an equals sign, which the account's full name cannot hold, is marked here and not sent | `Children1.SetProfile` |
 | Picture | a list of the avatars, as pictures | `Children1.SetProfile` |
-| Language | a list of the shipped languages; the keyboard follows it | `Children1.SetProfile` |
+| Language | a list of the shipped languages and, on the same row under the label *Keyboard*, the child's keyboard: *The computer's*, the child's own when one was given, and *Another keyboard…*, which opens the list of section 2, step 2, and comes back to the form with the one chosen, what was typed kept but the passwords. A new child has none of their own, and a language never changes a keyboard (D133) | `Children1.SetProfile` |
 | Password | two fields on one row, empty, the second saying *Type it again*; changed only when both are filled | `Children1.SetChildPassword` |
 | How they may use the computer | a list of the three modes and, on the same row, the minutes a day, a number, which counts when the mode is the daily one | `Access1.SetPolicy` |
 | Days | seven boxes, *Mon* to *Sun*, all ticked for a new child: the days of the week the child's time is for (D54), which a mode by an adult's say does not ask, so there they cannot be changed; on the panel only, the wizard's first child has every day | `Access1.SetPolicy`, with the mode |
@@ -308,10 +322,19 @@ the child's session stays frozen under it.
   saying what it is for: starting the machine another way, from the boot
   menu. `Parental1.GetRecoveryPassword` (section 5).
 - The adult password: the current one, the new one twice, and *Save*.
-- The machine's language and keyboard, two lists on one row, saved as
-  soon as either changes. Both apply the next time the screen starts: restarting it from
-  the panel would end the lock screen's cover over a child's session when
-  the panel was opened from there.
+- The machine's language and keyboard, two lists on one row. The language
+  is saved as soon as it changes, and changes no keyboard. The keyboards
+  are the language's own, the computer's when it is another, and *Another
+  keyboard…*, the list of section 2, step 2. The keyboard chosen opens a
+  page with its name, a line to try it on and the adult password, both
+  typed on it (`keymap.py`), and *Save*. The password, right, keeps the
+  keyboard: `Parental1.Unlock`, which gives the panel a new token in place
+  of its own, then `Daemon1.SetConfig`, so that a keyboard the adult
+  password cannot be typed on never reaches the sign-in screen; a wrong
+  one is said on the page, and the keyboard is left as it was. Both apply
+  the next time the screen starts: restarting it from the panel would end
+  the lock screen's cover over a child's session when the panel was
+  opened from there.
 - Display scale: *Automatic (175 %\*)*, which is what a machine has until
   an adult chooses (D53), the percentage being what automatic comes to on
   this screen (D56: from `KIDUX_SCREEN_MODE`, the mode `session-inner`
@@ -447,8 +470,8 @@ use three made for them, all in class `manage` for polkit, all needing a
 token, all audited (daemon.md sections 7 and 15):
 
 - **`Daemon1.SetConfig(token, changes a{sv})`**: `default_language` (one of
-  the shipped locales), `default_keyboard` (the pattern of daemon.md
-  section 6), `display_scale` (1.0 to 3.0), `setup_complete` (bool),
+  the shipped locales), `default_keyboard` (a keyboard xkeyboard-config
+  lists, daemon.md section 6), `display_scale` (1.0 to 3.0), `setup_complete` (bool),
   `chromium_flags`, `pointer_speed` and `scroll_speed` (-2 to 2),
   `idle_lock_minutes` (1 to 120), `screen_off_minutes` (1 to 240) and
   `save_minutes` (1 to 15), which no page offers. Unknown
@@ -521,6 +544,15 @@ and `LastClosed`, in section 17, and `Drives1.TakeOut` in section 18.
 - **The network** (`23-network.py`): a simulated Wi-Fi with a password
   (`mac80211_hwsim`, `hostapd`, `dnsmasq`), joined from the Network page by
   keyboard, a wrong password first, and forgotten.
+- **Keyboards** (D133): the list, its order and its names, a layout's
+  variants, the keyboard tried and kept, the System page's kept only with
+  the adult password, and a child's own from their form, in
+  `test_panel.py`; typing on a keyboard the screen does not have, in
+  `test_keymap.py`. On the machine, `03-first-start.py` tries the keyboard
+  in every language and, in Spanish, keeps the United States' from the
+  list; `44-keyboards.py` has a child whose language is not the
+  computer's type on the computer's keyboard, and a child given a keyboard
+  of their own from the panel type on it, its variant in the session.
 
 ## 8. The panel's own look
 
@@ -529,11 +561,13 @@ As built, and used by the owner:
 - **The panel's look** is dense, for adults (D37): the sign-in screen's
   colours and typeface (greeter.md section 8), text at 16 px, buttons and
   fields 40 px tall, and one screen per page, which fits 1280x800 whole.
-- **The keyboards offered** are, for Spanish, *Spanish (Spain)* `es` and
-  *Latin American* `latam`; for English, *US* `us` and *UK* `gb`. The daemon
-  accepts any layout name, so a machine with another keyboard is set through
-  `Daemon1.SetConfig` from an administrator's SSH session until the panel
-  offers the full list from `xkb-data`.
+- **The keyboards offered first** are a language's own, named as an adult
+  knows them, in Kidux's catalogue: for Spanish, *Spanish (Spain)* `es` and
+  *Latin American* `latam`; for English, *English (US)* `us` and *English
+  (UK)* `gb`; for French, *French (France)* `fr`, *Belgian* `be` and
+  *Canadian French* `ca`. Every other keyboard is under *Another
+  keyboard…*, named by xkeyboard-config's catalogue, `xkeyboard-config` in
+  `xkb-data`: Kidux's catalogue names no other keyboard (D133).
 - **The first child's password** is asked by the wizard, since a child
   without one cannot sign in (D9); the user guide says a young child's can be
   very simple.

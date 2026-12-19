@@ -20,7 +20,7 @@ import subprocess
 from pathlib import Path
 from typing import Callable
 
-from kidux import log, paths
+from kidux import keyboards, log, paths
 
 from .adults import AdultPassword
 from .children import shipped_languages
@@ -54,11 +54,15 @@ def default_language(locale_file: Path, languages: set[str]) -> str:
     return language if language in languages else DEFAULTS["default_language"]
 
 
-def default_keyboard(keyboard_file: Path) -> str:
-    layout = _read_shell_assignments(keyboard_file).get("XKBLAYOUT", "")
-    # A machine can list several layouts; the first is the one that is used.
-    first = layout.split(",")[0].strip()
-    return first or DEFAULTS["default_keyboard"]
+def default_keyboard(keyboard_file: Path, rules: Path = keyboards.RULES) -> str:
+    assignments = _read_shell_assignments(keyboard_file)
+    # A machine can list several layouts; the first is the one that is used,
+    # with its variant when it has one.
+    layout = assignments.get("XKBLAYOUT", "").split(",")[0].strip()
+    variant = assignments.get("XKBVARIANT", "").split(",")[0].strip()
+    if layout and variant and keyboards.known(f"{layout}:{variant}", rules):
+        return f"{layout}:{variant}"
+    return layout or DEFAULTS["default_keyboard"]
 
 
 def recovery_password() -> str:

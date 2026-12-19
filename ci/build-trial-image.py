@@ -230,9 +230,10 @@ def build(language: str, name: str) -> bool:
              as_adult(f"set-config default_language '\"{locale}\"'")
              + " && " + as_adult(f"set-config default_keyboard '\"{keyboard}\"'")
              + " && " + as_adult("set-config setup_complete true")),
+            # Leo types on the computer's keyboard, having none of his own
+            # (D133).
             ("Leo in the machine's language, with no limit of time to try it in",
              as_adult(f"set-profile {CHILD} language {locale}")
-             + " && " + as_adult(f"set-profile {CHILD} keyboard {keyboard}")
              + " && " + as_adult(f"set-policy {CHILD} unlimited 0")),
         ]
         for module in TRIAL_MODULES:

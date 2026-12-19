@@ -2,12 +2,14 @@
 
 import subprocess
 
+import pytest
+
 from kidux import paths, state
 from kiduxd import firstboot
 from kiduxd.adults import AdultPassword
 from kiduxd.config import Config
 
-from conftest import LANGUAGES
+from conftest import LANGUAGES, RULES
 
 
 class Recorder:
@@ -147,3 +149,15 @@ def test_first_boot_shares_usage_statistics_with_an_identifier_of_the_machines(t
     snippet = paths.APT_STATISTICS.read_text()
     assert f'Acquire::http::User-Agent "Debian APT-HTTP/1.3 Kidux/{config.apt_statistics_id}";' in snippet
     assert paths.APT_STATISTICS.stat().st_mode & 0o777 == 0o644
+
+
+@pytest.mark.parametrize("keyboard, kept", [
+    ('XKBLAYOUT="ch"\nXKBVARIANT="fr"\n', "ch:fr"),
+    ('XKBLAYOUT="es,us"\nXKBVARIANT=",intl"\n', "es"),
+    ('XKBLAYOUT="ch"\nXKBVARIANT="nowhere"\n', "ch"),
+])
+def test_the_installer_s_keyboard_is_taken_with_its_variant(tmp_path, keyboard, kept):
+    (tmp_path / "keyboard").write_text(keyboard)
+
+    assert firstboot.default_keyboard(tmp_path / "keyboard", RULES) == kept
+

@@ -23,6 +23,8 @@ kidux_greeter/
   daemon.py     the calls it makes to kidux-daemon, behind a protocol
   laptop.py     a laptop's keys for the screen, its keyboard's light and
                 the sound, which these screens answer themselves
+  keymap.py     typing on a keyboard the screen does not have yet, to try
+                it before it is kept (panel.md section 2), libxkbcommon's
   view.py       GTK 4 + libadwaita: draws what flow.py says, reports taps
   main.py       wiring, and the guard that never lets it crash (section 6)
 ```
@@ -106,7 +108,7 @@ using this screen include children who cannot read yet.
 
 **Password.** Tapping an avatar switches the whole screen to that child's
 language before anything else happens, so two siblings with different
-languages each meet their own. The keyboard layout stays the machine's (D29).
+languages each meet their own. The keyboard stays the computer's (D29).
 The child's picture and name, large, and a password field. When the password
 is submitted, greetd is asked to `create_session` for the child, and its
 `auth_message` of type `secret` is answered with what was typed.
@@ -121,7 +123,9 @@ is submitted, greetd is asked to `create_session` for the child, and its
   wrong password and a spent allowance are therefore never the same message.
 
 **Allowed.** `start_session` with the child's environment (D24):
-`KIDUX_LANGUAGE`, `XKB_DEFAULT_LAYOUT`, `KIDUX_DISPLAY_SCALE`,
+`KIDUX_LANGUAGE`, `XKB_DEFAULT_LAYOUT` and, for a keyboard with a variant,
+`XKB_DEFAULT_VARIANT`: the child's own keyboard when an adult gave them
+one, the computer's otherwise (D133); `KIDUX_DISPLAY_SCALE`,
 `KIDUX_AVATAR`, `KIDUX_WINDOWS=1` for a child with windows (D46), and command
 `/usr/libexec/kidux-session`. Then the greeter **exits**: greetd starts the
 session only once the greeter is gone, and `cage` ends with it.

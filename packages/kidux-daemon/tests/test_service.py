@@ -33,7 +33,7 @@ from kiduxd import power
 from kiduxd.service import Service
 from kiduxd.tokens import Tokens
 
-from conftest import LANGUAGES
+from conftest import LANGUAGES, RULES
 
 ADMIN = Caller(":1.10", 1000)
 GREETER = Caller(":1.11", 110)
@@ -89,7 +89,7 @@ def machine(fast_hasher):
         logind=logind,
         adults=AdultPassword(fast_hasher),
         tokens=Tokens(900),
-        children=Children(accounts, logind, LANGUAGES),
+        children=Children(accounts, logind, LANGUAGES, RULES),
         emit=lambda *signal: emitted.append(signal),
         audit=lambda action, outcome, **fields: audit_log.append((action, outcome, fields)),
     )
@@ -694,6 +694,63 @@ def test_windows_are_a_setting_of_the_child_off_until_an_adult_turns_them_on(mac
     assert listed["ana"]["windows"] is True
     with pytest.raises(InvalidArgument):
         machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"windows": "yes"})
+
+
+@pytest.mark.parametrize("keyboard", ["", "ch:fr", "us"])
+def test_a_child_is_made_with_a_keyboard_of_his_own_or_none(machine, keyboard):
+    # None, the empty string, is the computer's (D133).
+    token = machine.unlock()
+    create(machine, token, keyboard=keyboard)
+
+    listed = {c["username"]: c for c in machine.call(ADMIN, "Children1", "List")}
+    assert listed["marta"]["keyboard"] == keyboard
+
+
+@pytest.mark.parametrize("keyboard", ["zz", "ch:zz", "es:", "es; rm -rf /", 3])
+def test_a_keyboard_xkeyboard_config_does_not_list_is_refused(machine, keyboard):
+    token = machine.unlock()
+
+    with pytest.raises(InvalidArgument):
+        create(machine, token, keyboard=keyboard)
+    with pytest.raises(InvalidArgument):
+        machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"keyboard": keyboard})
+    with pytest.raises(InvalidArgument):
+        machine.call(GREETER, "Daemon1", "SetConfig", machine.unlock(GREETER),
+                     {"default_keyboard": keyboard})
+    assert not machine.accounts.exists("marta")
+
+
+def test_a_child_is_given_a_keyboard_and_the_computer_s_again(machine):
+    token = machine.unlock()
+
+    machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"keyboard": "us:intl"})
+    listed = {c["username"]: c for c in machine.call(ADMIN, "Children1", "List")}
+    assert listed["ana"]["keyboard"] == "us:intl"
+
+    machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"keyboard": ""})
+    listed = {c["username"]: c for c in machine.call(ADMIN, "Children1", "List")}
+    assert listed["ana"]["keyboard"] == ""
+
+
+def test_after_the_upgrade_no_child_has_a_keyboard_of_his_own(machine):
+    # A profile written before it holds the keyboard his language gave him,
+    # which nobody chose (D133).
+    paths.child_profile("luis").write_text(
+        'schema_version = 1\ndisplay_name = "Luis"\nlanguage = "es_ES.UTF-8"\n'
+        'keyboard = "es"\navatar = "fox"\n')
+
+    listed = {c["username"]: c for c in machine.call(GREETER, "Children1", "List")}
+    assert listed["luis"]["keyboard"] == ""
+    assert listed["luis"]["language"] == "es_ES.UTF-8"
+
+
+def test_the_computer_s_keyboard_can_be_a_variant_but_never_none(machine):
+    token = machine.unlock(GREETER)
+
+    machine.call(GREETER, "Daemon1", "SetConfig", token, {"default_keyboard": "ch:fr"})
+    assert machine.call(GREETER, "Daemon1", "GetConfig")["default_keyboard"] == "ch:fr"
+    with pytest.raises(InvalidArgument):
+        machine.call(GREETER, "Daemon1", "SetConfig", token, {"default_keyboard": ""})
 
 
 def test_set_profile_refuses_fields_it_does_not_know(machine):

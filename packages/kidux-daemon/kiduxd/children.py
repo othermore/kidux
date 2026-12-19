@@ -6,11 +6,10 @@ child: an account with no profile that the sign-in screen cannot draw, or a
 profile with no account that nobody can sign in as.
 """
 
-import re
 import shutil
 from pathlib import Path
 
-from kidux import avatars, paths, state
+from kidux import avatars, keyboards, paths, state
 from kidux.log import get_logger
 
 from .accounts import check_password_text
@@ -20,10 +19,11 @@ from .logind import Logind, has_manager, has_session
 
 _log = get_logger("children")
 
-KEYBOARD = re.compile(r"\A[a-z][a-z0-9_+:-]{0,31}\Z")
 #: What a name cannot hold: chfn refuses them in a full name.
 NAME_REFUSED = ",:="
 MAX_DISPLAY_NAME = 64
+#: `keyboard`: the child's own, which his session types on, or none, the
+#: empty string, when he types on the computer's (D133).
 #: `windows`: whether the child's modules open in windows they move and
 #: resize, several at once, rather than filling the screen (D46).
 PROFILE_KEYS = ("display_name", "language", "keyboard", "avatar", "age", "windows")
@@ -48,10 +48,13 @@ def shipped_languages(locales_file: Path | None = None) -> set[str]:
 
 
 class Children:
-    def __init__(self, accounts, logind: Logind, languages: set[str] | None = None) -> None:
+    def __init__(self, accounts, logind: Logind, languages: set[str] | None = None,
+                 rules: Path = keyboards.RULES) -> None:
         self._accounts = accounts
         self._logind = logind
         self._languages = languages
+        #: xkeyboard-config's list, which a keyboard must be in.
+        self._rules = rules
 
     @property
     def languages(self) -> set[str]:
@@ -75,10 +78,15 @@ class Children:
             raise InvalidArgument(f"{value!r} is not a language this computer has")
         return value
 
-    def _check_keyboard(self, value) -> str:
-        if not isinstance(value, str) or not KEYBOARD.match(value):
-            raise InvalidArgument(f"{value!r} is not a keyboard layout")
+    def check_keyboard(self, value) -> str:
+        """The computer's keyboard: one xkeyboard-config lists."""
+        if not keyboards.known(value, self._rules):
+            raise InvalidArgument(f"{value!r} is not a keyboard xkeyboard-config lists")
         return value
+
+    def _check_own_keyboard(self, value) -> str:
+        """A child's keyboard: one of the list, or none, the computer's."""
+        return value if value == "" else self.check_keyboard(value)
 
     def _check_avatar(self, value) -> str:
         if not isinstance(value, str) or not avatars.exists(value):
@@ -95,9 +103,8 @@ class Children:
             raise InvalidArgument("windows is on or off")
         return value
 
-    # The machine's settings take a language and a keyboard by the same rules.
+    # The machine's settings take a language by the same rule.
     check_language = _check_language
-    check_keyboard = _check_keyboard
 
     # --- reading -------------------------------------------------------------
 
@@ -146,7 +153,7 @@ class Children:
         profile = {
             "display_name": self._check_display_name(display_name),
             "language": self._check_language(language),
-            "keyboard": self._check_keyboard(keyboard),
+            "keyboard": self._check_own_keyboard(keyboard),
             "avatar": self._check_avatar(avatar),
         }
         check_password_text(password)
@@ -200,7 +207,7 @@ class Children:
         checks = {
             "display_name": self._check_display_name,
             "language": self._check_language,
-            "keyboard": self._check_keyboard,
+            "keyboard": self._check_own_keyboard,
             "avatar": self._check_avatar,
             "age": self._check_age,
             "windows": self._check_windows,

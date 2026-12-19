@@ -36,7 +36,7 @@ from . import paths
 SCHEMA_VERSIONS = {
     "config": 1,
     "adults": 1,
-    "profile": 1,
+    "profile": 2,
     "access": 1,
     "usage": 1,
     "modules": 1,
@@ -47,6 +47,16 @@ SCHEMA_VERSIONS = {
 #: the parsed document and returns it in the following version's shape.
 #: Keyed by (kind, version_it_upgrades_from).
 _MIGRATIONS: dict[tuple[str, int], Any] = {}
+
+
+def _profile_without_keyboard(document: dict) -> dict:
+    """A child's profile of version 1 holds the keyboard his language gave
+    him, which nobody chose: from version 2 a child's keyboard is one the
+    adult gave him, and he has none until then (D133)."""
+    return {key: value for key, value in document.items() if key != "keyboard"}
+
+
+_MIGRATIONS[("profile", 1)] = _profile_without_keyboard
 
 
 class StateError(Exception):

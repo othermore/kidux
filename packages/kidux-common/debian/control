@@ -22,6 +22,7 @@ Depends: ${misc:Depends},
          ${python3:Depends},
          python3-gi,
          python3-tomli-w,
+         xkb-data,
 Breaks: kidux-greeter (<< 0.2.0),
 Description: Python library shared by every Kidux component
  Kidux is a Debian derivative for a child's first computer. Its sign-in screen,

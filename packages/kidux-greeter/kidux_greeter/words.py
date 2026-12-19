@@ -75,6 +75,15 @@ KEYBOARD_GB = N_("English (UK)")
 KEYBOARD_FR = N_("French (France)")
 KEYBOARD_BE = N_("Belgian")
 KEYBOARD_CA = N_("Canadian French")
+#: Opens the list of every keyboard (D133).
+ANOTHER_KEYBOARD = N_("Another keyboard…")
+#: The line to try a keyboard on, before it is kept.
+TRY_KEYBOARD = N_("Type here to try the keyboard")
+#: A child's keyboard when he has none of his own.
+COMPUTERS_KEYBOARD = N_("The computer's")
+#: On the page that keeps another keyboard for the computer.
+KEEP_KEYBOARD_EXPLAINED = N_("Type the adult password on it to keep it: from now on it is "
+                             "typed on this keyboard.")
 
 # --- the adult panel ----------------------------------------------------------
 

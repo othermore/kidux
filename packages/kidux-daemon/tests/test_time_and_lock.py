@@ -32,7 +32,7 @@ from kiduxd.logind import FakeLogind
 from kiduxd.service import Service
 from kiduxd.tokens import Tokens
 
-from conftest import LANGUAGES
+from conftest import LANGUAGES, RULES
 from test_service import ADMIN, ANA, GREETER, LUIS, FakeAuthority
 
 ADULT = "a family secret"
@@ -147,7 +147,7 @@ class Harness:
             logind=logind,
             adults=AdultPassword(self.hasher),
             tokens=Tokens(900),
-            children=Children(self.accounts, logind, LANGUAGES),
+            children=Children(self.accounts, logind, LANGUAGES, RULES),
             locker=Locker(self.machine, audit, sleep=lambda seconds: None),
             clock=self.clock,
             check_child_password=self.pam,

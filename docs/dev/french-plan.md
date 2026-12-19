@@ -263,8 +263,13 @@ fr`, the pictures looked at.
   language's own keyboards first; a layout that has variants then offers
   them, the plain one first. No name of a keyboard is written in Kidux's
   catalogue for it.
-- The page has a line to try the keyboard on before it is kept, if it
-  has none: the adult password, typed next, is typed on it.
+- The keyboard chosen has a page with a line to try it on before it is
+  kept, typed on it by libxkbcommon (`kidux_greeter/keymap.py`), since
+  the screen takes a keyboard only when it starts. At the first start
+  *Continue* keeps it, and the adult password, typed next, is typed on
+  it. On the System page the adult password, typed on it on the same
+  page, keeps it: the sign-in screen never gets a keyboard the password
+  cannot be typed on.
 - **The child's page** shows his keyboard beside his language, on one
   row: *The computer's* (section 6's words), or the one he was given. The
   adult can give that child another, from the same list, or give him the

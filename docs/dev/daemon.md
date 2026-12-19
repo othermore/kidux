@@ -237,7 +237,8 @@ step undoes the steps before it:
 
 1. Validate: username (section 2), `language` is one of the locales in
    `/usr/share/kidux/locales`, `avatar` passes `kidux.avatars.exists`,
-   `keyboard` matches `^[a-z][a-z0-9_+:-]{0,31}$`, `display_name` is non-empty,
+   `keyboard` is empty or a keyboard xkeyboard-config lists (below),
+   `display_name` is non-empty,
    at most 64 characters, and holds no comma, colon or equals sign, which
    `chfn` refuses in the account's full name.
 2. `adduser --disabled-password --comment <display_name> --shell /usr/sbin/nologin <username>`
@@ -276,6 +277,19 @@ boolean: whether the child's modules open in windows they move, resize and
 put fullscreen, several at once (D46), off for a new child; unknown keys are
 `InvalidArgument`. A changed `display_name` also runs `chfn`. Takes effect at
 the child's next sign-in.
+
+**A child's keyboard** (D133) is their own only when an adult gave them
+one: `keyboard` is empty for a child who has none, a new child included,
+and their session types on the computer's, `default_keyboard`. A
+`language` never changes it, at the child's making or afterwards. A
+keyboard, the child's or the computer's, is a layout, `us`, or a layout
+and one of its variants, `ch:fr`, as `/usr/share/X11/xkb/rules/evdev.xml`
+lists them (`kidux.keyboards.known`, `xkb-data`); any other is
+`InvalidArgument`. The computer's is never empty. `profile.toml` is at
+schema 2: a profile of schema 1 is read with its `keyboard` emptied
+(`kidux.state`'s migration), since until then every stored keyboard came
+from the child's language and none was chosen, so at the upgrade every
+existing child types on the computer's keyboard.
 
 `SetChildPassword(token, username, password)`: `chpasswd` as in step 4.
 Audited.
@@ -743,7 +757,8 @@ administrator account did not exist at package build time (D18).
 1. `/home/.kidux` `root:kidux-admin 0750`, with `children/` and `state/`.
 2. `config.toml`: `default_language` from `LANG` in `/etc/default/locale` if it
    is a locale Kidux ships, else `en_US.UTF-8`; `default_keyboard` from
-   `XKBLAYOUT` in `/etc/default/keyboard`, else `us`; `display_scale = 0`,
+   `XKBLAYOUT` in `/etc/default/keyboard`, with the first of `XKBVARIANT`
+   when xkeyboard-config lists that variant, else `us`; `display_scale = 0`,
    automatic (D53);
    `reset_hour = 4`; `idle_lock_minutes = 5`; `screen_off_minutes = 10`;
    `save_minutes = 5`; `setup_complete = false`; `apt_statistics = true`, with
@@ -1031,8 +1046,8 @@ names `kidux-daemon.service` as `SystemdService`.
   trusted screens run as `_greetd`, which cannot read `config.toml`, and they
   need the scale and the language before they draw anything. `screens` class.
 - `Daemon1.SetConfig(token, changes a{sv})`, `manage` class: any of
-  `default_language` (one of the shipped locales), `default_keyboard` (the
-  pattern of section 6), `display_scale` (0, automatic, or 1.0 to 3.0),
+  `default_language` (one of the shipped locales), `default_keyboard` (a
+  keyboard xkeyboard-config lists, section 6), `display_scale` (0, automatic, or 1.0 to 3.0),
   `setup_complete` (a boolean), `chromium_flags` and `pointer_speed` and
   `scroll_speed` (below), `idle_lock_minutes`
   (a whole number, 1 to 120) and `screen_off_minutes` (1 to 240), the

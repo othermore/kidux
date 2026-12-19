@@ -7,6 +7,7 @@ else.
 """
 
 import importlib
+from pathlib import Path
 
 import argon2
 import pytest
@@ -14,6 +15,8 @@ import pytest
 from kidux import paths
 
 LANGUAGES = {"en_US.UTF-8", "es_ES.UTF-8"}
+#: A few of xkeyboard-config's keyboards, as its list has them.
+RULES = Path(__file__).parent / "evdev.xml"
 
 AVATAR_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" aria-label="x">'

@@ -5,6 +5,13 @@ kidux-daemon (0.3.42) trixie; urgency=medium
     keyboard.
   * A child's name with a comma, a colon or an equals sign is refused, as
     the computer's accounts cannot keep it.
+  * Any keyboard xkeyboard-config lists, with its variant, is taken for
+    the computer or for a child, and any other is refused. A child with
+    no keyboard of their own types on the computer's, and a child's
+    language never gives them one.
+  * The first start takes the variant of the keyboard the installer
+    chose too.
+  * Needs python3-kidux 0.1.63.
 
  -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:56:44 +0100
 

@@ -157,6 +157,27 @@ def test_older_schema_is_migrated_when_a_migration_exists(tmp_path, monkeypatch)
     assert document["default_language"] == "es_ES.UTF-8"
 
 
+def test_a_profile_of_version_1_forgets_its_keyboard_and_keeps_the_rest(tmp_path):
+    # Until version 2 a child's keyboard came from his language, not from
+    # the adult: every child counts as having none of his own (D133).
+    path = tmp_path / "profile.toml"
+    path.write_text('schema_version = 1\ndisplay_name = "Ana"\nlanguage = "fr_FR.UTF-8"\n'
+                    'keyboard = "fr"\navatar = "fox"\n')
+
+    document = state.read(path, "profile")
+
+    assert "keyboard" not in document
+    assert document == {"schema_version": 2, "display_name": "Ana",
+                        "language": "fr_FR.UTF-8", "avatar": "fox"}
+
+
+def test_a_keyboard_written_at_version_2_is_kept(tmp_path):
+    path = tmp_path / "profile.toml"
+    state.write(path, {"display_name": "Ana", "keyboard": "ch:fr"}, "profile")
+
+    assert state.read(path, "profile")["keyboard"] == "ch:fr"
+
+
 def test_unknown_kind_is_a_programming_error(tmp_path):
     with pytest.raises(ValueError):
         state.read(tmp_path / "whatever.toml", "not-a-kind")

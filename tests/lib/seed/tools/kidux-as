@@ -51,16 +51,17 @@ AVATARS = {"leo": "owl", "marta": "fox", "zoe": "whale"}
 
 
 def create(token, username, name, connection=None, password=None):
-    """A child in the machine's language and keyboard once one was chosen
-    for it, as the panel's form offers; in Spanish on a machine where none
-    was, as the acceptance run's is. Their password is "<username> password"
-    unless another is given."""
+    """A child in the machine's language once one was chosen for it, as the
+    panel's form offers; in Spanish on a machine where none was, as the
+    acceptance run's is. They have no keyboard of their own, as the form's
+    first choice: they type on the computer's. Their password is
+    "<username> password" unless another is given."""
     config = call("Daemon1", "GetConfig", reply="(a{sv})")[0]
-    language, keyboard = "es_ES.UTF-8", "es"
+    language = "es_ES.UTF-8"
     if config.get("language_chosen"):
-        language, keyboard = config["default_language"], config["default_keyboard"]
+        language = config["default_language"]
     call("Children1", "Create", "(sssssss)",
-         (token, username, name, language, keyboard, AVATARS.get(username, "star"),
+         (token, username, name, language, "", AVATARS.get(username, "star"),
           password or f"{username} password"),
          connection=connection)
 
