@@ -73,7 +73,7 @@ UNIT = "kidux-tests-open-files"
 #: A program that holds a file of the stick open.
 HOLDER = "kidux-tests-holder"
 #: The view's folder, by the machine's language.
-CHILDREN = {"es": "Niños", "en": "Children"}
+CHILDREN = {"es": "Niños", "en": "Children", "fr": "Enfants"}
 
 
 def stick() -> Path:

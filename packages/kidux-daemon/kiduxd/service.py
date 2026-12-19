@@ -1288,7 +1288,8 @@ class Service:
 
     def Tools1_OpenFiles(self, caller: Caller, token: str, display: str) -> None:
         """The file manager over the children's folders and the drives,
-        drawn on the trusted screen whose display is `display`."""
+        drawn on the trusted screen whose display is `display`, in the
+        machine's language and on its keyboard."""
         self._require_token(caller, token)
         if not re.fullmatch(r"wayland-[0-9]+", display or "") \
                 or not self.greeter_display_exists(display):
@@ -1297,7 +1298,8 @@ class Service:
         children = [f"{child['username']}={child['display_name']}"
                     for child in self.children.list()]
         self._tools().start(FILES, caller.unique_name, token,
-                            [display, str(config.default_language), *children])
+                            [display, str(config.default_language),
+                             str(config.default_keyboard), *children])
         self._audit("files opened", "ok", caller=self._who(caller))
         self.on_tool_started()
 

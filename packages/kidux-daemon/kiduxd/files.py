@@ -23,9 +23,10 @@ transient unit `Tools1.OpenFiles` starts, in a mount namespace of its own
    of *Open with* (`/usr/share/applications`), its plugins, whose custom
    actions bring *Open Terminal Here*, and *Send to*'s programs;
 5. then, as `_greetd` with no capability and `no_new_privs`, a session bus
-   of its own and, on it, labwc with a configuration of its own, a client
-   of the trusted screen's cage, which shows a program's second window as
-   cage does not, running Thunar at the view and ending with it.
+   of its own and, on it, labwc with a configuration of its own and the
+   machine's keyboard, a client of the trusted screen's cage, which shows
+   a program's second window as cage does not, running Thunar at the view
+   and ending with it.
 
 So the file manager is the trusted screens' user, writing nowhere on the
 system, looking at the children's folders through a view in which they are
@@ -136,17 +137,26 @@ def idmap(child_uid: int, child_gid: int, uid: int, gid: int) -> str:
     return f"X-mount.idmap=u:{child_uid}:{uid}:1 g:{child_gid}:{gid}:1"
 
 
-def parse(args: list[str]) -> tuple[str, str, list[tuple[str, str]]]:
-    """`<display> <language> <username>=<name>...`, as the daemon gives them."""
-    if len(args) < 2 or not re.fullmatch(r"wayland-[0-9]+", args[0]):
-        raise ValueError("kidux-files <display> <language> <username>=<name>...")
+def parse(args: list[str]) -> tuple[str, str, str, list[tuple[str, str]]]:
+    """`<display> <language> <keyboard> <username>=<name>...`, as the daemon
+    gives them."""
+    if len(args) < 3 or not re.fullmatch(r"wayland-[0-9]+", args[0]):
+        raise ValueError("kidux-files <display> <language> <keyboard> <username>=<name>...")
+    if not re.fullmatch(r"[a-z][a-z0-9_+-]{0,31}(:[a-z0-9_+-]{1,31})?", args[2]):
+        raise ValueError(f"not a keyboard: {args[2]!r}")
     children = []
-    for argument in args[2:]:
+    for argument in args[3:]:
         username, _, name = argument.partition("=")
         if not re.fullmatch(r"[a-z][a-z0-9-]{0,31}", username):
             raise ValueError(f"not a username: {username!r}")
         children.append((username, name))
-    return args[0], args[1], children
+    return args[0], args[1], args[2], children
+
+
+def keyboard_environment(keyboard: str) -> dict[str, str]:
+    """The keyboard, a layout or `layout:variant`, as labwc reads it."""
+    layout, _, variant = keyboard.partition(":")
+    return {"XKB_DEFAULT_LAYOUT": layout, **({"XKB_DEFAULT_VARIANT": variant} if variant else {})}
 
 
 def say(text: str) -> None:
@@ -162,7 +172,7 @@ def run(*command: str) -> bool:
 
 def main(args: list[str]) -> int:
     try:
-        display, language, children = parse(args)
+        display, language, keyboard, children = parse(args)
     except ValueError as error:
         say(str(error))
         return 2
@@ -219,6 +229,9 @@ def main(args: list[str]) -> int:
         # The trusted screen's cage, whose runtime directory is _greetd's.
         "WAYLAND_DISPLAY": f"/run/user/{uid}/{display}",
         "GDK_BACKEND": "wayland", "NO_AT_BRIDGE": "1",
+        # What is typed in the location bar and the shortcuts, Ctrl+A among
+        # them, on the machine's keyboard, not on labwc's own, American.
+        **keyboard_environment(keyboard),
         # GIO's own files only, whatever gvfs is installed: no trash, so a
         # delete is final and leaves nothing in a child's home, and no
         # network place.

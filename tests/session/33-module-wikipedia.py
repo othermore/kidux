@@ -72,7 +72,8 @@ def run(machine: Machine) -> None:
     # From Lock, which has the focus, back to the tile, and Enter.
     machine.key("shift-tab")
     machine.key("ret")
-    opened = wait(lambda: "Wikipedia" in (wiki_window().get("title") or ""), 90, 2)
+    # Its name in its title, Wikipédia in French.
+    opened = wait(lambda: "Wikip" in (wiki_window().get("title") or ""), 90, 2)
     wait(lambda: on_screen() == "wikipedia", 10)
     machine.still(5)
     picture = machine.screenshot("module-wikipedia-front")

@@ -40,9 +40,9 @@ SCREEN_BOX = (0.06, 0.55, 0.44, 0.85)
 GUIDE_BOX = (0.55, 0.10, 0.98, 0.88)
 #: The screen's letters, BASIC's light grey on black.
 LETTERS = (0xAA, 0xAA, 0xAA)
-#: The key that types a double quote on the machine's keyboard, Spanish or
-#: American.
-QUOTE = {"es": "shift-2", "en": "shift-apostrophe"}[LANGUAGE]
+#: The key that types a double quote on the machine's keyboard, Spanish,
+#: American or French.
+QUOTE = {"es": "shift-2", "en": "shift-apostrophe", "fr": "3"}[LANGUAGE]
 
 
 def daemon(command: str) -> bool:

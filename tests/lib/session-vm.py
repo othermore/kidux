@@ -14,7 +14,8 @@ a QEMU monitor through which the tests press keys and take pictures of the
 screen. Every picture is left in build/vm/session-NN-<screen>.png.
 
     KIDUX_VM_LANGUAGE=en      set the machine up in English instead of
-                              Spanish: its own disk, ports and pictures,
+                              Spanish, or in French with fr: its own disk,
+                              ports, keyboard and pictures,
                               build/vm/session-en-NN-<screen>.png, so that
                               it can run beside a Spanish one
     KIDUX_VM_EVERY_TEST=1     in a language other than Spanish, run every

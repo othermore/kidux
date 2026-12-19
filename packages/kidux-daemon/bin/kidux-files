@@ -2,7 +2,7 @@
 """The adult's files, run as root by kidux-files.service, which the daemon
 starts from the panel (kiduxd.files, D127; docs/dev/daemon.md, section 17).
 
-    kidux-files <display> <language> <username>=<name>...
+    kidux-files <display> <language> <keyboard> <username>=<name>...
 """
 
 import sys

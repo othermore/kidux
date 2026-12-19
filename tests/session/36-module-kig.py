@@ -43,7 +43,8 @@ ABOVE_THE_BAR = (0.0, 0.0, 1.0, 0.92)
 #: Kig's room, left of its guide's pane.
 KIG_ROOM = (0.0, 0.0, 0.6, 0.92)
 #: Lesson 2's mission, as the guide copies it into Leo's Documents.
-MISSION = {"es": "Misiones de Kig/medio.kig", "en": "Missions of Kig/middle.kig"}
+MISSION = {"es": "Misiones de Kig/medio.kig", "en": "Missions of Kig/middle.kig",
+           "fr": "Missions de Kig/milieu.kig"}
 BAR = (0xF2, 0xE2, 0xCC)
 BAR_BOX = (0.0, 0.94, 1.0, 1.0)
 

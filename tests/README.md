@@ -17,7 +17,7 @@ everything that checks something and says PASS or FAIL lives here.
 | `packages/<name>/tests/` | One package's code, without a machine: state machines, the daemon's rules, the time arithmetic | the package's own build, `ci/build-package.sh` | a `test_*.py` for pytest; they live with their package because its build runs them |
 | (every package) | Each package builds twice into the same bytes | `tests/run reproducible` | nothing to add: every package in `packages/` is included |
 | `acceptance/` | A stock Debian that installs the packages: the archive, the daemon, children, time and the lock on real logind sessions, updates through the daemon | `tests/run acceptance`, inside the VM | a `.sh` file sourced with `check "<what>" <command>`, or an executable that prints its own PASS or FAIL lines and exits with how many failed |
-| `session/` | A machine rebooted into Kidux, driven from outside by keyboard: every screen, every door, the boot, in Spanish; `session-en` the same machine set up in English | `tests/run session`, `tests/run session-en` | a Python file with `run(machine)`, using `tests/lib/sessionlib.py` |
+| `session/` | A machine rebooted into Kidux, driven from outside by keyboard: every screen, every door, the boot, in Spanish; `session-en` the same machine set up in English, `session-fr` in French, typed on its AZERTY keyboard | `tests/run session`, `tests/run session-en`, `tests/run session-fr` | a Python file with `run(machine)`, using `tests/lib/sessionlib.py` |
 | (the image) | Kidux's image installs on an empty disk under UEFI and a BIOS, starts under Secure Boot, and the installed machine passes the first-start tests of `session/` (docs/dev/image.md) | `tests/run install`, after `ci/build-image.sh` | nothing to add: `lib/install-vm.py` drives the installer and runs `session/02` to `05` |
 
 `lib/` is not tests: it is what the runners are made of. `lib/project.sh`,
@@ -111,16 +111,24 @@ section 5).
 - **Something only a machine running Kidux shows, a screen above all:** a
   file in `session/`, numbered where it belongs. Take a picture of every new
   screen with `machine.screenshot("<name>")`, the name written out, not
-  put together from a variable, since the English run finds the tests to
-  run by that name in their source; and list the picture in
+  put together from a variable, since the runs in other languages find
+  the tests to run by that name in their source; and list the picture in
   `tests/lib/doc-screenshots.txt` if the user guide should show it.
   The battery runs every session test on a machine set up in Spanish, and
   on one set up in English (`tests/run session-en`, or `KIDUX_VM_LANGUAGE=en`
   for the quick loop) the tests that take a picture the guide shows, those
   that set the machine up and the one that says every screen fits, marked
   `EVERY_LANGUAGE = True` (`tests/lib/session-vm.py`; `KIDUX_VM_EVERY_TEST=1`
-  runs them all). What depends on the language, a locale, a word, is read
-  from `sessionlib.SPEAKS`, never written in the test.
+  runs them all); `tests/run session-fr`, or `KIDUX_VM_LANGUAGE=fr`, runs
+  the same tests in French. What depends on the language, a locale, a
+  word, is read from `sessionlib.SPEAKS`, never written in the test, and
+  the words a test looks for are the catalogues' and the lessons' own.
+  Kidux's languages are named in one place, `sessionlib.LANGUAGES`, which
+  `tests/run` reads. `machine.type` types on the machine's keyboard, its
+  language's: a character by the key that gives it there, as
+  `sessionlib.KEYBOARD_KEYS` says for the Spanish keyboard and the French
+  one, AZERTY, whose digits are shifted and whose vowels with a circumflex
+  take the dead key first.
 
 The session machine has a USB controller with nothing on it.
 `machine.plug(image, name)` puts a stick in, its contents a raw disk image

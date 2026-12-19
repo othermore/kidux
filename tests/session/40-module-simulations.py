@@ -36,7 +36,8 @@ from sessionlib import (
 
 MODULE = "simulations"
 #: The page's title, and the first simulation's, in each language.
-TITLES = {"es": ("Simulaciones", "Haz un Diez"), "en": ("Simulations", "Make a Ten")}
+TITLES = {"es": ("Simulaciones", "Haz un Diez"), "en": ("Simulations", "Make a Ten"),
+          "fr": ("Simulations", "Faire un dix")}
 #: The room above the launcher's bar, and the bar; the page's own bar over
 #: an open simulation is the same colour, along the top.
 ABOVE_THE_BAR = (0.0, 0.0, 1.0, 0.92)

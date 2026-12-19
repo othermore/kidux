@@ -123,13 +123,13 @@ def still_unlocked(machine) -> bool:
 
 # --- opening ---------------------------------------------------------------------
 
-def test_the_panel_opens_the_files_with_every_child_and_the_machines_language(machine):
+def test_the_panel_opens_the_files_with_every_child_and_the_machines_language_and_keyboard(machine):
     machine.call(GREETER, "Tools1", "OpenFiles", machine.token, "wayland-0")
 
     tool, arguments = machine.tools.started[0]
     assert tool == "files"
-    assert arguments[:2] == ["wayland-0", "en_US.UTF-8"]
-    assert sorted(arguments[2:]) == ["ana=Ana", "luis=Luis Ángel"]
+    assert arguments[:3] == ["wayland-0", "en_US.UTF-8", "us"]
+    assert sorted(arguments[3:]) == ["ana=Ana", "luis=Luis Ángel"]
     assert machine.call(GREETER, "Tools1", "State") == "files"
     assert ("files opened", "ok", {"caller": paths.GREETER_USER}) in machine.audit
 
@@ -355,12 +355,21 @@ def test_a_childs_ids_come_first_in_the_mapping():
     assert files.idmap(3001, 3001, 110, 115) == "X-mount.idmap=u:3001:110:1 g:3001:115:1"
 
 
-def test_kidux_files_takes_a_display_a_language_and_children():
-    assert files.parse(["wayland-0", "es_ES.UTF-8", "ana=Ana", "luis=Luis = L"]) == (
-        "wayland-0", "es_ES.UTF-8", [("ana", "Ana"), ("luis", "Luis = L")])
-    for wrong in (["x", "es"], ["wayland-0"], ["wayland-0", "es", "../root=x"]):
+def test_kidux_files_takes_a_display_a_language_a_keyboard_and_children():
+    assert files.parse(["wayland-0", "es_ES.UTF-8", "es", "ana=Ana", "luis=Luis = L"]) == (
+        "wayland-0", "es_ES.UTF-8", "es", [("ana", "Ana"), ("luis", "Luis = L")])
+    assert files.parse(["wayland-0", "fr_FR.UTF-8", "ch:fr"]) == (
+        "wayland-0", "fr_FR.UTF-8", "ch:fr", [])
+    for wrong in (["x", "es", "es"], ["wayland-0", "es"], ["wayland-0", "es", "../es"],
+                  ["wayland-0", "es", "es", "../root=x"], ["wayland-0", "es", "ch:"]):
         with pytest.raises(ValueError):
             files.parse(wrong)
+
+
+def test_the_file_manager_types_on_the_machines_keyboard():
+    assert files.keyboard_environment("fr") == {"XKB_DEFAULT_LAYOUT": "fr"}
+    assert files.keyboard_environment("ch:fr") == {"XKB_DEFAULT_LAYOUT": "ch",
+                                                   "XKB_DEFAULT_VARIANT": "fr"}
 
 
 # --- the text console (D128) ------------------------------------------------------

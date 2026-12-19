@@ -46,7 +46,7 @@ FIRST_LESSON = "0.88,0.13"
 FOLD = "0.96,0.045"
 BAR_GUIDE = "0.66,0.965"
 #: The folder Kig's missions are copied to, in each language.
-MISSIONS = {"es": "Misiones de Kig", "en": "Missions of Kig"}
+MISSIONS = {"es": "Misiones de Kig", "en": "Missions of Kig", "fr": "Missions de Kig"}
 
 
 def guide_logged(text: str) -> int:

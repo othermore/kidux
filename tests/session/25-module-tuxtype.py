@@ -4,14 +4,17 @@ Installed through the daemon, as the panel installs it, and switched on for
 Leo from the command line. Leo opens it by keyboard: it comes up in a
 window of its own, through XWayland, its pictures scaled to fill the room
 above the bar, Kidux's build of Tux Typing (kidux-tuxtype, D113) with
-Kidux's theme of Leo's language (`--theme kidux-es`, or `kidux-en`), and
-its home the module's own directory, not Leo's. Its Lessons list Kidux's
-lessons in Leo's language, and the first one opens and starts its practice
-when P is pressed. Leo types a whole lesson, as a child does, and the
-practice takes every key and lights every finger: in Spanish, the ñ of the
-second lesson all the way through, and the accented vowels of the
-thirteenth, typed with the dead key, without an error. Alt+F4 closes it,
-the launcher comes back, and the daemon removes it.
+Kidux's theme of Leo's language (`--theme kidux-es`, `kidux-en` or
+`kidux-fr`), and its home the module's own directory, not Leo's. Its
+Lessons list Kidux's lessons in Leo's language, and the first one opens
+and starts its practice when P is pressed. Leo types a whole lesson, as a
+child does, on the keyboard of the machine's language, and the practice
+takes every key and lights every finger: in Spanish, the ñ of the second
+lesson all the way through, and the accented vowels of the thirteenth,
+typed with the dead key of the acute accent, without an error; in French,
+on AZERTY, the vowels with a circumflex of the fifteenth, typed with its
+dead key, without an error. Alt+F4 closes it, the launcher comes back, and
+the daemon removes it.
 """
 
 import time
@@ -58,7 +61,11 @@ NO_FINGER = "has no valid finger"
 COURSE = tomllib.loads((REPO / "packages" / "kidux-module-tuxtype" / "lessons"
                         / f"{SPEAKS['lang']}.toml").read_text(encoding="utf-8"))["lesson"]
 #: The first lesson's file, as the list shows it and Tux Typing logs it.
-FIRST = {"es": "Lección 01 - a s d f.xml", "en": "Lesson 01 - a s d f.xml"}
+FIRST = {"es": "Lección 01 - a s d f.xml", "en": "Lesson 01 - a s d f.xml",
+         "fr": "Leçon 01 - q s d f.xml"}
+#: The lesson whose practice is typed with a dead key, by language: the
+#: acute accent's in Spanish, the circumflex's in French.
+DEAD_KEY_LESSON = {"es": 13, "fr": 15}
 #: The lesson's pages, green; the practice has none of it. Its first page
 #: is a darker green, and the list of lessons is blue.
 LESSON_GREEN = (0x3F, 0x7F, 0x3F)
@@ -127,7 +134,7 @@ def run(machine: Machine) -> None:
     pid = tuxtype_pid()
     arguments = root(f"tr '\\0' ' ' < /proc/{pid}/cmdline").stdout
     environment = root(f"tr '\\0' '\\n' < /proc/{pid}/environ").stdout
-    theme = "--theme kidux-es" if SPEAKS["lang"] == "es" else "--theme kidux-en"
+    theme = f"--theme kidux-{SPEAKS['lang']}"
     report("in a window, with Kidux's theme of Leo's language, at home in its own directory",
            "--window" in arguments and "SDL_VIDEODRIVER=" not in environment
            and theme in arguments
@@ -181,8 +188,10 @@ def run(machine: Machine) -> None:
         time.sleep(4)
         return went_on
 
-    report("Leo types the first lesson whole, each practice going on to the next page",
-           whole(1), root("journalctl -b --no-pager -t kidux-module-tuxtype | tail -5").stdout)
+    report("Leo types the first lesson whole, each practice going on to the next page, "
+           "every key with its finger",
+           whole(1) and journal_count("kidux-module-tuxtype", NO_FINGER) == no_finger,
+           root("journalctl -b --no-pager -t kidux-module-tuxtype | tail -5").stdout)
 
     def open_lesson(number: int) -> None:
         """From the main menu, a lesson's first practice."""
@@ -204,12 +213,14 @@ def run(machine: Machine) -> None:
                whole(2) and journal_count("kidux-module-tuxtype", NO_FINGER) == no_finger,
                root(f"journalctl -b --no-pager -t kidux-module-tuxtype | grep -c '{NO_FINGER}'").stdout)
 
-        # The thirteenth's practice, of the accented vowels: the errors are
-        # 0 after its first key, a plain a, and still 0 once its line, with
-        # the dead key before each accented vowel, is typed.
-        open_lesson(13)
+    if SPEAKS["lang"] in DEAD_KEY_LESSON:
+        # The practice of the accented vowels: the errors are 0 after its
+        # first key, a plain vowel, and still 0 once its line, with the dead
+        # key before each accented vowel, is typed.
+        number = DEAD_KEY_LESSON[SPEAKS["lang"]]
+        open_lesson(number)
         machine.screenshot("module-tuxtype-lesson-accents")
-        drill = COURSE[12]["drill"]
+        drill = COURSE[number - 1]["drill"]
         machine.type(drill[0])
         time.sleep(2)
         begun = machine.screenshot("module-tuxtype-accents-begun")

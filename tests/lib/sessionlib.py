@@ -14,6 +14,7 @@ import shutil
 import socket
 import subprocess
 import time
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -45,13 +46,20 @@ LANGUAGES = {
            "blockly": "Blockly Games", "photography": "Photography",
            "kydux": "Kydux — A game for learning Python",
            "seed_port": 8003, "ssh_port": 2223, "machine": 2},
+    "fr": {"tabs": 2, "locale": "fr_FR.UTF-8", "keyboard": "fr", "lang": "fr",
+           "folders": ("Documents", "Téléchargements"),
+           "hello": "[Test] Bonjour", "done": "Terminé", "heading": "Bonjour !", "pak": "fr",
+           "saved": "bonjour.txt",
+           "blockly": "Jeux Blockly", "photography": "Photographie",
+           "kydux": "Kydux — A game for learning Python",
+           "seed_port": 8005, "ssh_port": 2226, "machine": 6},
 }
 #: The language the machine is set up in, and so of every screen and picture
 #: (KIDUX_VM_LANGUAGE): Spanish, the tests' own, unless it says otherwise.
 LANGUAGE = os.environ.get("KIDUX_VM_LANGUAGE", "es")
 SPEAKS = LANGUAGES[LANGUAGE]
 #: A run's files, and its pictures' names: `session` in Spanish,
-#: `session-en` in English.
+#: `session-en` in English, `session-fr` in French.
 RUN = "session" if LANGUAGE == "es" else f"session-{LANGUAGE}"
 DISK = VM / f"{RUN}.qcow2"
 KEY = VM / f"{RUN}_key"
@@ -82,7 +90,8 @@ ADULT_PASSWORD = "the adult password"
 #: stays the first picture.
 WIZARD_CHILD, WIZARD_CHILD_NAME, WIZARD_CHILD_PASSWORD = "nora", "Nora", "nora password"
 
-#: QEMU's names for the keys that are not their own character.
+#: QEMU's names for the keys that are not their own character. QEMU names
+#: a key by what the US keyboard has in its place.
 KEY_NAMES = {" ": "spc", "\n": "ret", "-": "minus", ".": "dot", ",": "comma", "/": "slash",
              ";": "semicolon"}
 #: What only the Spanish keyboard types, by the keys it has in the US
@@ -93,6 +102,32 @@ SPANISH_KEYS = {"ñ": ["semicolon"], "Ñ": ["shift-semicolon"],
                 **{accented: ["apostrophe", vowel] for accented, vowel in zip("áéíóú", "aeiou")},
                 **{accented: ["apostrophe", f"shift-{vowel}"]
                    for accented, vowel in zip("ÁÉÍÓÚ", "aeiou")}}
+#: The French keyboard, AZERTY, by the keys it has in the US keyboard's
+#: places: the a and the q, the z and the w changed round; the m where the
+#: US keyboard has the semicolon; the digits shifted, on a row whose keys
+#: give é, è, ç, à and punctuation; ù beside the m; and a vowel with a
+#: circumflex or a diaeresis as a child types it, the dead key right of the
+#: p, shifted for the diaeresis, and then the vowel.
+FRENCH_KEYS = {"a": ["q"], "A": ["shift-q"], "q": ["a"], "Q": ["shift-a"],
+               "z": ["w"], "Z": ["shift-w"], "w": ["z"], "W": ["shift-z"],
+               "m": ["semicolon"], "M": ["shift-semicolon"],
+               **{digit: [f"shift-{digit}"] for digit in "1234567890"},
+               "&": ["1"], "é": ["2"], '"': ["3"], "'": ["4"], "(": ["5"], "-": ["6"],
+               "è": ["7"], "_": ["8"], "ç": ["9"], "à": ["0"], ")": ["minus"], "=": ["equal"],
+               "+": ["shift-equal"], "$": ["bracket_right"], "ù": ["apostrophe"],
+               "*": ["backslash"], "<": ["less"], ">": ["shift-less"],
+               ",": ["m"], "?": ["shift-m"], ";": ["comma"], ".": ["shift-comma"],
+               ":": ["dot"], "/": ["shift-dot"], "!": ["slash"],
+               **{accented: ["bracket_left", key] for accented, key in zip("âêîôû", "qeiou")},
+               **{accented: ["bracket_left", f"shift-{key}"]
+                  for accented, key in zip("ÂÊÎÔÛ", "qeiou")},
+               **{accented: ["shift-bracket_left", key] for accented, key in zip("äëïöü", "qeiou")}}
+#: Each keyboard's own keys, by its layout; a character none of them names
+#: is typed by its US key.
+KEYBOARD_KEYS = {"es": SPANISH_KEYS, "fr": FRENCH_KEYS}
+#: The layout the machine types with: its language's (LANGUAGES), unless a
+#: runner that sets up a machine in another language says otherwise.
+KEYBOARD = SPEAKS["keyboard"]
 
 #: The pause after each key, a quick child's: QEMU holds a key down for a
 #: tenth of a second, and a screen needs a moment to take it.
@@ -263,7 +298,14 @@ class Machine:
         return _monitor_errors(said) or ("" if gone else f"{name} is still plugged in")
 
     def key(self, keys: str) -> None:
-        self.monitor(f"sendkey {keys}")
+        """Keys pressed together, by QEMU's names (KEY_NAMES); a letter, alone
+        or the last of them, as Ctrl+Q's q, is the key that gives that letter
+        on the machine's keyboard, KEYBOARD."""
+        *held, last = keys.split("-")
+        placed = KEYBOARD_KEYS.get(KEYBOARD, {}).get(last, [last])
+        if len(last) == 1 and last.isalpha() and len(placed) == 1:
+            last = placed[0]
+        self.monitor(f"sendkey {'-'.join([*held, last])}")
         time.sleep(KEY_PACE)
 
     def click(self) -> None:
@@ -275,13 +317,15 @@ class Machine:
         time.sleep(KEY_PACE)
 
     def type(self, text: str) -> None:
-        """Type on the machine's keyboard, one key at a time, as a child would."""
+        """Type on the machine's keyboard, KEYBOARD, one key at a time, as a
+        child would."""
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
             connection.connect(str(MONITOR))
             _answer(connection)
-            for character in text:
-                if character in SPANISH_KEYS:
-                    names = SPANISH_KEYS[character]
+            keys = KEYBOARD_KEYS.get(KEYBOARD, {})
+            for character in unicodedata.normalize("NFC", text):
+                if character in keys:
+                    names = keys[character]
                 else:
                     name = KEY_NAMES.get(character, character.lower())
                     names = [f"shift-{name}" if character.isupper() else name]
@@ -454,7 +498,7 @@ def test_identifier(number: int) -> str:
     fetch of the machine's says it, in place of the one its first start
     made (99kidux-test-machine): 1 the Spanish session machine, 2 the
     English one, 3 the acceptance machine, 4 the install test's, 5 the
-    machine of ci/vm/try.sh."""
+    machine of ci/vm/try.sh, 6 the French session machine."""
     return f"{number:032x}"
 
 def write_seed() -> None:

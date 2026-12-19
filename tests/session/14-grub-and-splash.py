@@ -142,10 +142,19 @@ def entries() -> dict:
 
 
 def second_entry(machine: Machine) -> None:
+    newest = root("uname -r").stdout.strip()
+    # The machine's own kernel alone first: a machine upgraded since its
+    # image was made keeps the kernel it had, which would be the version
+    # before in BEFORE's place.
+    kept = root("dpkg-query -W -f='${db:Status-Abbrev} ${Package}\\n' 'linux-image-[0-9]*' "
+                "| awk '$1 == \"ii\" && $2 !~ /cloud/ { print $2 }'").stdout.split()
+    others = [package for package in kept if package != f"linux-image-{newest}"]
+    if others:
+        root(f"DEBIAN_FRONTEND=noninteractive apt-get purge -y {' '.join(others)} >/dev/null 2>&1",
+             timeout=600)
     installed = root(f"DEBIAN_FRONTEND=noninteractive apt-get install -y "
                      f"-o DPkg::Lock::Timeout=600 {BEFORE} 2>&1 | tail -2", timeout=900)
     found = entries()
-    newest = root("uname -r").stdout.strip()
     report("with a kernel before the newest, Kidux (the version before) joins Kidux, both "
            "unrestricted",
            set(found) == {"kidux", "kidux-previous"}

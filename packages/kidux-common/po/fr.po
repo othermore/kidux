@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kidux 0.1.0\n"
 "Report-Msgid-Bugs-To: info@kidux.org\n"
-"POT-Creation-Date: 2026-12-09 14:28-0500\n"
+"POT-Creation-Date: 2026-12-14 19:39+0100\n"
 "PO-Revision-Date: 2026-11-09 17:34-0500\n"
 "Last-Translator: Arnaud Duplessier <arnaud@quarantedeux.org>\n"
 "Language-Team: French\n"
@@ -220,7 +220,7 @@ msgid "The computer is being updated. Wait a moment and try again."
 msgstr ""
 "L'ordinateur est en train de se mettre à jour. Attends un peu et réessaie."
 
-#: packages/kidux-daemon/kiduxd/files.py:48
+#: packages/kidux-daemon/kiduxd/files.py:49
 #: packages/kidux-greeter/kidux_greeter/words.py:78
 msgid "Children"
 msgstr "Enfants"

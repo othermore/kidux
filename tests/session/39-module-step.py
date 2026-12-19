@@ -43,7 +43,8 @@ ABOVE_THE_BAR = (0.0, 0.0, 1.0, 0.92)
 #: Step's room, left of its guide's pane.
 STEP_ROOM = (0.0, 0.0, 0.6, 0.92)
 #: Lesson 1's mission, as the guide copies it into Leo's Documents.
-MISSION = {"es": "Misiones de Step/caida.step", "en": "Missions of Step/fall.step"}
+MISSION = {"es": "Misiones de Step/caida.step", "en": "Missions of Step/fall.step",
+           "fr": "Missions de Step/chute.step"}
 BAR = (0xF2, 0xE2, 0xCC)
 BAR_BOX = (0.0, 0.94, 1.0, 1.0)
 

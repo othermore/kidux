@@ -5,7 +5,8 @@
 #   tests/run project session         just those kinds
 #   tests/run reproducible kidux-base one package built twice
 #   tests/run session --stop          power off a session machine left running
-#   tests/run session-en --stop       the same, for the English one
+#   tests/run session-en --stop       the same, for the English one; session-fr
+#                                     for the French one
 #
 # The quick loop, for trying a change in minutes (tests/README.md):
 #
@@ -18,6 +19,8 @@
 #   acceptance     a stock Debian VM installs the packages: tests/acceptance/
 #   session        a VM rebooted into Kidux, driven by keyboard: tests/session/
 #   session-en     the same, the machine set up in English
+#   session-fr     the same, the machine set up in French, on an AZERTY keyboard
+#                  (a session run a language: tests/lib/sessionlib.py, LANGUAGES)
 #   install        Kidux's image installs on a VM, which starts into Kidux:
 #                  tests/lib/install-vm.py, after ci/build-image.sh
 #
@@ -36,9 +39,13 @@ cd "$HERE/.."
 if [ "${1:-}" = session ] && [ "${2:-}" = --stop ]; then
     exec "$HERE/lib/session-vm.py" --stop
 fi
-if [ "${1:-}" = session-en ] && [ "${2:-}" = --stop ]; then
-    KIDUX_VM_LANGUAGE=en exec "$HERE/lib/session-vm.py" --stop
-fi
+case "${1:-}" in
+    session-*)
+        if [ "${2:-}" = --stop ]; then
+            KIDUX_VM_LANGUAGE="${1#session-}" exec "$HERE/lib/session-vm.py" --stop
+        fi
+        ;;
+esac
 
 if [ "${1:-}" = unit ]; then
     shift
@@ -55,7 +62,13 @@ if [ "${1:-}" = reproducible ] && [ "$#" -gt 1 ]; then
     exec "$HERE/lib/reproducible.sh" "$@"
 fi
 
-kinds="${*:-project reproducible acceptance session session-en}"
+#: A session run a language (tests/lib/sessionlib.py's LANGUAGES, the one
+#: place that names them): `session` in Spanish, `session-<language>` in
+#: the others.
+sessions="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import sessionlib
+print(*("session" if language == "es" else f"session-{language}"
+        for language in sessionlib.LANGUAGES))' "$HERE/lib")"
+kinds="${*:-project reproducible acceptance $sessions}"
 failed=0
 summary=""
 
@@ -66,7 +79,12 @@ for kind in $kinds; do
         reproducible) runner="$HERE/lib/reproducible.sh" ;;
         acceptance) runner="$HERE/lib/acceptance-vm.sh" ;;
         session) runner="$HERE/lib/session-vm.py" ;;
-        session-en) runner="$HERE/lib/session-vm.py"; language=en ;;
+        session-*)
+            case " $sessions " in
+                *" $kind "*) runner="$HERE/lib/session-vm.py"; language="${kind#session-}" ;;
+                *) echo "$0: no language called '${kind#session-}'" >&2; exit 2 ;;
+            esac
+            ;;
         install) runner="$HERE/lib/install-vm.py" ;;
         *)
             echo "$0: no kind of test called '$kind'" >&2

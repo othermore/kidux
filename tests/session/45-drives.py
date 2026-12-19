@@ -27,6 +27,7 @@ use, in the session's language, and the stick stays; let go, it is taken
 out, and the bubble says it may go.
 """
 
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -366,7 +367,9 @@ def run(machine: Machine) -> None:
                     "'/media/KIDUX 2'").stdout.strip()
     report("the eject button of a module's file window, on a stick in use, says why in "
            "the session's words, and the stick stays",
-           "«KIDUX 2»" in said and said != "unmounted" and options("/media/KIDUX 2") != set(),
+           # French puts a space inside its guillemets.
+           re.search(r"«\s?KIDUX 2\s?»", said) is not None and said != "unmounted"
+           and options("/media/KIDUX 2") != set(),
            said + drive_log())
     root(f"systemctl stop {HOLDER}")
     taken = journal_count("kidux-launcher", "drives: KIDUX 2 was taken out")

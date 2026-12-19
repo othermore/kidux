@@ -1214,8 +1214,8 @@ is open, and closes it as `closed` when the unit has ended.
 
 **The files** are `kidux-files.service`, a transient unit run as root,
 whose program is `/usr/libexec/kidux-files <display> <language>
-<username>=<name>...`, the machine's language and every child with the
-name a person reads (`kiduxd/files.py`). In the unit's own mount namespace
+<keyboard> <username>=<name>...`, the machine's language and keyboard and
+every child with the name a person reads (`kiduxd/files.py`). In the unit's own mount namespace
 (`PrivateMounts=yes`), where a drive mounted later still appears, it
 mounts a tmpfs at `/run/<Children>`, the unit's runtime directory, named
 *Children* in the machine's language (`/run/Niños`) so that Thunar's
@@ -1241,9 +1241,11 @@ over what the file manager would offer and must not: the programs of
 and *Set as wallpaper*), and *Send to*'s programs. Then, with `setpriv`,
 as `_greetd` with no capability and `no_new_privs`: a session bus of its
 own (`dbus-run-session`) and on it labwc, with the configuration of
-`/usr/share/kidux/labwc/files` (kidux-session), as a program of the
-trusted screen's `cage`, running Thunar at the view and ending with it
-(`labwc -S`). `cage` 0.2 never shows a program's second window, so every
+`/usr/share/kidux/labwc/files` (kidux-session) and the machine's keyboard
+(`XKB_DEFAULT_LAYOUT`, and `XKB_DEFAULT_VARIANT` for a variant), as a
+program of the trusted screen's `cage`, running Thunar at the view and
+ending with it (`labwc -S`): a nested labwc takes the keyboard from its
+own environment, not from the compositor it draws in. `cage` 0.2 never shows a program's second window, so every
 question, name field and progress window of a file manager under it would
 be made and never shown; labwc shows them over Thunar's main window,
 which fills the screen under a title bar and its close button
