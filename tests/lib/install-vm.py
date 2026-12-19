@@ -11,23 +11,22 @@ its first start (tests/session/02 to 05) run on it, as on the session
 machine installed on Debian. Then the same image installs once more on a
 computer that starts with a BIOS, which must reach the first start too, and
 starts under Secure Boot, as the installed system does; and once more under
-UEFI from the boot menu's English entry, for the English pictures and the
-English trial image.
+UEFI from each of the boot menu's other entries, English and French, for
+their pictures and their trial images.
 
-Every picture is left in build/vm/install-NN-<screen>.png, the English
-installation's in build/vm/install-en-NN-<screen>.png; those the user
-guide shows are listed in tests/lib/doc-screenshots.txt, and the release
-copies them. The disks the two UEFI installations made are kept, as
-build/vm/install.qcow2 and build/vm/install-en.qcow2, prepared and the
-first start not done: the trial images are made from them, the Spanish one
-from the first and the English one from the second
+Every picture is left in build/vm/install-NN-<screen>.png, another
+language's installation's in build/vm/install-<language>-NN-<screen>.png;
+those the user guide shows are listed in tests/lib/doc-screenshots.txt, and
+the release copies them. The disks the UEFI installations made are kept,
+build/vm/install.qcow2 and build/vm/install-<language>.qcow2, prepared and
+the first start not done: each language's trial image is made from its own
 (ci/build-trial-image.py).
 
 To be reached by the tests, the installed system gets what a session
 machine's cloud-init gives it, and nothing else, before it first starts: an
 SSH server with the tests' key for the administrator, `ana`, or `anna` on
-the English installation, whom the tests reach the machine as, sudo
-without a password for them, the name of the
+the English and French installations, whom the tests reach the machine as,
+sudo without a password for them, the name of the
 development archive's address, and its usage identifier, sixteen zeros and
 4 (sessionlib.test_identifier). A helper machine, the session machines'
 Debian, writes them onto the disk, which the installed system never sees
@@ -50,8 +49,8 @@ from sessionlib import BASE, REPO, VM, Machine, report, ssh, up, wait
 
 RUN = "install"
 DISK = VM / f"{RUN}.qcow2"
-#: The English installation's disk, for the English trial image.
-ENGLISH_DISK = VM / f"{RUN}-en.qcow2"
+#: Each language's installation's disk, for its trial image.
+DISKS = {"es": DISK, "en": VM / f"{RUN}-en.qcow2", "fr": VM / f"{RUN}-fr.qcow2"}
 BIOS_DISK = VM / f"{RUN}-bios.qcow2"
 KEY = VM / f"{RUN}_key"
 HELPER = VM / f"{RUN}-helper.qcow2"
@@ -84,20 +83,28 @@ STEPS = ("welcome", "location", "keyboard", "partitions", "users", "summary", "i
          "finish")
 #: The first start's language buttons, on its cream (tests/session/03).
 BUTTON = (0xeb, 0xe2, 0xd5)
-#: Where the first of them, English, is.
-FIRST_BUTTON = (0.40, 0.555, 0.49, 0.62)
+#: Where the first of them, English, is, of the three in a row.
+FIRST_BUTTON = (0.35, 0.56, 0.42, 0.62)
 #: The administrator the installer makes, in each language: a name, from
 #: which it suggests the login, `ana` or `anna`, and a password.
-ADMIN_NAMES = {"es": "Ana", "en": "Anna"}
-ADMINS = {"es": "ana", "en": "anna"}
+ADMIN_NAMES = {"es": "Ana", "en": "Anna", "fr": "Anna"}
+ADMINS = {"es": "ana", "en": "anna", "fr": "anna"}
 sessionlib.USER = ADMINS["es"]
 ADMIN_PASSWORD = "the admin password"
+#: The keyboard each of the boot menu's entries gives the installer
+#: (image/grub/grub.cfg), which the administrator's name and password are
+#: typed on.
+KEYBOARDS = {"es": "es", "en": "us", "fr": "fr"}
 #: The installer's *Next*, by the letter its button underlines.
-NEXT = {"es": "alt-s", "en": "alt-n"}
-#: The boot menu's highlight, GRUB's light gray, on its first entry and on
-#: its second, the English one.
+NEXT = {"es": "alt-s", "en": "alt-n", "fr": "alt-s"}
+#: The installations from the boot menu's entries other than the first,
+#: by the language's name in the checks.
+OTHERS = {"en": "English", "fr": "French"}
+#: The boot menu's highlight, GRUB's light gray, on each language's entry:
+#: Spanish, English and French, one under the other.
 HIGHLIGHT = (152, 152, 152)
-MENU_ROWS = {"es": (0.2, 0.228, 0.8, 0.246), "en": (0.2, 0.252, 0.8, 0.27)}
+MENU_ROWS = {"es": (0.2, 0.228, 0.8, 0.246), "en": (0.2, 0.252, 0.8, 0.27),
+             "fr": (0.2, 0.276, 0.8, 0.294)}
 #: How long an installation may take, copying and all.
 INSTALL_MINUTES = 30
 
@@ -175,9 +182,10 @@ def boot_menu(machine: Machine, prefix: str, language: str) -> bool:
     """The image's boot menu, under UEFI: its entry in `language` chosen,
     photographed, and started."""
     shown = machine.showing(HIGHLIGHT, MENU_ROWS["es"], share=0.5, seconds=60)
-    if language == "en":
+    for _ in range(list(MENU_ROWS).index(language)):
         machine.key("down")
-        shown = shown and machine.showing(HIGHLIGHT, MENU_ROWS["en"], share=0.5, seconds=10)
+    if language != "es":
+        shown = shown and machine.showing(HIGHLIGHT, MENU_ROWS[language], share=0.5, seconds=10)
     machine.screenshot(f"{prefix}boot-menu")
     machine.key("ret")
     return shown
@@ -187,7 +195,8 @@ def install(machine: Machine, iso: Path, disk: Path, firmware: str, prefix: str,
             language: str = "es") -> bool:
     """The image's installer, from its boot menu's entry in `language`, to
     the end of the installation."""
-    label = firmware if language == "es" else f"{firmware}, in English"
+    label = firmware if language == "es" else f"{firmware}, in {OTHERS[language]}"
+    sessionlib.KEYBOARD = KEYBOARDS[language]
     fresh_disk(disk)
     qemu(machine, disk, firmware, iso)
     if firmware == "uefi" and not report(
@@ -352,7 +361,9 @@ def main(argv: list[str]) -> int:
         print("tests/run install: no image; ci/build-image.sh makes one", file=sys.stderr)
         return 1
     print(f"==> {iso.name}", flush=True)
-    for old in [*VM.glob(f"{RUN}-[0-9][0-9]-*.png"), *VM.glob(f"{RUN}-en-[0-9][0-9]-*.png")]:
+    for old in [*VM.glob(f"{RUN}-[0-9][0-9]-*.png"),
+                *(picture for language in OTHERS
+                  for picture in VM.glob(f"{RUN}-{language}-[0-9][0-9]-*.png"))]:
         old.unlink()
     machine = Machine()
     try:
@@ -415,14 +426,16 @@ def main(argv: list[str]) -> int:
             power_off(machine)
         BIOS_DISK.unlink(missing_ok=True)
 
-        # The boot menu's English entry under UEFI, for the English
-        # pictures, on a machine whose pictures are its own, and kept,
-        # prepared as the Spanish one is, for the English trial image.
-        sessionlib.RUN = f"{RUN}-en"
-        sessionlib.USER = ADMINS["en"]
-        if install(machine, iso, ENGLISH_DISK, "uefi", "uefi-", "en"):
-            prepare(ENGLISH_DISK)
+        # The boot menu's English and French entries under UEFI, for their
+        # pictures, each on a machine whose pictures are its own, and kept,
+        # prepared as the Spanish one is, for their trial images.
+        for language in OTHERS:
+            sessionlib.RUN = f"{RUN}-{language}"
+            sessionlib.USER = ADMINS[language]
+            if install(machine, iso, DISKS[language], "uefi", "uefi-", language):
+                prepare(DISKS[language])
         sessionlib.RUN, sessionlib.USER = RUN, ADMINS["es"]
+        sessionlib.KEYBOARD = KEYBOARDS["es"]
     finally:
         power_off(machine)
     return sessionlib.failures

@@ -35,8 +35,9 @@ What the image holds:
 | `EFI/boot/` | the same two, on the image itself |
 
 The boot menu has *Instalar Kidux* first, the default after ten seconds,
-then *Install Kidux*, and the two again with `nomodeset` under *Gráficos
-seguros / Safe graphics*. Each entry passes `boot=live`, `kidux.live`, and
+then *Install Kidux* and *Installer Kidux*, and the three again with
+`nomodeset` under *Gráficos seguros / Safe graphics / Mode graphique sans
+échec*. Each entry passes `boot=live`, `kidux.live`, and
 the installer's language and keyboard as `kidux.lang=` and
 `kidux.keyboard=`.
 
@@ -162,23 +163,24 @@ modules Calamares has, and the scripts' behaviour with stand-ins.
    too.
 5. Under a BIOS, the image installs again, and the disk starts to the
    first start.
-6. Under UEFI once more, from the boot menu's English entry, with the
-   administrator Anna, `anna`, for the English pictures, and the helper
-   prepares that disk too.
+6. Under UEFI twice more, from the boot menu's English entry and from its
+   French one, each with the administrator Anna, `anna`, typed on the
+   entry's keyboard, for their pictures, and the helper prepares those
+   disks too.
 
-Every picture is `build/vm/install-NN-<screen>.png`, the English
-installation's `build/vm/install-en-NN-<screen>.png`; the boot menu and
-the installer's pages that the user guide shows are listed in
+Every picture is `build/vm/install-NN-<screen>.png`, another language's
+installation's `build/vm/install-<language>-NN-<screen>.png`; the boot
+menu and the installer's pages that the user guide shows are listed in
 `tests/lib/doc-screenshots.txt`, and the release run copies them, as it
 copies the session's. The disks of steps 1 and 6 are kept, prepared and
-not yet started, for the trial images: `build/vm/install.qcow2` and
-`build/vm/install-en.qcow2`.
+not yet started, for the trial images: `build/vm/install.qcow2`,
+`build/vm/install-en.qcow2` and `build/vm/install-fr.qcow2`.
 
 ## 5. The trial images
 
-`ci/build-trial-image.py [es|en]` makes, for each language, from a copy
+`ci/build-trial-image.py [es|en|fr]` makes, for each language, from a copy
 of the disk the install test left in that language, `build/vm/install.qcow2`
-or `build/vm/install-en.qcow2`, so that the system under Kidux, its locale
+or `build/vm/install-<language>.qcow2`, so that the system under Kidux, its locale
 and keyboard, are the language's as its installer wrote them:
 
 1. The machine starts and gets, for the while it is made, the development
@@ -227,8 +229,8 @@ itself from `apt.kidux.org` like any Kidux machine.
 The images are published at `https://iso.kidux.org`, the hosting's folder
 `iso` beside `apt`, over the same SFTP and credentials as the archive.
 `ci/publish-image.sh` takes the release's files, those of the version of
-`kidux-base` the stable suite holds, and refuses unless all five are
-there, the installer and the four trial images; `--dev` takes the newest
+`kidux-base` the stable suite holds, and refuses unless all seven are
+there, the installer and the six trial images; `--dev` takes the newest
 `~dev` build's, whichever were made; a name, that build's:
 
 1. Writes `<name>.SHA256SUMS` and signs it, `<name>.SHA256SUMS.sign`,
@@ -279,8 +281,10 @@ Usage identifiers say which machines are not families':
 | `00…03` | the acceptance machine |
 | `00…04` | the install test's machine |
 | `00…05` | the machine of `ci/vm/try.sh` |
+| `00…06` | the French session machine |
 | `ff…01` | the Spanish trial image, every copy of it |
 | `ff…02` | the English trial image, every copy of it |
+| `ff…03` | the French trial image, every copy of it |
 
 A test machine's identifier is sixteen zeros and its number, sent by
 `/etc/apt/apt.conf.d/99kidux-test-machine` from its first boot

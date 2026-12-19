@@ -19,7 +19,7 @@ The image comes prepared with these details, so that you can start trying it as 
 | **The administrator** | Is the account `anna`, with the password `kidux`. It is for the text console, which a normal trial never needs. |
 | **Learning modules** | Leo has six modules installed and switched on: BASIC, Tux Typing, Scratch, GCompris, Simulations and Kig. The others can be installed from the adult panel. |
 | **Time** | Leo has no time limit at all, so that you can try at leisure. If you want to see how the limits work, the adult panel lets you set one. |
-| **Languages** | There are two images: one in Spanish and one in English. |
+| **Languages** | There are three images: one in Spanish, one in English and one in French. |
 | **What it needs** | About 4 GB of memory free for the emulator, and around 10 GB of disk space. On a Mac with an Apple processor, also several processor cores for the emulator: four or more. |
 
 Once it has started, Kidux shows its sign-in screen with Leo's picture. After Leo's password is typed, their screen appears with the six modules:
@@ -39,7 +39,7 @@ There are two image formats, because each emulator prefers its own. The `.ova` f
 | **Mac with an Apple processor** (M1 and later) | [UTM](https://mac.getutm.app/), free | [kidux-trial-en.qcow2](https://iso.kidux.org/kidux-trial-en.qcow2) |
 | **Linux** | QEMU, or else VirtualBox | The `.qcow2` for QEMU, or the `.ova` for VirtualBox |
 
-The Spanish images are called `kidux-trial-es.ova` and `kidux-trial-es.qcow2`, and they are at the same address. Each file is about 1.5 GB.
+The Spanish images are called `kidux-trial-es.ova` and `kidux-trial-es.qcow2`, the French ones `kidux-trial-fr.ova` and `kidux-trial-fr.qcow2`, and they are at the same address. Each file is about 1.5 GB.
 
 If you want to check that the download arrived whole, the SHA-256 sums of every image are in [SHA256SUMS](https://iso.kidux.org/SHA256SUMS). Bear one detail in mind: each file's full name includes the version of Kidux, and that full name is the one that appears in the list of sums and the one a browser saves the file under. If your download program saved it under the link's short name instead, look in the list for the line of its language and its format, and compare the sum by hand.
 

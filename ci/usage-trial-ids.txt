@@ -5,3 +5,4 @@
 # are trials whether listed or not.
 ffffffffffffffffffffffffffffff01   # the Spanish trial image
 ffffffffffffffffffffffffffffff02   # the English trial image
+ffffffffffffffffffffffffffffff03   # the French trial image

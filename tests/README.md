@@ -18,7 +18,7 @@ everything that checks something and says PASS or FAIL lives here.
 | (every package) | Each package builds twice into the same bytes | `tests/run reproducible` | nothing to add: every package in `packages/` is included |
 | `acceptance/` | A stock Debian that installs the packages: the archive, the daemon, children, time and the lock on real logind sessions, updates through the daemon | `tests/run acceptance`, inside the VM | a `.sh` file sourced with `check "<what>" <command>`, or an executable that prints its own PASS or FAIL lines and exits with how many failed |
 | `session/` | A machine rebooted into Kidux, driven from outside by keyboard: every screen, every door, the boot, in Spanish; `session-en` the same machine set up in English, `session-fr` in French, typed on its AZERTY keyboard | `tests/run session`, `tests/run session-en`, `tests/run session-fr` | a Python file with `run(machine)`, using `tests/lib/sessionlib.py` |
-| (the image) | Kidux's image installs on an empty disk under UEFI and a BIOS, starts under Secure Boot, and the installed machine passes the first-start tests of `session/` (docs/dev/image.md) | `tests/run install`, after `ci/build-image.sh` | nothing to add: `lib/install-vm.py` drives the installer and runs `session/02` to `05` |
+| (the image) | Kidux's image installs on an empty disk under UEFI and a BIOS, and in English and in French under UEFI, starts under Secure Boot, and the Spanish installation passes the first-start tests of `session/` (docs/dev/image.md) | `tests/run install`, after `ci/build-image.sh` | nothing to add: `lib/install-vm.py` drives the installer and runs `session/02` to `05` |
 
 `lib/` is not tests: it is what the runners are made of. `lib/project.sh`,
 `lib/reproducible.sh`, `lib/acceptance-vm.sh`, `lib/session-vm.py` and
@@ -32,8 +32,9 @@ VMs use; `lib/sessionlib.py` is how session tests drive their machine;
 the website show, in each language. The guide's pictures of Debian's own
 installer, `install-debian-*.png`, are not Kidux's screens and no test takes
 them: they are from an installation of Debian 13.7 in a virtual machine, in
-each language, ended with the guide's own lines against the public archive,
-and are taken again by hand when Debian's installer changes.
+Spanish and in English, ended with the guide's own lines against the public
+archive, and are taken again by hand when Debian's installer changes. The
+French guide shows the English ones (D132).
 
 ## The order
 

@@ -19,7 +19,7 @@ La imagen viene preparada con estos datos, para que puedas empezar a probar nada
 | **El administrador** | Es la cuenta `ana`, con la contraseña `kidux`. Sirve para la consola de texto, que una prueba normal no necesita en ningún momento. |
 | **Módulos de aprendizaje** | Leo tiene instalados y activados seis módulos: BASIC, Tux Typing, Scratch, GCompris, Simulaciones y Kig. Desde el panel de adulto se pueden instalar los demás. |
 | **Tiempo** | Leo no tiene ningún límite de tiempo, para que puedas probar con calma. Si quieres ver cómo funcionan los límites, el panel de adulto permite ponerle uno. |
-| **Idiomas** | Hay dos imágenes: una en español y otra en inglés. |
+| **Idiomas** | Hay tres imágenes: una en español, otra en inglés y otra en francés. |
 | **Lo que necesita** | Unos 4 GB de memoria libres para el emulador, y alrededor de 10 GB de espacio en disco. En un Mac con procesador de Apple, además, varios núcleos de procesador para el emulador: cuatro o más. |
 
 Una vez arrancado, Kidux muestra su pantalla de entrada con el dibujo de Leo. Tras escribir la contraseña de Leo, aparece su pantalla con los seis módulos:
@@ -39,7 +39,7 @@ Hay dos formatos de imagen, porque cada emulador prefiere el suyo. El archivo `.
 | **Mac con procesador de Apple** (M1 y posteriores) | [UTM](https://mac.getutm.app/), gratuito | [kidux-trial-es.qcow2](https://iso.kidux.org/kidux-trial-es.qcow2) |
 | **Linux** | QEMU, o bien VirtualBox | El `.qcow2` para QEMU, o el `.ova` para VirtualBox |
 
-Las imágenes en inglés se llaman `kidux-trial-en.ova` y `kidux-trial-en.qcow2`, y están en la misma dirección. Cada archivo ocupa alrededor de 1,5 GB.
+Las imágenes en inglés se llaman `kidux-trial-en.ova` y `kidux-trial-en.qcow2`, las francesas `kidux-trial-fr.ova` y `kidux-trial-fr.qcow2`, y están en la misma dirección. Cada archivo ocupa alrededor de 1,5 GB.
 
 Si quieres comprobar que la descarga ha llegado entera, las sumas SHA-256 de todas las imágenes están en [SHA256SUMS](https://iso.kidux.org/SHA256SUMS). Ten en cuenta un detalle: el nombre completo de cada archivo incluye la versión de Kidux, y es con ese nombre completo con el que aparece en la lista de sumas y con el que lo guarda el navegador. Si tu programa de descarga lo ha guardado con el nombre corto del enlace, busca en la lista la línea que corresponde a su idioma y a su formato, y compara la suma a mano.
 

@@ -1,14 +1,14 @@
 #!/usr/bin/python3
 """Build the images to try Kidux in an emulator, from the installed disk.
 
-    ci/build-trial-image.py [es|en …]       both languages unless named
+    ci/build-trial-image.py [es|en|fr …]     every language unless named
 
 docs/dev/image.md, section 5. The disks tests/run install left,
-build/vm/install.qcow2 and build/vm/install-en.qcow2, are Kidux installed
-from the image by its own installer, from the boot menu's Spanish entry
-and its English one, and not yet started: each language's trial image is
-made from its own, so that the system under Kidux speaks the image's
-language too. A copy of it starts once more, and through the daemon, as
+build/vm/install.qcow2 and build/vm/install-<language>.qcow2, are Kidux
+installed from the image by its own installer, from the boot menu's
+Spanish, English and French entries, and not yet started: each language's
+trial image is made from its own, so that the system under Kidux speaks
+the image's language too. A copy of it starts once more, and through the daemon, as
 the adult panel does it, gets the trial's family: the adult password
 `kidux`, one child, Leo, password `leo`, and the modules TRIAL_MODULES
 names, switched on for Leo and installed from the suite the image was
@@ -16,7 +16,7 @@ built from, the development archive's, as the image's own packages were,
 so that a release's trial images carry the release's modules. Kidux
 speaks the image's language, and its usage identifier is the trial's own
 (ci/usage-trial-ids.txt): sixteen f's and 01 for Spanish, 02 for English,
-which every copy shares, so that the archive's usage page counts the
+03 for French, which every copy shares, so that the archive's usage page counts the
 trials apart from the families' machines. Then what the tests added to
 the disk goes (tests/lib/install-vm.py: the SSH server and its key, sudo
 without a password, the test machine's identifier and the development
@@ -75,9 +75,11 @@ TRIAL_MODULES = ("basic", "tuxtype", "scratch", "gcompris", "simulations", "kig"
 #: made there, whose password becomes the adult one too.
 LANGUAGES = {
     "es": {"locale": "es_ES.UTF-8", "keyboard": "es", "number": 1,
-           "disk": install_vm.DISK, "admin": install_vm.ADMINS["es"]},
+           "disk": install_vm.DISKS["es"], "admin": install_vm.ADMINS["es"]},
     "en": {"locale": "en_US.UTF-8", "keyboard": "us", "number": 2,
-           "disk": install_vm.ENGLISH_DISK, "admin": install_vm.ADMINS["en"]},
+           "disk": install_vm.DISKS["en"], "admin": install_vm.ADMINS["en"]},
+    "fr": {"locale": "fr_FR.UTF-8", "keyboard": "fr", "number": 3,
+           "disk": install_vm.DISKS["fr"], "admin": install_vm.ADMINS["fr"]},
 }
 
 
@@ -163,6 +165,7 @@ def tried(qcow2: Path, language: str) -> bool:
     """The image started as the page on trying Kidux says, without writing
     to it: the sign-in screen with Leo, then Leo's own screen."""
     sessionlib.RUN = f"trial-{language}"
+    sessionlib.KEYBOARD = install_vm.KEYBOARDS[language]
     for old in sessionlib.VM.glob(f"trial-{language}-[0-9][0-9]-*.png"):
         old.unlink()
     sessionlib.MONITOR.unlink(missing_ok=True)

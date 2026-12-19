@@ -19,7 +19,7 @@ L'image arrive préparée avec ces informations, pour que tu puisses commencer �
 | **L'administrateur** | Est le compte `anna`, avec le mot de passe `kidux`. Il sert pour la console texte, dont un essai normal n'a jamais besoin. |
 | **Modules d'apprentissage** | Leo a six modules installés et activés : BASIC, Tux Typing, Scratch, GCompris, Simulations et Kig. Les autres peuvent être installés depuis l'espace adulte. |
 | **Temps** | Leo n'a aucune limite de temps, pour que tu puisses essayer tranquillement. Si tu veux voir comment fonctionnent les limites, l'espace adulte permet d'en fixer une. |
-| **Langues** | Il y a deux images : une en espagnol et une en anglais. Pour essayer Kidux en français, prends l'image anglaise, puis, dans l'espace adulte, choisis Français comme langue de l'ordinateur dans la page **Système**, et comme langue de Leo dans la page **Enfants**. |
+| **Langues** | Il y a trois images : une en espagnol, une en anglais et une en français. |
 | **Ce qu'il faut** | Environ 4 Go de mémoire libres pour l'émulateur, et environ 10 Go d'espace disque. Sur un Mac avec un processeur Apple, il faut aussi plusieurs cœurs de processeur pour l'émulateur : quatre ou plus. |
 
 Une fois démarré, Kidux affiche son écran de connexion avec l'image de Leo. Une fois le mot de passe de Leo tapé, son écran apparaît avec les six modules :
@@ -34,12 +34,12 @@ Il existe deux formats d'image, parce que chaque émulateur préfère le sien. L
 
 | Ton ordinateur | L'émulateur | L'image |
 |---|---|---|
-| **Windows** | [VirtualBox](https://www.virtualbox.org/), gratuit | [kidux-trial-en.ova](https://iso.kidux.org/kidux-trial-en.ova) |
+| **Windows** | [VirtualBox](https://www.virtualbox.org/), gratuit | [kidux-trial-fr.ova](https://iso.kidux.org/kidux-trial-fr.ova) |
 | **Mac avec un processeur Intel** | VirtualBox, ou bien [UTM](https://mac.getutm.app/) | Le `.ova` pour VirtualBox, ou le `.qcow2` pour UTM |
-| **Mac avec un processeur Apple** (M1 et suivants) | [UTM](https://mac.getutm.app/), gratuit | [kidux-trial-en.qcow2](https://iso.kidux.org/kidux-trial-en.qcow2) |
+| **Mac avec un processeur Apple** (M1 et suivants) | [UTM](https://mac.getutm.app/), gratuit | [kidux-trial-fr.qcow2](https://iso.kidux.org/kidux-trial-fr.qcow2) |
 | **Linux** | QEMU, ou bien VirtualBox | Le `.qcow2` pour QEMU, ou le `.ova` pour VirtualBox |
 
-Les images espagnoles s'appellent `kidux-trial-es.ova` et `kidux-trial-es.qcow2`, et se trouvent à la même adresse. Chaque fichier fait environ 1,5 Go.
+Les images espagnoles s'appellent `kidux-trial-es.ova` et `kidux-trial-es.qcow2`, les anglaises `kidux-trial-en.ova` et `kidux-trial-en.qcow2`, et elles se trouvent à la même adresse. Chaque fichier fait environ 1,5 Go.
 
 Si tu veux vérifier que le téléchargement est arrivé entier, les sommes SHA-256 de toutes les images sont dans [SHA256SUMS](https://iso.kidux.org/SHA256SUMS). Garde un détail à l'esprit : le nom complet de chaque fichier comprend la version de Kidux, et c'est ce nom complet qui figure dans la liste des sommes et sous lequel un navigateur enregistre le fichier. Si ton programme de téléchargement l'a plutôt enregistré sous le nom court du lien, cherche dans la liste la ligne de sa langue et de son format, et compare la somme à la main.
 
@@ -82,7 +82,7 @@ Installe QEMU et son micrologiciel UEFI. Sous Debian ou Ubuntu, ce sont les paqu
 ```
 qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 2 -machine q35 \
     -bios /usr/share/ovmf/OVMF.fd \
-    -drive file=kidux-trial-en.qcow2,if=virtio \
+    -drive file=kidux-trial-fr.qcow2,if=virtio \
     -vga none -device VGA,xres=1280,yres=800 \
     -device qemu-xhci -device usb-tablet -nic user,model=virtio-net-pci
 ```

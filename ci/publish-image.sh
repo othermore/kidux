@@ -11,7 +11,7 @@
 # One build's files are the installer, kidux-<version>-<date>-amd64.iso
 # (ci/build-image.sh), and the trial images, kidux-<version>-<date>-trial-
 # <language>.qcow2 and .ova (ci/build-trial-image.py). A release publishes
-# all five or nothing, since the website and the guide link to every one;
+# all seven or nothing, since the website and the guide link to every one;
 # a `~dev` build, whichever were made.
 # Beside them goes kidux-<version>-<date>.SHA256SUMS, their sums, and
 # kidux-<version>-<date>.SHA256SUMS.sign, its signature: by the archive's
@@ -55,7 +55,7 @@ KEYRING="$REPO_ROOT/packages/kidux-archive-keyring/keyrings/kidux-archive-keyrin
 DEVELOPMENT_KEYRING="$REPO_ROOT/ci/archive/development-key.pgp"
 STABLE="${KIDUX_ARCHIVE_ROOT:-/srv/kidux-apt}/dists/stable/main/binary-amd64/Packages"
 #: What a release's images are, every one of them.
-RELEASE_FILES="amd64.iso trial-es.qcow2 trial-es.ova trial-en.qcow2 trial-en.ova"
+RELEASE_FILES="amd64.iso trial-es.qcow2 trial-es.ova trial-en.qcow2 trial-en.ova trial-fr.qcow2 trial-fr.ova"
 
 newest() {
     # newest <glob>: the name of the newest build whose installer matches.
