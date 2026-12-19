@@ -2,6 +2,8 @@ kidux-common (0.1.63) trixie; urgency=medium
 
   * Kidux speaks French: the words of every screen, of the panel and of
     the messages, in French.
+  * A word and its colon, as in "Left today:", are written as each
+    language writes them, French with its space before the colon.
 
  -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:42 +0100
 

@@ -540,6 +540,26 @@ def test_a_refused_field_is_marked_and_the_others_are_kept(panel, daemon):
     assert screen.data["draft"]["avatar"] == "refused"
 
 
+@pytest.mark.parametrize("name", ["Ana, Luis", "Ana:Luis", "Ana = Luis"])
+def test_a_name_with_a_comma_a_colon_or_an_equals_sign_is_marked_and_not_sent(panel, daemon,
+                                                                            name):
+    screen = panel.save_child({**ANA_AS_SHOWN, "display_name": name, "access": "daily:90"})
+
+    assert not [c for c in daemon.calls if c[0] == "set_profile" and "display_name" in c[2]]
+    assert ("set_policy", "ana", "daily", 90, "1111111") in daemon.calls
+    assert screen.data["errors"] == {"display_name": words.NAME_CHARACTERS}
+
+
+def test_a_new_childs_name_with_a_colon_is_marked_and_nothing_is_made(fresh):
+    _signin, _ = wizard_at_the_child(fresh)
+
+    screen = _signin.wizard.add_child({"display_name": "Leo: le grand", "password": "p",
+                                       "again": "p"})
+
+    assert screen.data["errors"] == {"display_name": words.NAME_CHARACTERS}
+    assert not [c for c in fresh.calls if c[0] == "create_child"]
+
+
 def test_two_different_passwords_are_marked_and_nothing_else_is_lost(panel, daemon):
     screen = panel.save_child({**ANA_AS_SHOWN, "access": "daily:90", "password": "a", "again": "b"})
 

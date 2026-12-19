@@ -69,6 +69,18 @@ ASK_ADULT_FOR_TIME = N_("Ask an adult for more time")
 HOW_LONG = N_("How long?")
 
 
+#: A label and, after it, what it labels: "Left today: 30". A pattern, so
+#: that a language writes its own colon: French puts a no-break space
+#: before it.
+# TRANSLATORS: {label} is a word on a screen, followed by its value or its buttons.
+LABELLED = N_("{label}:")
+
+
+def labelled(translations, label: str) -> str:
+    """`label`, already translated, with its colon as the language writes it."""
+    return translations.gettext(LABELLED).format(label=label)
+
+
 def minutes(translations, count: int) -> str:
     """ "15 minutes", in the language of `translations`.
 

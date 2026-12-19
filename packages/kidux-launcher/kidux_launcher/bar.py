@@ -107,6 +107,7 @@ class Bar:
         for side in ("start", "end"):
             getattr(row, f"set_margin_{side}")(12)
         start = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER, hexpand=True)
+        self._start = start
         self._home = self._button(self._(words.HOME), on_home, picture=mascot,
                                   hint=self._keys.get("home"))
         start.append(self._home)
@@ -136,9 +137,16 @@ class Bar:
 
         end = Gtk.Box(spacing=16, valign=Gtk.Align.CENTER, visible=False)
         self._end = end
-        question = Gtk.Box(spacing=8, visible=False)
+        # The question takes the room between Home and the buttons at the
+        # right, on two lines if it needs them, cut short only beyond
+        # them: its own two buttons stay whole, and Lock, the drives'
+        # button and the bell neither move nor shrink.
+        question = Gtk.Box(spacing=8, visible=False, hexpand=True)
         question.add_css_class("kidux-notice")
-        self._question_text = Gtk.Label()
+        self._question_text = Gtk.Label(wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR, lines=2,
+                                        ellipsize=Pango.EllipsizeMode.END, xalign=0.0,
+                                        hexpand=True, width_chars=12)
+        self._question_text.add_css_class("kidux-question")
         question.append(self._question_text)
         question.append(self._button(self._(vocabulary.CANCEL), on_keep))
         anyway = self._button(self._(words.CLOSE_ANYWAY), on_end)
@@ -166,11 +174,8 @@ class Bar:
         # screen too: a drive may be plugged in, or a notice come, while the
         # child is on it.
         self._on_take_out = on_take_out or (lambda name: None)
-        #: Whether a drive is plugged in, and whether the bar asks about a
-        #: module that has not closed, while which the drives' button steps
-        #: aside.
+        #: Whether a drive is plugged in.
         self._drives_there = False
-        self._asking = False
         self._drives_button = self._make_drives()
         row.append(self._drives_button)
         if bell is not None:
@@ -242,9 +247,9 @@ class Bar:
         self._show_drives_button()
 
     def _show_drives_button(self) -> None:
-        """The drives' button, there while a drive is and the bar asks
-        nothing; logged when that changes."""
-        shown = self._drives_there and not self._asking
+        """The drives' button, there while a drive is; logged when that
+        changes."""
+        shown = self._drives_there
         if shown != self._drives_button.get_visible():
             log.info("drives: the button %s", "shows" if shown else "is hidden")
         self._drives_button.set_visible(shown)
@@ -482,9 +487,8 @@ class Bar:
         self._time.widget.set_visible(question is None and self._time.shown)
         self._guide.set_visible(question is None and self._guide_there)
         self._close.set_visible(question is None)
-        # The drives' button steps aside too, and comes back with the answer.
-        self._asking = question is not None
-        self._show_drives_button()
+        # The room the modules' buttons leave is the question's.
+        self._start.set_hexpand(question is None)
         if self._strip.get_visible() != (question is None):
             self._strip.set_visible(question is None)
             if question is not None:

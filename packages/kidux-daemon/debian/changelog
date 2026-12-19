@@ -3,6 +3,8 @@ kidux-daemon (0.3.42) trixie; urgency=medium
   * The adult's files take the computer's keyboard: a name or a path typed
     in them, and their shortcuts, come out as on the keys, whatever the
     keyboard.
+  * A child's name with a comma, a colon or an equals sign is refused, as
+    the computer's accounts cannot keep it.
 
  -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:56:44 +0100
 

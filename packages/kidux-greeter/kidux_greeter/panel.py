@@ -130,6 +130,15 @@ def language_name(locale: str) -> str:
     return LANGUAGE_NAMES.get(locale.split("_")[0], locale)
 
 
+#: What a child's name cannot hold, as the daemon refuses it: the
+#: account's full name is a field of its own in /etc/passwd.
+NAME_REFUSED = ",:="
+
+
+def name_can_be_kept(name: str) -> bool:
+    return not any(character in name for character in NAME_REFUSED)
+
+
 def keyboards_for(locale: str) -> tuple:
     return KEYBOARDS.get(locale.split("_")[0], (("us", words.KEYBOARD_US),))
 
@@ -235,6 +244,8 @@ class _NewChild:
         name = (fields.get("display_name") or "").strip()
         if not name:
             errors["display_name"] = words.NAME_NEEDED
+        elif not name_can_be_kept(name):
+            errors["display_name"] = words.NAME_CHARACTERS
         password, again = fields.get("password") or "", fields.get("again") or ""
         if not password:
             errors["password"] = words.PASSWORD_NEEDED
@@ -495,6 +506,8 @@ class Panel(_NewChild):
         if "display_name" in fields and name != child.get("display_name"):
             if not name:
                 errors["display_name"] = words.NAME_NEEDED
+            elif not name_can_be_kept(name):
+                errors["display_name"] = words.NAME_CHARACTERS
             else:
                 attempt("display_name",
                         lambda: self._daemon.set_profile(self._token, username, {"display_name": name}))

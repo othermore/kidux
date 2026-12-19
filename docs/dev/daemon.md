@@ -237,8 +237,9 @@ step undoes the steps before it:
 
 1. Validate: username (section 2), `language` is one of the locales in
    `/usr/share/kidux/locales`, `avatar` passes `kidux.avatars.exists`,
-   `keyboard` matches `^[a-z][a-z0-9_+:-]{0,31}$`, `display_name` is non-empty
-   and at most 64 characters.
+   `keyboard` matches `^[a-z][a-z0-9_+:-]{0,31}$`, `display_name` is non-empty,
+   at most 64 characters, and holds no comma, colon or equals sign, which
+   `chfn` refuses in the account's full name.
 2. `adduser --disabled-password --comment <display_name> --shell /usr/sbin/nologin <username>`
    (adduser 3.152; `--gecos` is the old spelling).
 3. `adduser <username> kidux-children`, then `adduser <username> video`. The

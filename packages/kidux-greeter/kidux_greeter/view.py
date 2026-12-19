@@ -1172,6 +1172,10 @@ class View:
             parts.append(self._child_has_left(screen.data.get("child") or {}, left))
         return Gtk.Label(label=" · ".join(parts))
 
+    def _labelled(self, message: str) -> str:
+        """`message` translated, with its colon as the language writes it."""
+        return vocabulary.labelled(self._translations, self._(message))
+
     def _child_has_left(self, child: dict, left: int) -> str:
         """How much time this child has left, said to the adult."""
         if left < 0:
@@ -1255,9 +1259,10 @@ class View:
             return draft.get(key, current.get(key, defaults.get(key)))
 
         grid = self._form()
-        # Nine rows on the panel, under the time and the children: a little
-        # closer than other forms, so that the page fits 1280x800 whole.
-        grid.set_row_spacing(8)
+        # Eight rows on the panel, under the time and the children, and a
+        # notice above them and a field's mark among them: a little closer
+        # than other forms, so that the page fits 1280x800 whole.
+        grid.set_row_spacing(6)
         name = self._entry(value("display_name") or "")
         self._field(grid, words.NAME, name, errors.get("display_name"))
 
@@ -1271,10 +1276,15 @@ class View:
                                   if value("language") in [code for code, _ in locales] else 0)
         self._field(grid, words.LANGUAGE, language, errors.get("language"))
 
+        # The password and the same again on one row, under the one label,
+        # the second said by its placeholder.
         password = self._secret(words.PASSWORD)
         again = self._secret(words.TYPE_IT_AGAIN)
-        self._field(grid, words.PASSWORD, password, errors.get("password"))
-        self._field(grid, words.TYPE_IT_AGAIN, again,
+        both = Gtk.Box(spacing=12, homogeneous=True)
+        for entry in (password, again):
+            entry.set_hexpand(True)
+            both.append(entry)
+        self._field(grid, words.PASSWORD, both, errors.get("password"),
                     hint=words.CHILD_PASSWORD_EXPLAINED if new else None)
 
         read_access = self._access_control(parse_access(value("access")), errors, grid,
@@ -1424,25 +1434,32 @@ class View:
         # nobody time.
         # The number is what the child has left today, which Set sets, zero
         # included (D50); a child with no limit has nothing there to set.
+        # Two lines, so that the page fits 1280 pixels across in every
+        # language: what was used and the limit, alone; under it the two
+        # things the adult can do.
         used, left = data.get("used", 0), data.get("left", -1)
         chosen = next((c for c in data["children"] if c["username"] == selected), {})
-        facts = [f"{self._(words.USED_TODAY)}: "
+        facts = [f"{self._labelled(words.USED_TODAY)} "
                  f"{vocabulary.minutes(self._translations, used // 60)}"]
         if left < 0:
             facts.append(self._child_has_left(chosen, left))
+        time_lines = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        time_lines.append(Gtk.Label(label=" · ".join(facts), halign=Gtk.Align.CENTER))
         time_row = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
-        time_row.append(Gtk.Label(label=" · ".join(facts)))
-        time_row.append(Gtk.Label(label=self._(vocabulary.GIVE_MORE_TIME) + ":"))
+        time_row.append(Gtk.Label(label=self._labelled(vocabulary.GIVE_MORE_TIME)))
         for count in data.get("grant", GRANT_CHOICES):
             time_row.append(self._button("", self._ask("give_time", count),
                                          text=vocabulary.minutes(self._translations, count)))
-        time_row.append(Gtk.Label(label=self._(words.LEFT_TODAY) + ":"))
+        left_today = Gtk.Label(label=self._labelled(words.LEFT_TODAY))
+        left_today.set_margin_start(16)
+        time_row.append(left_today)
         spin = self._spin(max(0, left) // 60, 24 * 60,
                           lambda: self.run("set_time_left", int(spin.get_value())), least=0)
         time_row.append(spin)
         time_row.append(self._button(words.SET,
                                      lambda: self.run("set_time_left", int(spin.get_value()))))
-        middle.append(time_row)
+        time_lines.append(time_row)
+        middle.append(time_lines)
         self._child_form(screen, middle, new=False, go_message=words.SAVE, go_method="save_child",
                          remove=True, panel=True)
 

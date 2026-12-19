@@ -414,6 +414,7 @@ def run(machine: Machine) -> None:
     machine.key("alt-tab")
     wait(lambda: on_screen() == "robin", 10)
     questions = journal_count("kidux-launcher", "module robin did not close; asking")
+    hidden = journal_count("kidux-launcher", "drives: the button is hidden")
     machine.key("alt-f4")
     asked = wait(lambda: journal_count("kidux-launcher", "module robin did not close; asking")
                  > questions, 20)
@@ -425,14 +426,16 @@ def run(machine: Machine) -> None:
            and colour_share(picture, BLUE, ABOVE_THE_BAR) > 0.8,
            f"on screen: {on_screen()}; {picture}\n" + launcher_log())
     # The question takes the room of the time, of Close and of the other
-    # modules' buttons, so that Lock stays whole on the bar (D63): as wide
-    # as before the question, and not pushed into the bell or off the screen.
+    # modules' buttons, on two lines if it needs them, so that Lock stays
+    # whole on the bar (D63): where it was before the question and as wide,
+    # the drives' button and the bell still at its right, in every language.
     lock_asked = colour_extent(picture, LOCK, BAR_BOX)
     report("and Lock stays whole on the bar while it asks, with the drives' button and the "
            "bell beside it",
            lock_at_rest is not None and lock_asked is not None
-           and abs((lock_asked[1] - lock_asked[0]) - (lock_at_rest[1] - lock_at_rest[0])) < 0.01
-           and lock_asked[1] < 0.99,
+           and abs(lock_asked[0] - lock_at_rest[0]) < 0.01
+           and abs(lock_asked[1] - lock_at_rest[1]) < 0.01
+           and journal_count("kidux-launcher", "drives: the button is hidden") == hidden,
            f"{picture}: Lock at rest {lock_at_rest}, asked {lock_asked}")
     machine.key("alt-f4")
     report("Alt+F4 again, while the bar asks, ends it: its scope stopped",

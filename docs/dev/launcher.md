@@ -361,10 +361,14 @@ and the word; a screen reader hears *Close <name>*), and *Lock*, since
 that is what the child is looking at; on the launcher those are on its own
 page already. While the bar asks about a module that has not closed, the
 question and its two buttons take the place of the time and *Close*, and
-of the other modules' buttons with their arrows and of the drives'
-button, which step aside until it is answered, on that module's screen:
-so *Lock* stays whole
-on a 1280-pixel screen, which `16-module-open.py` checks. A module's
+of the other modules' buttons with their arrows, which step aside until it
+is answered, on that module's screen: its sentence takes the room left
+between *Home* and the buttons at the right, on two lines if it needs
+them (16 pixels, a little smaller than the bar's 18), and is cut short
+with an ellipsis only beyond them; its two buttons stay whole, and *Lock*,
+the drives' button and the bell neither move nor shrink on a 1280-pixel
+screen, in any language, which `16-module-open.py` checks with a stick
+plugged in. A module's
 button brings its window forward, *Home* the launcher's. For a child with
 windows (D57) the bar is the taskbar: one button per main window instead
 of one per module, the module's icon and the window's title (the module's

@@ -63,14 +63,19 @@ Read on 2026-12-14, in the pull request at `d0b9ebc`, whose base is
   in es en`, and `ci/build-trial-image.py` makes `es` and `en`.
   `tests/project/docs.sh` takes every folder of `docs/` as a language,
   but two of its loops still say `en es`.
-- **A keyboard is chosen among its language's few.** The first start's
-  keyboard page, the panel's System page and a new child's page offer
-  the keyboards `KEYBOARDS` (`kidux_greeter/panel.py`) lists for the
-  language: Spain's and Latin America's for Spanish, the United States'
-  and the United Kingdom's for English, and with the merge France's,
-  Belgium's and Canada's for French. A family whose computer speaks
-  Spanish and has an English keyboard cannot say so. The daemon would
-  take it: a keyboard is any name of a layout
+- **A keyboard is chosen among its language's few, and a child's
+  follows his language.** The first start's keyboard page and the
+  panel's System page offer the keyboards `KEYBOARDS`
+  (`kidux_greeter/panel.py`) lists for the language: Spain's and Latin
+  America's for Spanish, the United States' and the United Kingdom's for
+  English, and with the merge France's, Belgium's and Canada's for
+  French. A new child gets the computer's keyboard when his language is
+  the computer's, and his language's first otherwise; a change of his
+  language on his page changes his keyboard to the new language's first.
+  A family whose computer speaks Spanish and has an English keyboard
+  cannot say so, and a French child on a Spanish computer types as on a
+  French keyboard, which the computer does not have. The daemon would
+  take any keyboard: a keyboard is any name of a layout
   (`children.py`, `KEYBOARD`, which lets a `:` through), given to the
   session and to the trusted screens as `XKB_DEFAULT_LAYOUT`
   (`kidux_greeter/flow.py`, `kidux-session/lib/greeter-session`); a
@@ -97,8 +102,8 @@ Read on 2026-12-14, in the pull request at `d0b9ebc`, whose base is
 | L2 | The test machine in French: an AZERTY keyboard typed, the session tests of every language, the typing course | L |
 | L3 | The battery, the release and the guide's pictures take the third language | M |
 | L4 | The image's boot menu, its installation and the trial image in French | M |
-| L5 | Any keyboard, whatever the language | M |
-| L6 | The website in French | S |
+| L5 | The computer's keyboard, any of them | M |
+| L6 | The website in French, merged after the release | S |
 | L7 | The documents, D132 and D133, and closing | M |
 
 L2 is done before the others: what it finds decides whether French is
@@ -155,6 +160,44 @@ Tests: `tests/run vm up` with `KIDUX_VM_LANGUAGE=fr`, `vm push` of the
 packages of L1, each every-language test alone, then the French run
 whole once, on a machine of its own.
 
+**What the French run finds, and what is done with it.** The typing
+course passes on a PC's AZERTY keys, lesson 15 with no error. The rest:
+
+- The adult's files type as on an American keyboard whatever the
+  computer's: Thunar runs in a labwc of its own, started with a clean
+  environment. The daemon gives `kidux-files` the computer's keyboard,
+  as `XKB_DEFAULT_LAYOUT` and `XKB_DEFAULT_VARIANT` (kidux-daemon 0.3.42).
+- The panel's children page fits 1280x800 whole in the three languages,
+  the notice shown (D30): the time used and the limit on a line of their
+  own, and under it *Give more time* with its buttons and *Left today*
+  with its number and *Set*; the password and the same again on one
+  row, under the one label, the second said by its placeholder; the
+  language and the keyboard on one row, as on the System page (L5). The
+  form's rows are 6 pixels apart, so that a notice and a field's mark
+  fit with it.
+- The launcher bar's question on a module that does not close: its
+  sentence takes the room between *Home* and the buttons at the right, on
+  two lines if it needs them, cut with an ellipsis only beyond that; its
+  two buttons stay whole; *Lock*, the drives' button and the bell neither
+  move nor shrink, which `16-module-open.py` checks with a stick in, in
+  the three languages (kidux-launcher 0.3.27).
+- A colon after a label is not added by code: the pattern `{label}:` is
+  translated (`vocabulary.labelled`), French `{label} :` with the
+  no-break space the French catalogue uses (U+00A0).
+- A child's name with a comma, a colon or an equals sign, which `chfn`
+  refuses in the account's full name, is refused by the daemon as an
+  invalid name, and the panel says so under the field (section 6).
+- The translator's finding of a child typing as on an American keyboard
+  after his language changed to French is closed: his test changed the
+  language before a restart, the old sign-in screen still running. On the
+  test machine the change gives the child's session the French keyboard.
+- Scratch, in French, shows a horizontal scrollbar: its own menu bar is
+  wider than 1280 pixels. It is upstream's, and left.
+- Four tests held only in Spanish and English, or no longer held: the
+  French downloads folder, Wikipédia's title, French guillemets with
+  their spaces, and test 14's kernel before the newest, which a machine
+  upgraded since its image already has.
+
 ### L3 — The battery, the release and the pictures
 
 `ci/test-release.sh`, `tests/lib/doc-screenshots.txt`, `tests/project/`,
@@ -170,6 +213,9 @@ whole once, on a machine of its own.
   `docs/fr/` and `README.fr.md` becomes `images/fr/`. A picture only the
   Spanish run takes is taken in French too when a French document shows
   it, or the document shows none: found here, listed for the designer.
+  The one exception is the five pictures of Debian's own installer,
+  `install-debian-*.png`, which are taken by hand: the French guide keeps
+  the English ones.
 - `tests/project/docs.sh`: its two loops that say `en es`, the
   affiliation sentences and Kydux's row, take the languages `docs/` has,
   with the French sentences as the French pages have them.
@@ -200,20 +246,35 @@ looked at, each French one beside its English one.
 Tests: `ci/build-image.sh`, `tests/run install`, `ci/build-trial-image.py
 fr`, the pictures looked at.
 
-### L5 — Any keyboard, whatever the language
+### L5 — The computer's keyboard, any of them
 
 `kidux-greeter`, `kidux-daemon`, `kidux-session`, `kidux-common`.
 
-- Where a keyboard is chosen, the first start's page, the panel's System
-  page and a new child's page, the language's keyboards are offered as
-  they are, and after them *Another keyboard…* (section 6's words). It
-  opens the list of every layout xkeyboard-config has, named in the
-  screen's language by xkeyboard-config's own catalogue, in that
-  language's order, the language's own keyboards first; a layout that has
-  variants then offers them, the plain one first. No name of a keyboard
-  is written in Kidux's catalogue for it.
+- **The keyboard is the computer's.** The one chosen at the first start
+  or on the System page is every session's, and the trusted screens',
+  unless a child was given one of his own. A child's language never
+  changes a keyboard, at his making or afterwards.
+- Where the computer's keyboard is chosen, the first start's page and the
+  System page, the language's keyboards are offered as they are, and
+  after them *Another keyboard…* (section 6's words). It opens the list
+  of every layout xkeyboard-config has, named in the screen's language by
+  xkeyboard-config's own catalogue, in that language's order, the
+  language's own keyboards first; a layout that has variants then offers
+  them, the plain one first. No name of a keyboard is written in Kidux's
+  catalogue for it.
 - The page has a line to try the keyboard on before it is kept, if it
   has none: the adult password, typed next, is typed on it.
+- **The child's page** shows his keyboard beside his language, on one
+  row: *The computer's* (section 6's words), or the one he was given. The
+  adult can give that child another, from the same list, or give him the
+  computer's again. A new child has none of his own.
+- **At the upgrade** every existing child counts as having no keyboard of
+  his own, whatever his profile holds: until then nobody could choose
+  one, and every stored value came from the language. Only a keyboard
+  chosen on the child's page afterwards is his own.
+- The trusted screens, the sign-in screen, the lock screen and the
+  panel, are typed on the computer's keyboard (D29); a child's own
+  keyboard is his session's.
 - A keyboard is a layout, `us`, or a layout and its variant, `ch:fr`.
   The daemon takes one that xkeyboard-config lists and refuses another;
   the session and the trusted screens get `XKB_DEFAULT_LAYOUT` and
@@ -223,21 +284,27 @@ fr`, the pictures looked at.
   installer has its own keyboard page.
 
 Tests: unit, daemon (a layout and a variant taken, an unknown one
-refused, the child's and the machine's alike) and greeter (the list, the
-variants, the choice kept, the language's own still first); on the
-machine, in `06-wizard.py` or the test that owns the keyboard page, a
-Spanish first start that chooses the United States' keyboard from the
-list and types the adult password on it, and in the panel a variant
-chosen and seen in the session's environment; the pictures of the list
-looked at in the three languages.
+refused, the child's and the computer's alike; a child with no keyboard
+of his own; the upgrade forgetting every one stored), greeter (the list,
+the variants, the choice kept, the language's own still first; a
+child's language changing no keyboard; *The computer's* on the child's
+page) and the session's (a child's own keyboard, or the computer's); on
+the machine, in the test that owns the keyboard page, a Spanish first
+start that chooses the United States' keyboard from the list and types
+the adult password on it; a Spanish computer with a French child, who
+types on the Spanish keyboard; a child given another keyboard, who types
+on that one; a variant seen in the session's environment; the pictures
+of the list and of the child's page looked at in the three languages.
 
 ### L6 — The website in French
 
 `site/fr.toml`, with the keys of `site/en.toml`, which
-`tests/project/site.py` holds them to. Its words are the translator's:
-this step is built when he has sent them, and until then the site stays
-in two languages, which `ci/build-site.py` does by itself. If they have
-not come when L7 is done, the plan closes without L6 and says so.
+`tests/project/site.py` holds them to. Its words are the translator's,
+and came as pull request 5. Nothing is built for it in this plan: the
+owner merges it after the release, when `docs/images/fr/` is on `main`,
+since `ci/build-site.py` refuses a language without its pictures; until
+then the site stays in two languages, which `ci/build-site.py` does by
+itself.
 
 ### L7 — The documents, D132 and D133, and closing
 
@@ -248,7 +315,8 @@ not come when L7 is done, the plan closes without L6 and says so.
   session pictures: *Load from your computer* where Scratch leaves it in
   English, TurboWarp's own entries.
 - The user guide, in the three languages in the same commit: the first
-  start's and the System page's keyboards, with *Another keyboard…*.
+  start's and the System page's keyboards, with *Another keyboard…*, and
+  a child's keyboard on his page, *The computer's* or his own.
 - `docs/dev/architecture.md`: D132 and D133, and the
   internationalisation section with three languages; `greeter.md`,
   `panel.md` and `daemon.md` for the keyboards. `docs/dev/` pages that say two languages:
@@ -259,6 +327,11 @@ not come when L7 is done, the plan closes without L6 and says so.
 - `docs/dev/roadmap.md`: the third language ticked.
   `docs/dev/README.md`: this plan *built*; this plan in the present.
 
+Tests: `tests/run project`; the French run whole once more, with no
+failure; the every-language tests in Spanish and English for the screens
+laid out anew in L2 and L5, and their pictures, the child's page and the
+bar's question, looked at in the three languages.
+
 Then the last message, for the owner, in Spanish: what was built, step
 by step with its commit; what the French run found, with its pictures;
 what is listed for the translator; and the prompt for the designer, in
@@ -266,17 +339,19 @@ English.
 
 ## 3. Packages and versions
 
-Every package of section 1's list at its next version. L5 changes
-`kidux-daemon` and `kidux-session` besides, each at its next version. No
-other package changes unless L2 finds a fault in one, which then gets its
-next version too.
+Every package of section 1's list at its next version. What L2 finds
+changes `kidux-daemon` (0.3.42) and `kidux-launcher` (0.3.27) besides;
+L5 changes `kidux-session` too, at its next version. No other package
+changes unless a step finds a fault in one, which then gets its next
+version too.
 
 ## 4. What was decided
 
 By the owner: Kidux takes French from its volunteer (2026-12-09), with
 *tu* for the adult as for the child (2026-12-11); the pull request is
 merged as it is and released, and a keyboard can be chosen apart from the
-language (2026-12-14). The translator reviews the
+language; the keyboard is the computer's, and a child has one of his own
+only when the adult gives it (2026-12-14). The translator reviews the
 French when Kidux changes (his word, 2026-12-10).
 
 Taken by the plan, for the owner to overturn:
@@ -287,12 +362,19 @@ Taken by the plan, for the owner to overturn:
   language Kidux ships has its catalogues complete, its documents with
   their own pictures, a run of the session tests on its own keyboard, an
   entry in the image's boot menu and a trial image; the website follows
-  when its words are there. The adult is *tu*, as the child is.
-- **D133 — Any keyboard xkeyboard-config has can be chosen, whatever the
-  language.** The language's own few are offered first, as they were,
-  and *Another keyboard…* leads to all of them, variants included, named
-  by xkeyboard-config's own translations. A child's keyboard and the
-  machine's are chosen the same way.
+  when its words are there. The one picture a French document shows in
+  English is Debian's installer, whose five pictures are taken by hand.
+  The adult is *tu*, as the child is.
+- **D133 — The keyboard is the computer's, and any keyboard
+  xkeyboard-config has can be chosen, whatever the language.** The one
+  chosen at the first start or on the System page is every session's,
+  unless the adult gives a child one of his own on his page; a child's
+  language never changes a keyboard. The language's own few are offered
+  first, as they were, and *Another keyboard…* leads to all of them,
+  variants included, named by xkeyboard-config's own translations; a
+  child's keyboard is chosen from the same list. At the upgrade no
+  existing child has a keyboard of his own. The trusted screens are typed
+  on the computer's keyboard (D29).
 - French is released when its session run passes, the website or not.
 - The words the plan needs and the translator has not written, the boot
   menu's two entries, are section 6's, for him to correct.
@@ -303,22 +385,30 @@ Taken by the plan, for the owner to overturn:
 |---|---|
 | The circumflex lesson fails on a PC's AZERTY keys too | L2 finds it first and stops for the designer: the course is not released with a lesson that cannot be passed |
 | The tests' AZERTY table types a wrong key, and a test fails for it | The table is tried alone first, typing every character it holds into the panel's name field |
-| A French label does not fit at 1280 by 800 | The every-language tests say so; listed with its picture for the translator |
+| A French label does not fit at 1280 by 800 | The every-language tests say so; the screen is laid out to fit every language, as the children page and the bar's question are (L2), and a word that still does not fit goes to the translator with its picture |
+| A child keeps a keyboard that came from his language, not from the adult | The upgrade forgets every keyboard stored before it (L5) |
 | Three session machines at once do not fit in this machine's memory | Measured in L3; the French run then follows the English one |
 | An older machine takes minutes to make the French locale at the upgrade | It does once, inside the update, which the computer waits for before turning off (D130) |
 | A keyboard chosen from the list cannot type the adult password, and the family is locked out of the panel | The line to try it on comes before the password; the first start can go back to the keyboard page; the panel changes the keyboard only after the password was typed |
 | A list of a hundred keyboards is hard to use with keys alone | The language's own stay first and need no list; in the list a typed letter goes to the names that begin with it |
 | The French documents name a picture no run takes | `tests/project/docs.sh` fails; L3 lists it |
-| The site goes out in French with words nobody French has read | L5 waits for the translator's words |
+| The site goes out in French with words nobody French has read | Its words are the translator's own, merged after the release (L6) |
 | The translator's commits get other dates or hashes at the push | They are on GitHub already, by the merge; `ci/push.sh` dates only what GitHub has not |
 | Something is pushed, released or published before the owner's yes | Never: nothing is released as part of this plan |
 
 ## 6. The words
 
-*Another keyboard…* · *Otro teclado…* · *Autre clavier…*; and the line
-to try it on, *Type here to try the keyboard* · *Escribe aquí para probar
-el teclado* · *Tape ici pour essayer le clavier*. The French, as the boot
-menu's below, is for the translator to correct.
+*Another keyboard…* · *Otro teclado…* · *Autre clavier…*; the line to
+try it on, *Type here to try the keyboard* · *Escribe aquí para probar el
+teclado* · *Tape ici pour essayer le clavier*; on the child's page, his
+keyboard when he has none of his own, *The computer's* · *El del
+ordenador* · *Celui de l'ordinateur*; under a name the computer cannot
+keep, *A name cannot have a comma, a colon or an equals sign.* · *Un
+nombre no puede llevar coma, dos puntos ni signo igual.* · *Un prénom ne
+peut pas contenir de virgule, de deux-points ni de signe égal.*; and a
+label's colon, `{label}:` · `{label}:` · `{label} :`, the French with a
+no-break space. The French, as the boot menu's below, is for the
+translator to correct.
 
 The boot menu:
 
@@ -331,8 +421,10 @@ The boot menu:
 
 On a machine with Kidux, after the designer's review: French chosen on
 the panel's System page and Spanish chosen again; a child made in
-French, who signs in; a Spanish child beside it, unchanged; and
-*Another keyboard…*, an English keyboard for a Spanish child.
+French, who signs in and types on the computer's keyboard; a Spanish
+child beside it, unchanged; *Another keyboard…* on the System page, an
+English keyboard for the computer, which every child then types on; and
+a child given a keyboard of his own on his page.
 
 ## 8. After it
 

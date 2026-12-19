@@ -1,3 +1,11 @@
+kidux-launcher (0.3.27) trixie; urgency=medium
+
+  * When a module has not closed, the bar's question takes the room it
+    has, on two lines if it needs them, and Lock, the drives' button and
+    the bell stay where they are, in every language.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 20:58:34 +0100
+
 kidux-launcher (0.3.26) trixie; urgency=medium
 
   * A USB stick or a memory card plugged in, or there when a child signs

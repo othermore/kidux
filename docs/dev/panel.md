@@ -100,21 +100,25 @@ corner where *Back* is on every other screen, and the logo small in the
 bottom middle.
 
 **Children.** Across the top, each child as a small picture and name, the
-one shown marked, and *Add a child* at the end. Below, the chosen child's
-time used today, *Give more time*: 15, 30 or 60 minutes, given at once
-with `Access1.Grant` (section 5), and *Left today*: a number of minutes
-from 0, which starts at what the child has left, and *Set*, which makes it
-exactly what they have left with `Access1.SetTimeLeft` (D50), zero
-included; for a child with no limit the row says *No time limit*, and
-*Set* answers that there is nothing to set. Below that, the
-child's form, all of it at once:
+one shown marked, and *Add a child* at the end. Below, on a line of its
+own, the chosen child's time used today, and for a child with no limit
+*No time limit*; under it, on one line, *Give more time*: 15, 30 or 60
+minutes, given at once with `Access1.Grant` (section 5), and *Left today*:
+a number of minutes from 0, which starts at what the child has left, and
+*Set*, which makes it exactly what they have left with
+`Access1.SetTimeLeft` (D50), zero included; for a child with no limit
+*Set* answers that there is nothing to set. Below that, the child's form,
+all of it at once. The page fits 1280x800 whole in every language, the
+notice shown (D30). A label's colon is the catalogue's, the pattern
+`{label}:` (`vocabulary.labelled`), which French writes with a no-break
+space before it:
 
 | Field | Control | Saves with |
 |---|---|---|
-| Name | a text field | `Children1.SetProfile` |
+| Name | a text field; a name with a comma, a colon or an equals sign, which the account's full name cannot hold, is marked here and not sent | `Children1.SetProfile` |
 | Picture | a list of the avatars, as pictures | `Children1.SetProfile` |
 | Language | a list of the shipped languages; the keyboard follows it | `Children1.SetProfile` |
-| Password | two fields, empty; changed only when both are filled | `Children1.SetChildPassword` |
+| Password | two fields on one row, empty, the second saying *Type it again*; changed only when both are filled | `Children1.SetChildPassword` |
 | How they may use the computer | a list of the three modes and, on the same row, the minutes a day, a number, which counts when the mode is the daily one | `Access1.SetPolicy` |
 | Days | seven boxes, *Mon* to *Sun*, all ticked for a new child: the days of the week the child's time is for (D54), which a mode by an adult's say does not ask, so there they cannot be changed; on the panel only, the wizard's first child has every day | `Access1.SetPolicy`, with the mode |
 | Windows | a switch, off for a new child, and on the same row what it does: modules in windows the child moves, resizes and puts full screen, several at once, from their next sign-in (D46); on the panel only, the wizard does not ask | `Children1.SetProfile` |

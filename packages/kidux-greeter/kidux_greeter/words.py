@@ -51,6 +51,9 @@ ALL_SET_EXPLAINED = N_("You can add more children and change anything later from
 
 FIRST_CHILD = N_("Add the first child")
 NAME_NEEDED = N_("Write the child's name.")
+#: The characters a name on this computer cannot hold: the accounts' full
+#: names keep them for their own fields.
+NAME_CHARACTERS = N_("A name cannot have a comma, a colon or an equals sign.")
 CHILD_PASSWORD_EXPLAINED = N_("The child types it to sign in. For a young child it can be very simple.")
 HOW_MAY_THEY_USE = N_("How may they use the computer?")
 MINUTES_A_DAY = N_("Minutes a day")

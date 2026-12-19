@@ -2,6 +2,11 @@ kidux-greeter (0.2.62) trixie; urgency=medium
 
   * French among the languages of the first start and of the panel, with
     the keyboards of France, Belgium and Canada.
+  * A child's page in the adult panel fits the screen in every language:
+    the time used on a line of its own, giving time and setting what is
+    left on the next, and the password and the same again side by side.
+  * A child's name with a comma, a colon or an equals sign, which the
+    computer cannot keep, is marked under the name with the reason.
 
  -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:42 +0100
 

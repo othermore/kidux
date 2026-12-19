@@ -97,6 +97,7 @@ window.kidux-bar menubutton.kidux-drives > button { padding: 0 10px; min-height:
 .kidux-drives-title { font-size: 18px; font-weight: bold; }
 .kidux-drives-name { font-size: 18px; }
 window.kidux-bar .kidux-notice { padding: 4px 14px; font-size: 18px; }
+window.kidux-bar .kidux-question { font-size: 16px; line-height: 1.05; }
 """
 
 

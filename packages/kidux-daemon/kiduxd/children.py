@@ -21,6 +21,8 @@ from .logind import Logind, has_manager, has_session
 _log = get_logger("children")
 
 KEYBOARD = re.compile(r"\A[a-z][a-z0-9_+:-]{0,31}\Z")
+#: What a name cannot hold: chfn refuses them in a full name.
+NAME_REFUSED = ",:="
 MAX_DISPLAY_NAME = 64
 #: `windows`: whether the child's modules open in windows they move and
 #: resize, several at once, rather than filling the screen (D46).
@@ -62,6 +64,10 @@ class Children:
             raise InvalidArgument("a child needs a name to be shown")
         if len(value) > MAX_DISPLAY_NAME or any(ord(c) < 32 for c in value):
             raise InvalidArgument("that name cannot be shown")
+        # The account's full name is a field of /etc/passwd, whose own
+        # separators chfn refuses in it.
+        if any(c in value for c in NAME_REFUSED):
+            raise InvalidArgument("a name cannot have a comma, a colon or an equals sign")
         return value.strip()
 
     def _check_language(self, value) -> str:

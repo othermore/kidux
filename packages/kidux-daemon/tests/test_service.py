@@ -609,6 +609,9 @@ def test_bad_or_taken_usernames_are_refused(machine, username):
         ("keyboard", "es; rm -rf /"),
         ("display_name", ""),
         ("display_name", "x" * 65),
+        ("display_name", "Ana, Luis"),
+        ("display_name", "Ana:Luis"),
+        ("display_name", "Ana = Luis"),
         ("password", ""),
         ("password", "two\nlines"),
     ],
@@ -698,6 +701,16 @@ def test_set_profile_refuses_fields_it_does_not_know(machine):
 
     with pytest.raises(InvalidArgument):
         machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"sudo": True})
+
+
+def test_a_new_name_with_a_comma_a_colon_or_an_equals_sign_is_refused(machine):
+    token = machine.unlock()
+
+    for name in ("Ana, Luis", "Ana:Luis", "Ana=Luis"):
+        with pytest.raises(InvalidArgument):
+            machine.call(ADMIN, "Children1", "SetProfile", token, "ana", {"display_name": name})
+
+    assert state.read(paths.child_profile("ana"), "profile")["display_name"] != "Ana:Luis"
 
 
 def test_a_new_display_name_reaches_the_account_too(machine):
