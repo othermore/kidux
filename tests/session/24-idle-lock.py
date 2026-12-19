@@ -111,13 +111,19 @@ def run(machine: Machine) -> None:
     # Otherwise the machine sleeps, Leo's session locked first; QEMU's
     # monitor wakes it.
     root(f"({sleep_when_idle} >/dev/null 2>&1 &)", timeout=20)
-    asleep = wait(lambda: "suspended" in machine.monitor("info status"), 60, 2)
+    # Three minutes for it: beside the other languages' machines, in the
+    # battery, a machine takes its time to go to sleep.
+    asleep = wait(lambda: "suspended" in machine.monitor("info status"), 180, 2)
+    status = machine.monitor("info status").strip()
     machine.monitor("system_wakeup")
+    woke = asleep and wait(lambda: "PM: suspend exit" in root(
+        "journalctl -b -k -o cat | tail -40").stdout, 60, 3)
     report("otherwise the machine sleeps, the session locked before it",
-           asleep and wait(lambda: "PM: suspend exit" in root(
-               "journalctl -b -k -o cat | tail -40").stdout, 60, 3)
-           and audit_says("lock", "sleep") and active_terminal() == "tty8",
-           root("journalctl -b -o cat -t kidux-daemon | tail -5").stdout)
+           woke and audit_says("lock", "sleep") and active_terminal() == "tty8",
+           f"asleep {asleep} ({status}), woke {woke}, on {active_terminal()}\n"
+           + root("journalctl -b -o cat -t kidux-daemon | tail -5; "
+                  "journalctl -b -o cat -u systemd-logind | tail -5; "
+                  "systemd-inhibit --list --no-pager --no-legend | head -8").stdout)
     before = machine.mark()
     machine.key("ctrl")
     machine.shown("locked", before, 30)
