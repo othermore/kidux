@@ -142,7 +142,9 @@ def parse(args: list[str]) -> tuple[str, str, str, list[tuple[str, str]]]:
     gives them."""
     if len(args) < 3 or not re.fullmatch(r"wayland-[0-9]+", args[0]):
         raise ValueError("kidux-files <display> <language> <keyboard> <username>=<name>...")
-    if not re.fullmatch(r"[a-z][a-z0-9_+-]{0,31}(:[a-z0-9_+-]{1,31})?", args[2]):
+    # A layout, or a layout and its variant, whose name xkeyboard-config
+    # writes with capitals too (jp:OADG109A).
+    if not re.fullmatch(r"[a-z][a-z0-9_+-]{0,31}(:[A-Za-z0-9_+-]{1,31})?", args[2]):
         raise ValueError(f"not a keyboard: {args[2]!r}")
     children = []
     for argument in args[3:]:

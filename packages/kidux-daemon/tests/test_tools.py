@@ -360,6 +360,8 @@ def test_kidux_files_takes_a_display_a_language_a_keyboard_and_children():
         "wayland-0", "es_ES.UTF-8", "es", [("ana", "Ana"), ("luis", "Luis = L")])
     assert files.parse(["wayland-0", "fr_FR.UTF-8", "ch:fr"]) == (
         "wayland-0", "fr_FR.UTF-8", "ch:fr", [])
+    # A variant's name may have capitals, as Japan's most usual keyboard has.
+    assert files.parse(["wayland-0", "es_ES.UTF-8", "jp:OADG109A"])[2] == "jp:OADG109A"
     for wrong in (["x", "es", "es"], ["wayland-0", "es"], ["wayland-0", "es", "../es"],
                   ["wayland-0", "es", "es", "../root=x"], ["wayland-0", "es", "ch:"]):
         with pytest.raises(ValueError):
