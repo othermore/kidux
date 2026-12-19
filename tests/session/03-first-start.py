@@ -35,8 +35,18 @@ TRIED = {"es": "Hola Kidux", "en": "Hello Kidux", "fr": "Bonjour à tous"}
 
 def environment(process: str) -> str:
     """The environment of the first process pgrep finds with `process`, its
-    options: a line a variable, each ending in a newline."""
-    return root(f"cat /proc/$(pgrep {process} | head -1)/environ | tr '\\0' '\\n'").stdout
+    options: a line a variable, each ending in a newline. Waited for: a
+    session is logind's a moment before its compositor has started."""
+    found = ""
+
+    def there() -> bool:
+        nonlocal found
+        found = root(f"cat /proc/$(pgrep {process} | head -1)/environ 2>/dev/null "
+                     "| tr '\\0' '\\n'").stdout
+        return bool(found.strip())
+
+    wait(there, 30, 1)
+    return found
 
 
 def run(machine: Machine) -> None:
