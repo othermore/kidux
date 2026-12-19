@@ -16,7 +16,7 @@ Kalzium offre une vue claire et dynamique du tableau périodique des éléments.
 
 Le logiciel comprend de nombreux outils d'apprentissage interactifs, comme une frise chronologique qui montre quand les éléments ont été découverts au fil de l'histoire, un curseur de température qui montre les changements d'état (solide, liquide, gaz), un calculateur de masse moléculaire et un glossaire illustré du vocabulaire de la chimie.
 
-![Kalzium](../../images/en/module-kalzium.png)
+![Kalzium](../../images/fr/module-kalzium.png)
 
 ## Le guide interactif intégré
 

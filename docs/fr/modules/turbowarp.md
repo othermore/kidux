@@ -17,7 +17,7 @@ TurboWarp est le choix idéal pour les ordinateurs anciens, les portables peu pu
 
 En plus de sa vitesse d'exécution, TurboWarp propose des options de personnalisation pratiques, comme un mouvement fluide à 60 images par seconde, des tailles de scène personnalisées et des options de débogage pour les développeurs.
 
-![TurboWarp](../../images/en/module-turbowarp.png)
+![TurboWarp](../../images/fr/module-turbowarp.png)
 
 ## Les fonctionnalités
 

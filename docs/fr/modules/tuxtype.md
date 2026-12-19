@@ -17,7 +17,7 @@ Dans les jeux d'arcade de Tux Typing, des lettres ou des mots entiers tombent du
 
 L'interface et les listes de mots du jeu sont traduites dans la langue choisie pour l'enfant, si bien que les enfants s'entraînent à taper des mots de leur propre langue. En français, les mots sont des listes propres à Kidux, correctement orthographiées, avec leurs accents.
 
-![Tux Typing](../../images/en/module-tuxtype.png)
+![Tux Typing](../../images/fr/module-tuxtype.png)
 
 ## Les modes de jeu
 
@@ -36,9 +36,9 @@ Kidux apporte son propre cours, dans la langue de l'enfant, qui apprend à taper
 - **Pendant l'exercice** : la ligne à taper est en haut. En dessous se trouve un clavier sur lequel seules les touches de cet exercice sont écrites, pour que l'enfant les trouve tout de suite, avec un cadre rouge sur la suivante. Plus bas, cette touche est affichée en grand et, sur les mains dessinées, un point rouge clignote sur le doigt qui la tape. À la fin, Tux fête la réussite avec le temps, les erreurs et la précision.
 - **Sortir** : **Échap** met l'exercice en pause à tout moment ; une seconde pression le quitte.
 
-![La page d'une leçon, avec les doigts et le clavier](../../images/en/module-tuxtype-lesson-fingers.png)
+![La page d'une leçon, avec les doigts et le clavier](../../images/fr/module-tuxtype-lesson-fingers.png)
 
-![L'exercice d'une leçon, avec ses touches écrites sur le clavier, la suivante en grand et le doigt qui la tape](../../images/en/module-tuxtype-lesson.png)
+![L'exercice d'une leçon, avec ses touches écrites sur le clavier, la suivante en grand et le doigt qui la tape](../../images/fr/module-tuxtype-lesson.png)
 
 ## À savoir
 

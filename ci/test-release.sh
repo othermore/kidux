@@ -30,7 +30,7 @@
 # (ci/build-image.sh), since it carries the packages; then
 # tests/run, kind by kind: the project's checks first and alone, since they
 # are quick; then reproducibility, the packages' and the image's, the
-# acceptance VM, the session VMs, one set up in Spanish and one in English,
+# acceptance VM, the session VMs, one set up in each of Kidux's languages,
 # which use every screen by keyboard and photograph it (tests/README.md),
 # and the image's installation on a VM, all at once; and when the
 # installation passed, the trial images, made from the disk it left
@@ -46,8 +46,8 @@
 # compared with the previous run's in a report that says what changed
 # (build/releases/<label>/report/index.html), and, when everything passed,
 # the ones the user guide shows (tests/lib/doc-screenshots.txt) are copied to
-# docs/images/es/ and docs/images/en/, each from the run in that language, so
-# the guide never shows a screen that no longer exists.
+# docs/images/<language>/, each from the run in that language, so the guide
+# never shows a screen that no longer exists.
 # Whether a changed picture is right is for a person to judge from the report;
 # `git diff --stat docs/images` says which of the guide's changed.
 #
@@ -59,7 +59,7 @@
 # release run. The exit status is the number of stages that failed.
 #
 # --only reruns one test stage (project, reproducible, acceptance, session,
-# session-en or install)
+# a language's session-<language>, or install)
 # of a run that already built and published, for a stage that failed for a
 # reason outside the code: a mirror down, a machine that did not come up. It
 # builds nothing, so what it tests is byte for byte what the rest of the run
@@ -76,6 +76,14 @@ RELEASES="$REPO_ROOT/build/releases"
 #: What the packages are built from: a commit that differs from a tested one
 #: only outside these builds the same bytes.
 SOURCES="packages tests/lib/seed ci/build-all.sh ci/build-package.sh ci/devbuild.py ci/publish-local.sh"
+#: Kidux's languages, as the session machines are set up in them, Spanish
+#: first: tests/lib/sessionlib.py's LANGUAGES, the one place that names them.
+LANGUAGES="$(python3 -c 'import sys; sys.path.insert(0, "tests/lib"); import sessionlib; print(*sessionlib.LANGUAGES)')"
+#: The session runs, one a language: `session` in Spanish, the tests' own,
+#: `session-<language>` in the others.
+SESSIONS="$(for language in $LANGUAGES; do
+    [ "$language" = es ] && echo session || echo "session-$language"
+done | tr '\n' ' ')"
 ONLY=""
 RELEASE=""
 if [ "${2:-}" = --release ] && [ "$#" -eq 2 ]; then
@@ -110,11 +118,13 @@ if [ "${2:-}" = --release ] && [ "$#" -eq 2 ]; then
          "$([ "$(cat "$green/commit")" = "$commit" ] || echo "as $(cat "$green/commit" | cut -c1-7)")"
 elif [ "${2:-}" = --only ]; then
     ONLY="${3:-}"
-    case "$ONLY" in
-        project|reproducible|acceptance|session|session-en|install) ;;
-        *) echo "usage: $0 <label> --only project|reproducible|acceptance|session|session-en|install" >&2
-           exit 2 ;;
-    esac
+    case " project reproducible acceptance $SESSIONS install " in
+        *" $ONLY "*) [ -n "$ONLY" ] ;;
+        *) false ;;
+    esac || {
+        echo "usage: $0 <label> --only project|reproducible|acceptance|$(echo $SESSIONS | tr ' ' '|')|install" >&2
+        exit 2
+    }
 elif [ "$#" -gt 1 ]; then
     echo "usage: $0 [label] | $0 <label> --release | $0 <label> --only <stage>" >&2
     exit 2
@@ -214,15 +224,21 @@ pictures() {
     # The pictures of the session runs, the installations and the trial
     # images into the report, compared with the previous run's; the guide's
     # own copied to docs/images/<language>/ when every stage of a release
-    # run passed. The Spanish session run's are session-NN-<screen>.png, the
-    # English one's session-en-NN-<screen>.png; the installations' are
-    # install-NN- and install-en-NN-, the trial images' trial-es-NN- and
-    # trial-en-NN-.
+    # run passed. The Spanish session run's are session-NN-<screen>.png,
+    # another language's session-<language>-NN-<screen>.png; the
+    # installations' are install-NN- and install-<language>-NN-, the trial
+    # images' trial-<language>-NN-, Spanish's too.
     rm -rf "$OUT/screens"
     mkdir -p "$OUT/screens"
-    cp build/vm/session-[0-9]*.png build/vm/session-en-[0-9]*.png \
-        build/vm/install-[0-9]*.png build/vm/install-en-[0-9]*.png \
-        build/vm/trial-es-[0-9]*.png build/vm/trial-en-[0-9]*.png "$OUT/screens/" 2>/dev/null
+    for language in $LANGUAGES; do
+        if [ "$language" = es ]; then
+            cp build/vm/session-[0-9]*.png build/vm/install-[0-9]*.png "$OUT/screens/" 2>/dev/null
+        else
+            cp build/vm/session-"$language"-[0-9]*.png build/vm/install-"$language"-[0-9]*.png \
+                "$OUT/screens/" 2>/dev/null
+        fi
+        cp build/vm/trial-"$language"-[0-9]*.png "$OUT/screens/" 2>/dev/null
+    done
     if [ -n "$PREVIOUS" ] && [ -d "$PREVIOUS/screens" ]; then
         echo "==> Comparing the screens with $(basename "$PREVIOUS")"
         ./tests/lib/screenshot-diff.py "$PREVIOUS/screens" "$OUT/screens" "$OUT/report" \
@@ -233,7 +249,7 @@ pictures() {
         echo "==> A development run: the guide's pictures are left as they are (D93)"
     elif ! grep -q '^FAIL' "$VERDICTS"; then
         echo "==> Updating the user guide's pictures"
-        for language in es en; do
+        for language in $LANGUAGES; do
             # The session run, the installation and the trial image in
             # that language; a screen is found in the one that takes it.
             runs="session install trial-es"
@@ -289,8 +305,9 @@ else
         stage_start "test: reproducible" nice -n 10 ./tests/run reproducible
         stage_start "test: reproducible image" nice -n 10 ./tests/run reproducible image
         stage_start "test: acceptance" ./tests/run acceptance
-        stage_start "test: session" ./tests/run session
-        stage_start "test: session-en" ./tests/run session-en
+        for run in $SESSIONS; do
+            stage_start "test: $run" ./tests/run "$run"
+        done
         if grep -q '^PASS  image (' "$VERDICTS"; then
             stage_start "test: install" ./tests/run install
         fi
@@ -306,7 +323,13 @@ failed="$(grep -c '^FAIL' "$VERDICTS" 2>/dev/null)"
 echo
 echo "==> $([ -f "$OUT/release" ] && echo Release || echo Battery) $LABEL"
 for name in build publish image "test: project" "test: reproducible" "test: reproducible image" \
-        "test: acceptance" "test: session" "test: session-en" "test: install" "trial images"; do
+        "test: acceptance"; do
+    grep "^[A-Z]*  $name (" "$VERDICTS" 2>/dev/null
+done
+for run in $SESSIONS; do
+    grep "^[A-Z]*  test: $run (" "$VERDICTS" 2>/dev/null
+done
+for name in "test: install" "trial images"; do
     grep "^[A-Z]*  $name (" "$VERDICTS" 2>/dev/null
 done
 [ "${failed:-0}" -eq 0 ] && echo "==> Everything passed." || echo "==> $failed stages failed."

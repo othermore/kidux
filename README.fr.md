@@ -28,14 +28,14 @@ installer.
 
 Quand l'ordinateur s'allume, il affiche un écran de connexion accueillant, avec une image pour chaque enfant. L'enfant choisit simplement la sienne et tape son mot de passe pour entrer. Pas de bureau encombré, pas d'accès aux réglages du système, aucun moyen de contourner les protections. L'écran est un espace personnel épuré, où chaque outil disponible a été choisi par un adulte.
 
-![L'écran de connexion, avec l'image de chaque enfant](docs/images/en/sign-in.png)
+![L'écran de connexion, avec l'image de chaque enfant](docs/images/fr/sign-in.png)
 
 Une fois connecté, l'enfant voit les modules d'apprentissage autorisés par sa famille, sous forme de grandes vignettes. Un adulte peut faire fonctionner chaque enfant dans l'un de deux modes, selon son âge et son expérience :
 
 - **Mode plein écran.** Le mode recommandé pour commencer, pour tous les enfants. Chaque module occupe tout l'écran au-dessus d'une barre de navigation toujours présente en bas. Depuis cette barre, l'enfant revient à l'accueil, passe d'un module ouvert à un autre ou ferme l'activité en cours. Plusieurs modules peuvent rester ouverts en même temps, et l'enfant s'y retrouve facilement grâce à la barre ou à quelques raccourcis clavier.
 - **Mode fenêtré.** Pour les enfants plus grands ou plus expérimentés, un adulte peut activer un affichage classique en fenêtres. Les activités s'ouvrent alors avec une barre de titre, une bordure et les boutons habituels pour réduire, agrandir et fermer. Plusieurs fenêtres peuvent être disposées, redimensionnées et déplacées côte à côte, tandis que la barre du bas affiche la liste des applications ouvertes.
 
-![L'écran d'un enfant, avec une vignette pour chaque module d'apprentissage](docs/images/en/launcher-modules.png)
+![L'écran d'un enfant, avec une vignette pour chaque module d'apprentissage](docs/images/fr/launcher-modules.png)
 
 Quand le temps accordé pour la journée est écoulé, l'écran se verrouille automatiquement. Le travail en cours n'est jamais perdu : les applications ouvertes sont mises en pause en arrière-plan, le temps qu'un adulte accorde du temps supplémentaire, déverrouille brièvement la session pour enregistrer les fichiers, ou ferme la session proprement.
 
@@ -61,7 +61,7 @@ Depuis l'espace adulte, un adulte peut :
 - Installer et supprimer des modules d'apprentissage, et activer ou désactiver chaque activité selon la maturité et les centres d'intérêt de chaque enfant.
 - Copier les fichiers de chaque enfant vers ou depuis une clé USB ou une carte mémoire, ou d'un enfant à un autre, et supprimer ce qui ne sert plus.
 
-![Un enfant, dans l'espace adulte](docs/images/en/panel-children.png)
+![Un enfant, dans l'espace adulte](docs/images/fr/panel-children.png)
 
 Le mot de passe adulte n'est jamais tapé dans la session d'un enfant : aucun logiciel ni script lancé sous le compte de l'enfant ne peut l'intercepter ni imiter l'espace adulte.
 
@@ -107,9 +107,9 @@ lien avec l'un ni l'autre.
   code dans le style de JavaScript, seul ou avec d'autres. Nécessite
   Internet. En anglais uniquement, et en version bêta.
 
-![GCompris](docs/images/en/module-gcompris.png)
+![GCompris](docs/images/fr/module-gcompris.png)
 
-![Kydux](docs/images/en/module-kydux.png)
+![Kydux](docs/images/fr/module-kydux.png)
 
 ## Obtenir Kidux
 

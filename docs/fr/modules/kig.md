@@ -17,7 +17,7 @@ Kig fonctionne comme un carnet de géométrie interactif. La barre d'outils lat�
 
 Les élèves peuvent construire des figures géométriques complexes et vérifier des théorèmes par l'expérience : en faisant glisser un sommet sur le plan avec la souris, le reste de la figure se transforme en respectant toutes les règles mathématiques.
 
-![Kig, avec son guide à côté](../../images/en/module-kig-guide.png)
+![Kig, avec son guide à côté](../../images/fr/module-kig-guide.png)
 
 ## Le guide interactif intégré
 
@@ -30,11 +30,11 @@ Kidux accompagne Kig d'un guide interactif placé à côté, avec six leçons st
 5. **Le triangle équilatéral** : la construction classique d'Euclide, à la règle et au compas. Mission : `triangle.kig`.
 6. **La mesure dynamique** : mesurer des angles et des longueurs en temps réel, et voir pourquoi la somme des angles d'un triangle fait toujours 180°.
 
-![Une leçon du guide de Kig](../../images/en/module-guide-lesson.png)
+![Une leçon du guide de Kig](../../images/fr/module-guide-lesson.png)
 
 Cliquer sur **Replier**, en haut du panneau latéral, replie le guide en une fine bande sur le bord pour laisser toute la largeur de l'écran au dessin ; cliquer sur la bande repliée ou sur le bouton **Guide** de la barre du bas le rouvre aussitôt.
 
-![Kig avec son guide replié](../../images/en/guide-folded.png)
+![Kig avec son guide replié](../../images/fr/guide-folded.png)
 
 ## Enregistrer et gérer les fichiers
 

@@ -10,7 +10,9 @@
 # other than dev/ and images/. A picture a document shows is in
 # docs/images/<lang>/, or is one the release run writes there
 # (tests/lib/doc-screenshots.txt), so that a document never shows a
-# picture nothing makes.
+# picture nothing makes. A document shows its own language's pictures,
+# with one exception: the Debian installer's, taken by hand, which the
+# French guide borrows from the English one (D132).
 
 set -u
 
@@ -37,6 +39,7 @@ done
 written="$(grep -v '^#' tests/lib/doc-screenshots.txt | awk 'NF == 2 { print $2 }')"
 for lang in $languages; do
     missing=""
+    foreign=""
     readme=README.md
     [ "$lang" = en ] || readme="README.$lang.md"
     for doc in $readme $(find docs/$lang -name '*.md'); do
@@ -45,6 +48,12 @@ for lang in $languages; do
             echo "$written" | grep -qx "$picture" && continue
             missing="$missing $doc:$picture"
         done
+        for picture in $(grep -o "images/[a-z]*/[a-z0-9-]*\.png" "$doc" | grep -v "^images/$lang/" | sort -u); do
+            case "$lang:$picture" in
+                fr:images/en/install-debian-*.png) [ -f "docs/$picture" ] && continue ;;
+            esac
+            foreign="$foreign $doc:$picture"
+        done
     done
     if [ -n "$missing" ]; then
         echo "FAIL  pictures shown in $lang that nothing makes:$missing" >&2
@@ -52,23 +61,30 @@ for lang in $languages; do
     else
         echo "PASS  every picture the $lang documents show exists or is written by the release"
     fi
+    if [ -n "$foreign" ]; then
+        echo "FAIL  pictures of another language shown in $lang:$foreign" >&2
+        failed=$((failed + 1))
+    else
+        echo "PASS  the $lang documents show their own language's pictures"
+    fi
 done
 
 # A door to someone else's site says on its page in the guide that Kidux is
 # not affiliated with the site's owner, which its description in the panel
 # leaves out (D125). Each page says it in its own words; they share the
-# negation and the word for affiliation, in one sentence with the owner's
-# name.
+# negation and the word for affiliation, or for a tie, in one sentence with
+# the owner's name.
 for door in codecombat:CodeCombat "expedition-code:Expedition Code" gmail:Google simulations:PhET; do
     module="${door%%:*}"
     owner="${door#*:}"
-    for lang in en es; do
+    for lang in $languages; do
         page="docs/$lang/modules/$module.md"
-        if [ "$lang" = en ]; then
-            said="Kidux (is not|has no) [^.|]*affiliat[^.|]*$owner"
-        else
-            said="Kidux no [^.|]*afilia[^.|]*$owner"
-        fi
+        case "$lang" in
+            en) said="Kidux (is not|has no) [^.|]*affiliat[^.|]*$owner" ;;
+            es) said="Kidux no [^.|]*afilia[^.|]*$owner" ;;
+            fr) said="Kidux n'[^.|]*(affili|lien)[^.|]*$owner" ;;
+            *) said="no sentence known for $lang" ;;
+        esac
         if grep -Eq "$said" "$page"; then
             echo "PASS  $page says Kidux is not affiliated with $owner"
         else
@@ -80,7 +96,8 @@ done
 
 # Kydux's page says the game is played without Kidux too, at its own address
 # (D120), which its description in the panel leaves out.
-for page in "docs/en/modules/kydux.md:Without Kidux" "docs/es/modules/kydux.md:Sin Kidux"; do
+for page in "docs/en/modules/kydux.md:Without Kidux" "docs/es/modules/kydux.md:Sin Kidux" \
+        "docs/fr/modules/kydux.md:Sans Kidux"; do
     file="${page%%:*}"
     row="${page#*:}"
     if grep -Eq "^\| \*\*$row\*\* \|.*kydux\.kidux\.org" "$file"; then

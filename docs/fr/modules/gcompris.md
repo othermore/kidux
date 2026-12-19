@@ -16,7 +16,7 @@ GCompris réunit une large collection de mini-jeux éducatifs adaptés aux étap
 
 L'application est entièrement traduite et accompagnée de voix enregistrées dans la langue de l'enfant, ce qui lui permet de jouer et d'explorer seul, avant même de savoir lire.
 
-![GCompris](../../images/en/module-gcompris.png)
+![GCompris](../../images/fr/module-gcompris.png)
 
 ## Les catégories d'activités
 

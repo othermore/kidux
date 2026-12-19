@@ -24,9 +24,9 @@ L'image arrive préparée avec ces informations, pour que tu puisses commencer �
 
 Une fois démarré, Kidux affiche son écran de connexion avec l'image de Leo. Une fois le mot de passe de Leo tapé, son écran apparaît avec les six modules :
 
-![L'écran de connexion de l'image d'essai, avec Leo](../images/en/trial-sign-in.png)
+![L'écran de connexion de l'image d'essai, avec Leo](../images/fr/trial-sign-in.png)
 
-![L'écran de Leo, avec six modules d'apprentissage](../images/en/trial-leo.png)
+![L'écran de Leo, avec six modules d'apprentissage](../images/fr/trial-leo.png)
 
 ## Quelle image télécharger, selon ton ordinateur
 

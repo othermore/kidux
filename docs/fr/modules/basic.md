@@ -20,7 +20,7 @@ La moitié gauche de l'écran est organisée en trois parties :
 
 La moitié droite de l'écran accueille le guide interactif, organisé chapitre par chapitre. Avec les boutons **Précédent**, **Suivant** et **Chapitres**, l'enfant lit les explications, tape les exemples de code dans l'éditeur et essaie des variantes. Chaque chapitre se termine par des exercices créatifs pour aller plus loin et un encadré **Pour l'adulte** qui résume les notions abordées.
 
-![BASIC](../../images/en/module-basic.png)
+![BASIC](../../images/fr/module-basic.png)
 
 ## Les trente chapitres du cours
 

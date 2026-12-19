@@ -17,7 +17,7 @@ Ce module donne un accès dédié, sûr et isolé au site officiel de CodeCombat
 
 Les enfants apprennent la pensée informatique et une vraie syntaxe (boucles, variables, appels de fonctions et conditions) en tapant du code dans un éditeur interactif. Quand ils lancent leur programme, leur personnage exécute leurs instructions à l'écran.
 
-![CodeCombat](../../images/en/module-codecombat.png)
+![CodeCombat](../../images/fr/module-codecombat.png)
 
 ## Les réglages pour l'adulte
 
@@ -32,7 +32,7 @@ Quand les identifiants sont indiqués, le module se connecte automatiquement à 
 
 Si aucun compte n'a été indiqué, l'écran explique qu'un adulte peut fournir les identifiants dans l'espace adulte, et propose un bouton pour se connecter à la main par l'interface du site.
 
-![CodeCombat sans compte](../../images/en/module-codecombat-no-account.png)
+![CodeCombat sans compte](../../images/fr/module-codecombat-no-account.png)
 
 ## À savoir
 

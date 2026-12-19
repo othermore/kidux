@@ -20,7 +20,7 @@ Le module ouvre le site d'Expedition Code dans une fenêtre à part au-dessus de
 
 Une mission se joue dans une salle. L'enfant en ouvre une, **Create new room**, et la salle affiche un code de six lettres ; un autre joueur la rejoint en tapant ce code, sur son propre ordinateur. Un joueur seul joue de la même façon. Dans une mission, l'enfant écrit du code avec les fonctions de la boîte à outils, le lance, et voit ce qu'il fait sur la grille de la mission.
 
-![Expedition Code](../../images/en/module-expedition-code.png)
+![Expedition Code](../../images/fr/module-expedition-code.png)
 
 ## Remarques importantes
 

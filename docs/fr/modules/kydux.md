@@ -20,7 +20,7 @@ Le jeu est une histoire racontée en chapitres, une histoire amusante qui garde 
 
 Le jeu s'ouvre sur sa page d'accueil, qui demande, la première fois, s'il peut utiliser des cookies ; **Start playing** mène au jeu. L'enfant crée son sorcier, choisit son apparence et donne un nom à sa partie.
 
-![Kydux](../../images/en/module-kydux.png)
+![Kydux](../../images/fr/module-kydux.png)
 
 ## Remarques importantes
 

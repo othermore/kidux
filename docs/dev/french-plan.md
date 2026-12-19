@@ -219,10 +219,11 @@ course passes on a PC's AZERTY keys, lesson 15 with no error. The rest:
 - `tests/project/docs.sh`: its two loops that say `en es`, the
   affiliation sentences and Kydux's row, take the languages `docs/` has,
   with the French sentences as the French pages have them.
-- Whether three session machines, the acceptance machine and the
-  installation run together within this machine's memory is measured in
-  the partial run, and said: if they do not, the French run follows the
-  English one.
+- Three session machines, the acceptance machine and the installation
+  run together within this machine's memory, as measured: with the three
+  session machines up, of 2 GB each, the machine uses 11 GB of its
+  31.5 GB and has 20.5 GB free, room for the acceptance machine's 2 GB
+  and the installation's 4 GB. The French run goes beside the other two.
 
 Tests: `tests/run project`; `tests/run session-fr` whole; the pictures
 looked at, each French one beside its English one.
@@ -387,7 +388,7 @@ Taken by the plan, for the owner to overturn:
 | The tests' AZERTY table types a wrong key, and a test fails for it | The table is tried alone first, typing every character it holds into the panel's name field |
 | A French label does not fit at 1280 by 800 | The every-language tests say so; the screen is laid out to fit every language, as the children page and the bar's question are (L2), and a word that still does not fit goes to the translator with its picture |
 | A child keeps a keyboard that came from his language, not from the adult | The upgrade forgets every keyboard stored before it (L5) |
-| Three session machines at once do not fit in this machine's memory | Measured in L3; the French run then follows the English one |
+| Three session machines at once do not fit in this machine's memory | Measured in L3: they fit, with the acceptance machine and the installation beside them |
 | An older machine takes minutes to make the French locale at the upgrade | It does once, inside the update, which the computer waits for before turning off (D130) |
 | A keyboard chosen from the list cannot type the adult password, and the family is locked out of the panel | The line to try it on comes before the password; the first start can go back to the keyboard page; the panel changes the keyboard only after the password was typed |
 | A list of a hundred keyboards is hard to use with keys alone | The language's own stay first and need no list; in the list a typed letter goes to the names that begin with it |

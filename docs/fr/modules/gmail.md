@@ -16,7 +16,7 @@ Ce module ouvre un navigateur isolé, limité strictement à l'interface web off
 
 Ce module est vivement recommandé pour les enfants de moins de treize ans dont le compte Google est supervisé avec **Google Family Link**, car les règles d'authentification de Google empêchent ces comptes de se connecter aux clients de messagerie habituels (comme le module [Messagerie](mail.md)). Il convient aussi aux familles qui préfèrent l'interface web qu'elles connaissent à un client de messagerie.
 
-![Gmail](../../images/en/module-gmail.png)
+![Gmail](../../images/fr/module-gmail.png)
 
 ## Les réglages pour l'adulte
 

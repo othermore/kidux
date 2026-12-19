@@ -17,7 +17,7 @@ Kidux fait tourner l'éditeur de bureau officiel de Scratch, complet, en local s
 
 L'espace de travail contient tous les outils habituels de Scratch : la scène en temps réel, les listes de lutins et d'arrière-plans, toutes les palettes de blocs (mouvement, apparence, son, événements, contrôle, capteurs, opérateurs, variables et blocs personnalisés), et les éditeurs intégrés de costumes, en bitmap ou en vectoriel, et de sons.
 
-![Scratch](../../images/en/module-scratch.png)
+![Scratch](../../images/fr/module-scratch.png)
 
 ## Les fonctionnalités
 

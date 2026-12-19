@@ -16,7 +16,7 @@ Ce module ouvre une fenêtre de navigateur isolée, limitée strictement à Wiki
 
 Le contenu est l'encyclopédie Wikipédia complète et authentique. Les enfants peuvent chercher des sujets, lire des articles riches en illustrations et en schémas, et suivre les liens entre notions voisines sans aucune difficulté.
 
-![Wikipédia](../../images/en/module-wikipedia.png)
+![Wikipédia](../../images/fr/module-wikipedia.png)
 
 ## La navigation
 

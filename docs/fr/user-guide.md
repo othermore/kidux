@@ -86,7 +86,7 @@ ailleurs avant.
    Safe graphics**, qui propose les deux mêmes options avec un affichage
    plus simple.
 
-   ![Le menu de démarrage de Kidux, avec Install Kidux choisi](../images/en/install-boot-menu.png)
+   ![Le menu de démarrage de Kidux, avec Install Kidux choisi](../images/fr/install-boot-menu.png)
 
 5. **Réponds à l'installateur.** Ses étapes sont listées dans la colonne
    de gauche, et le bouton **Next** (Suivant) passe de l'une à l'autre.
@@ -105,23 +105,23 @@ ailleurs avant.
 
    La première page de l'installateur :
 
-   ![La page d'accueil de l'installateur](../images/en/install-welcome.png)
+   ![La page d'accueil de l'installateur](../images/fr/install-welcome.png)
 
    Le disque, découpé comme Kidux en a besoin :
 
-   ![La page Partitions, avec le disque avant et après](../images/en/install-partitions.png)
+   ![La page Partitions, avec le disque avant et après](../images/fr/install-partitions.png)
 
    Ton compte, celui de l'adulte :
 
-   ![La page Users, remplie](../images/en/install-users.png)
+   ![La page Users, remplie](../images/fr/install-users.png)
 
    Ce qui va se passer :
 
-   ![La page Summary](../images/en/install-summary.png)
+   ![La page Summary](../images/fr/install-summary.png)
 
    Et la fin :
 
-   ![La page Finish, avec Restart now coché](../images/en/install-finished.png)
+   ![La page Finish, avec Restart now coché](../images/fr/install-finished.png)
 
 6. **Retire la clé** quand l'ordinateur redémarre. En démarrant, il
    affiche le logo de Kidux et commence son premier démarrage. La section
@@ -280,7 +280,7 @@ ailleurs avant tout ce que tu veux garder.
 À chaque démarrage, l'ordinateur affiche le logo de Kidux jusqu'à ce que
 le premier écran soit prêt.
 
-![Le logo de Kidux pendant le démarrage de l'ordinateur](../images/en/boot-splash.png)
+![Le logo de Kidux pendant le démarrage de l'ordinateur](../images/fr/boot-splash.png)
 
 La première fois que l'ordinateur démarre, il se configure avec toi. Cela
 prend quelques minutes. Tu n'as besoin d'aucun raccourci clavier ni
@@ -290,13 +290,13 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    écrite dans ses propres mots, pour que tu trouves la tienne quelle que
    soit la langue de l'écran.
 
-   ![Le choix de la langue](../images/en/first-start-language.png)
+   ![Le choix de la langue](../images/fr/first-start-language.png)
 
 2. **Le clavier.** Choisis le clavier de ton ordinateur. L'écran
    redémarre de lui-même pour l'utiliser. À partir de là, chaque mot de
    passe se tape avec ce clavier, sur chaque écran qui en demande un.
 
-   ![Le choix du clavier](../images/en/first-start-keyboard.png)
+   ![Le choix du clavier](../images/fr/first-start-keyboard.png)
 
 3. **Le mot de passe adulte.** Tape-le deux fois. Ce mot de passe ouvre
    l'espace adulte, où tu décides de tout ce qui concerne les enfants.
@@ -305,7 +305,7 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    caractères. Un mot de passe plus long est simplement plus difficile à
    deviner.
 
-   ![Le choix du mot de passe adulte](../images/en/first-start-adult-password.png)
+   ![Le choix du mot de passe adulte](../images/fr/first-start-adult-password.png)
 
 4. **Les statistiques d'utilisation.** Quand l'ordinateur cherche des mises
    à jour, il indique au serveur de Kidux qu'il s'agit d'un ordinateur
@@ -316,7 +316,7 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
    maintenant ou plus tard dans la page Système, rubrique Avancé. Appuie
    sur **Continuer**.
 
-   ![Le partage des statistiques d'utilisation](../images/en/first-start-statistics.png)
+   ![Le partage des statistiques d'utilisation](../images/fr/first-start-statistics.png)
 
 5. **Le premier enfant.** Tout ce qui concerne l'enfant tient sur un seul
    écran :
@@ -331,20 +331,20 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
 
    Un prénom et un mot de passe suffisent. Appuie sur **Ajouter**.
 
-   ![Le premier enfant](../images/en/first-start-child.png)
+   ![Le premier enfant](../images/fr/first-start-child.png)
 
 6. **C'est prêt.** L'écran de connexion apparaît, avec l'image de l'enfant.
    Tout peut être modifié plus tard depuis l'espace adulte, et d'autres
    enfants peuvent y être ajoutés.
 
-   ![Tout est prêt](../images/en/first-start-done.png)
+   ![Tout est prêt](../images/fr/first-start-done.png)
 
 ## 4. L'écran de connexion
 
 L'ordinateur démarre toujours ici. Il y revient aussi quand un enfant quitte
 sa session.
 
-![L'écran de connexion, avec l'image de chaque enfant](../images/en/sign-in.png)
+![L'écran de connexion, avec l'image de chaque enfant](../images/fr/sign-in.png)
 
 Chaque enfant a son image et son prénom. Pour entrer, un enfant touche son
 image et tape son mot de passe. Dès qu'une image est touchée, l'écran passe
@@ -361,12 +361,12 @@ enfant (section 5). Ce coin est présent sur cet écran, sur l'écran de
 verrouillage et sur les écrans de l'adulte. Les touches propres au portable
 pour ces réglages fonctionnent aussi sur tous ces écrans.
 
-![La demande du mot de passe d'un enfant, en espagnol](../images/en/password.png)
+![La demande du mot de passe d'un enfant, en espagnol](../images/fr/password.png)
 
 Un mauvais mot de passe n'est jamais une réprimande. L'écran dit que ce
 n'est pas le bon mot de passe, et laisse l'enfant réessayer.
 
-![Un mauvais mot de passe](../images/en/wrong-password.png)
+![Un mauvais mot de passe](../images/fr/wrong-password.png)
 
 Si l'enfant a utilisé tout son temps de la journée, l'écran le dit et
 propose **Demander plus de temps à un adulte**. Touche-le et tape le mot
@@ -374,15 +374,15 @@ de passe adulte. L'écran indique alors combien de temps il reste à
 l'enfant, et propose quinze, trente ou soixante minutes, ou un nombre de
 ton choix. Choisis-en un, et l'enfant entre.
 
-![Un enfant qui a utilisé tout son temps](../images/en/time-spent.png)
+![Un enfant qui a utilisé tout son temps](../images/fr/time-spent.png)
 
 Un jour de la semaine qui n'est pas celui de l'enfant (section 6), l'écran
 dit que l'ordinateur n'est pas pour lui aujourd'hui, et propose le même
 **Demander plus de temps à un adulte**.
 
-![Un jour qui n'est pas celui de l'enfant](../images/en/day-off.png)
+![Un jour qui n'est pas celui de l'enfant](../images/fr/day-off.png)
 
-![Un adulte qui ajoute des minutes](../images/en/adult-gives-time.png)
+![Un adulte qui ajoute des minutes](../images/fr/adult-gives-time.png)
 
 Deux autres boutons se trouvent dans les coins de l'écran :
 
@@ -391,7 +391,7 @@ Deux autres boutons se trouvent dans les coins de l'écran :
 - **Éteindre**, en bas à droite, demande une fois, puis éteint ou
   redémarre l'ordinateur. Un enfant peut toujours le faire.
 
-![Éteindre l'ordinateur ?](../images/en/turn-off.png)
+![Éteindre l'ordinateur ?](../images/fr/turn-off.png)
 
 ## 5. La session d'un enfant
 
@@ -432,7 +432,7 @@ Un lien d'un module qui mène à Internet, comme la page d'aide d'un
 programme, n'ouvre rien. À la place, une bulle dit *Ça ouvre Internet, qui
 est fermé ici.*
 
-![L'écran d'un enfant](../images/en/launcher.png)
+![L'écran d'un enfant](../images/fr/launcher.png)
 
 ### Ouvrir un module
 
@@ -445,7 +445,7 @@ Quand il y a plus de vignettes que l'écran ne peut en contenir, une barre
 apparaît à droite, et une ombre le long du bas montre qu'il y a d'autres
 vignettes plus bas.
 
-![Un module activé pour l'enfant](../images/en/launcher-tile.png)
+![Un module activé pour l'enfant](../images/fr/launcher-tile.png)
 
 Un module s'ouvre en remplissant l'écran, au-dessus d'une barre qui reste
 en bas. Plusieurs modules peuvent être ouverts en même temps, et l'enfant
@@ -453,7 +453,7 @@ passe de l'un à l'autre comme sur n'importe quel ordinateur. Toucher la
 vignette d'un module déjà ouvert y conduit, plutôt que de l'ouvrir une
 deuxième fois.
 
-![Deux modules ouverts, et la barre](../images/en/module-two-open.png)
+![Deux modules ouverts, et la barre](../images/fr/module-two-open.png)
 
 ### Un guide à côté d'un module
 
@@ -481,7 +481,7 @@ lui-même.
 
 Kig, Step et Kalzium ont un guide.
 
-![Un guide à côté de Kig](../images/en/module-kig-guide.png)
+![Un guide à côté de Kig](../images/fr/module-kig-guide.png)
 
 ### La barre
 
@@ -504,7 +504,7 @@ fermer quand même :
 - **Annuler** le laisse ouvert ;
 - **Fermer quand même** le ferme. Ce qui n'était pas enregistré est perdu.
 
-![Un module qui ne s'est pas fermé, et la barre qui pose la question](../images/en/launcher-close-question.png)
+![Un module qui ne s'est pas fermé, et la barre qui pose la question](../images/fr/launcher-close-question.png)
 
 ### Le clavier
 
@@ -551,7 +551,7 @@ clavier.
 Un fichier que l'enfant crée dans un module est gardé dans ses propres
 dossiers, où n'importe quel autre module peut l'ouvrir.
 
-![L'accueil, avec un module encore ouvert dans la barre](../images/en/launcher-with-module-open.png)
+![L'accueil, avec un module encore ouvert dans la barre](../images/fr/launcher-with-module-open.png)
 
 Trois boutons se trouvent en bas de l'écran de l'enfant :
 
@@ -579,7 +579,7 @@ Quitter, depuis l'écran de l'enfant ou depuis l'écran de verrouillage,
 ferme tous les modules avec la session : mieux vaut donc enregistrer
 d'abord.
 
-![Quitter demande d'abord](../images/en/log-out.png)
+![Quitter demande d'abord](../images/fr/log-out.png)
 
 Une clé USB ou la carte d'un appareil photo branchée sur l'ordinateur est
 prête en quelques secondes, quel que soit celui qui l'utilise. Une bulle
@@ -600,11 +600,11 @@ fenêtres **Ouvrir** et **Enregistrer** d'un module fait la même chose. Une
 clé retirée est de nouveau prête une fois rebranchée. Rien de ce qui se
 trouve sur une clé ne s'exécute comme un programme sur l'ordinateur.
 
-![Une clé branchée : la bulle qui le dit](../images/en/drive-connected.png)
+![Une clé branchée : la bulle qui le dit](../images/fr/drive-connected.png)
 
-![La fenêtre Enregistrer d'un module, avec les clés dans son panneau latéral](../images/en/drive-save-window.png)
+![La fenêtre Enregistrer d'un module, avec les clés dans son panneau latéral](../images/fr/drive-save-window.png)
 
-![Retirer une clé depuis la barre](../images/en/drive-take-out.png)
+![Retirer une clé depuis la barre](../images/fr/drive-take-out.png)
 
 ### Quand le temps est sur le point de finir
 
@@ -613,7 +613,7 @@ Kidux monte de la barre et lui dit d'enregistrer son travail. Elle reste
 jusqu'à ce que l'enfant la ferme, et la suivante prend sa place. Quand le
 temps est écoulé, l'écran de verrouillage apparaît de lui-même.
 
-![Le temps est écoulé](../images/en/time-is-up.png)
+![Le temps est écoulé](../images/fr/time-is-up.png)
 
 ## 6. Le temps
 
@@ -658,7 +658,7 @@ fermé, et chaque fois que quelqu'un appuie sur le bouton d'alimentation de
 l'ordinateur. Ce que faisait l'enfant reste exactement comme c'était,
 en dessous, et plus rien de ce qui lui appartient ne tourne.
 
-![L'écran de verrouillage](../images/en/lock-screen.png)
+![L'écran de verrouillage](../images/fr/lock-screen.png)
 
 L'écran de verrouillage propose quatre choses :
 
@@ -677,7 +677,7 @@ L'écran de verrouillage propose quatre choses :
   termine.
 - **Éteindre.** Il demande une fois, puis éteint l'ordinateur.
 
-![Ce qu'un adulte peut faire sur l'écran de verrouillage](../images/en/lock-adult-options.png)
+![Ce qu'un adulte peut faire sur l'écran de verrouillage](../images/fr/lock-adult-options.png)
 
 Le bouton d'alimentation n'éteint jamais l'ordinateur de lui-même. Il fait
 toujours apparaître cet écran. Ainsi, un mot de passe n'est jamais tapé que
@@ -747,9 +747,9 @@ fichiers** efface le compte mais laisse les fichiers de l'enfant sur
 l'ordinateur. Un enfant qui a une session ouverte ne peut pas être
 supprimé tant qu'il ne l'a pas quittée.
 
-![Un enfant, dans l'espace adulte](../images/en/panel-children.png)
+![Un enfant, dans l'espace adulte](../images/fr/panel-children.png)
 
-![L'image d'un enfant, changée et enregistrée](../images/en/panel-child.png)
+![L'image d'un enfant, changée et enregistrée](../images/fr/panel-child.png)
 
 ### Fenêtres
 
@@ -780,7 +780,7 @@ fonctionnent qu'avec des fenêtres. Ils l'indiquent dans la page
 **Modules**, où ils ne peuvent pas être activés pour un enfant sans
 fenêtres.
 
-![Deux fenêtres à la fois, pour un enfant qui a des fenêtres](../images/en/windows-desk.png)
+![Deux fenêtres à la fois, pour un enfant qui a des fenêtres](../images/fr/windows-desk.png)
 
 ### Modules
 
@@ -801,7 +801,7 @@ l'enfant. Un interrupteur est enregistré dès que tu le bascules, et
 l'écran de l'enfant suit aussitôt, même s'il est en train d'utiliser
 l'ordinateur.
 
-![Un module activé pour un enfant](../images/en/panel-modules.png)
+![Un module activé pour un enfant](../images/fr/panel-modules.png)
 
 Sous les modules installés, **Ajouter des modules** liste les modules
 d'apprentissage proposés par Kidux qui ne sont pas encore sur l'ordinateur,
@@ -833,7 +833,7 @@ Les modules ne s'installent et ne se suppriment que lorsqu'aucun enfant n'a
 de session ouverte, pour que rien de ce qu'un enfant utilise ne change sous
 ses yeux.
 
-![Des modules d'apprentissage à ajouter](../images/en/panel-modules-available.png)
+![Des modules d'apprentissage à ajouter](../images/fr/panel-modules-available.png)
 
 ### Fichiers
 
@@ -855,9 +855,9 @@ lui-même après les mêmes minutes sans contact, ou avec le bouton
 d'alimentation de l'ordinateur. Il ne montre rien de l'ordinateur à part
 les dossiers des enfants et les clés.
 
-![La page Fichiers](../images/en/panel-files.png)
+![La page Fichiers](../images/fr/panel-files.png)
 
-![Les dossiers des enfants et une clé](../images/en/adult-files.png)
+![Les dossiers des enfants et une clé](../images/fr/adult-files.png)
 
 ### Système
 
@@ -907,7 +907,7 @@ choisis :
   la session d'un enfant ;
 - l'écran d'un enfant les prend la prochaine fois que l'enfant entre.
 
-![Le système, dans l'espace adulte](../images/en/panel-system.png)
+![Le système, dans l'espace adulte](../images/fr/panel-system.png)
 
 ### Avancé
 
@@ -940,7 +940,7 @@ peux sélectionner leurs lettres et les copier dans la case. Laisse la
 case vide, sauf si tu sais de quelle option ton ordinateur a besoin :
 vide, c'est ce que Kidux fait de lui-même.
 
-![Avancé : le pointeur et les options de Chromium](../images/en/panel-system-advanced.png)
+![Avancé : le pointeur et les options de Chromium](../images/fr/panel-system-advanced.png)
 
 **Console texte**, à la fin de la page, sert aux réparations par quelqu'un
 qui connaît Linux. **Ouvrir** affiche une connexion en mode texte sur un
@@ -988,7 +988,7 @@ peut pas se mettre en veille, la page le signale par un avertissement, et
 fermer le capot ou le laisser inactif ne fait que le verrouiller et
 éteindre l'écran.
 
-![Mise en veille : le capot, et l'action en cas d'inactivité](../images/en/panel-system-power.png)
+![Mise en veille : le capot, et l'action en cas d'inactivité](../images/fr/panel-system-power.png)
 
 ### Réseau
 
@@ -1020,7 +1020,7 @@ La page peut se connecter au réseau d'une maison ou d'un café, avec ou sans
 mot de passe. Un réseau de bureau ou d'école qui demande son propre nom
 d'utilisateur ne peut pas être configuré ici.
 
-![La page Réseau](../images/en/panel-network.png)
+![La page Réseau](../images/fr/panel-network.png)
 
 ### Un Wi-Fi configuré à l'installation de Debian
 
@@ -1111,7 +1111,7 @@ stockage propre au navigateur, et sont toujours là après l'avoir fermé ou
 redémarré. Elles peuvent être exportées, pour en garder une copie ou pour
 les emmener sur un autre ordinateur.
 
-![Kydux](../images/en/module-kydux.png)
+![Kydux](../images/fr/module-kydux.png)
 
 Pour en savoir plus : [la page de Kydux](modules/kydux.md).
 
@@ -1131,7 +1131,7 @@ l'installation de GCompris.
 GCompris occupe tout l'écran au-dessus de la barre. Le bouton **Accueil**
 de la barre ramène l'enfant à ses autres activités.
 
-![GCompris](../images/en/module-gcompris.png)
+![GCompris](../images/fr/module-gcompris.png)
 
 Pour en savoir plus : [la page de GCompris](modules/gcompris.md).
 
@@ -1152,7 +1152,7 @@ touches qu'on est en train de travailler.
 Tux Typing garde ses scores et ses réglages pour lui, pas dans les dossiers
 de l'enfant. Supprimer le module les conserve pour son retour.
 
-![Tux Typing](../images/en/module-tuxtype.png)
+![Tux Typing](../images/fr/module-tuxtype.png)
 
 Pour en savoir plus : [la page de Tux Typing](modules/tuxtype.md).
 
@@ -1168,7 +1168,7 @@ Les projets de l'enfant sont gardés dans un dossier de ses **Documents**,
 **ScratchJR**, que ScratchJr crée la première fois qu'il est ouvert.
 Supprimer le module les y laisse.
 
-![ScratchJr](../images/en/module-scratchjr.png)
+![ScratchJr](../images/fr/module-scratchjr.png)
 
 Pour en savoir plus : [la page de ScratchJr](modules/scratchjr.md).
 
@@ -1183,7 +1183,7 @@ de l'enfant, et fonctionnent sans Internet. Les jeux se souviennent de
 l'endroit où l'enfant en est arrivé, et supprimer le module le conserve
 pour son retour.
 
-![Blockly Games](../images/en/module-blockly-games.png)
+![Blockly Games](../images/fr/module-blockly-games.png)
 
 Pour en savoir plus : [la page de Blockly Games](modules/blockly-games.md).
 
@@ -1211,7 +1211,7 @@ sur votre ordinateur**. Une fenêtre des dossiers de l'enfant s'ouvre, dans
 choisir un projet. Un projet
 enregistré depuis Scratch s'ouvre aussi dans TurboWarp, et inversement.
 
-![Scratch](../images/en/module-scratch.png)
+![Scratch](../images/fr/module-scratch.png)
 
 Pour en savoir plus : [la page de Scratch](modules/scratch.md).
 
@@ -1227,7 +1227,7 @@ choisi dans une fenêtre, et rouvert depuis eux. Un projet ne s'ouvre qu'à
 partir d'un fichier. TurboWarp ne peut pas en récupérer un sur le site de
 Scratch par son numéro.
 
-![TurboWarp](../images/en/module-turbowarp.png)
+![TurboWarp](../images/fr/module-turbowarp.png)
 
 Pour en savoir plus : [la page de TurboWarp](modules/turbowarp.md).
 
@@ -1263,7 +1263,7 @@ ouvre une fenêtre des dossiers de l'enfant, dans **Téléchargements**, pour
 choisir où le garder et sous quel nom, sous forme de fichier `.bas`.
 **Ouvrir** ouvre la même fenêtre pour en rouvrir un.
 
-![BASIC](../images/en/module-basic.png)
+![BASIC](../images/fr/module-basic.png)
 
 Pour en savoir plus : [la page de BASIC](modules/basic.md).
 
@@ -1282,7 +1282,7 @@ part où aller. **Alt+Gauche**, et le bouton « précédent » d'une souris qui
 en a un, reviennent aussi en arrière. Wikipédia a besoin d'Internet chaque
 fois qu'elle est utilisée.
 
-![Wikipédia](../images/en/module-wikipedia.png)
+![Wikipédia](../images/fr/module-wikipedia.png)
 
 Pour en savoir plus : [la page de Wikipédia](modules/wikipedia.md).
 
@@ -1330,7 +1330,7 @@ complémentaires et ses réglages avancés sont fermés. Quand un serveur ne
 répond pas, Messagerie le dit dans une bulle au-dessus de la barre, et dans
 la ligne en bas de sa fenêtre.
 
-![Messagerie](../images/en/module-mail.png)
+![Messagerie](../images/fr/module-mail.png)
 
 Pour en savoir plus : [la page de Messagerie](modules/mail.md).
 
@@ -1357,7 +1357,7 @@ n'est tapé que dans la page de Google ; l'espace adulte ne l'a jamais. Le
 site peut poser une question sur ses cookies la première fois ; c'est la
 question de Google lui-même.
 
-![Gmail](../images/en/module-gmail.png)
+![Gmail](../images/fr/module-gmail.png)
 
 Pour en savoir plus : [la page de Gmail](modules/gmail.md).
 
@@ -1372,7 +1372,7 @@ et il fonctionne sans Internet. Ce qu'un enfant dessine peut être enregistré
 dans un fichier de ses dossiers. Il est accompagné d'un guide de six
 leçons.
 
-![Kig](../images/en/module-kig.png)
+![Kig](../images/fr/module-kig.png)
 
 Pour en savoir plus : [la page de Kig](modules/kig.md).
 
@@ -1385,7 +1385,7 @@ gazeux à n'importe quelle température, et il y a un glossaire des mots. Il
 est destiné aux enfants à partir de dix ans, dans la langue de l'enfant, et
 il fonctionne sans Internet. Il est accompagné d'un guide de trois leçons.
 
-![Kalzium](../images/en/module-kalzium.png)
+![Kalzium](../images/fr/module-kalzium.png)
 
 Pour en savoir plus : [la page de Kalzium](modules/kalzium.md).
 
@@ -1401,7 +1401,7 @@ d'autres expériences est désactivé. Une expérience peut être enregistrée
 dans un fichier des dossiers de l'enfant. Il est accompagné d'un guide de
 six leçons.
 
-![Step](../images/en/module-step.png)
+![Step](../images/fr/module-step.png)
 
 Pour en savoir plus : [la page de Step](modules/step.md).
 
@@ -1419,9 +1419,9 @@ son propre cadre, avec **Simulations** en haut pour revenir à la liste. Les
 simulations sont les versions que PhET a publiées sous la licence Creative
 Commons Attribution 4.0. Kidux n'a aucun lien avec PhET.
 
-![Simulations](../images/en/module-simulations.png)
+![Simulations](../images/fr/module-simulations.png)
 
-![Une simulation ouverte](../images/en/module-simulations-open.png)
+![Une simulation ouverte](../images/fr/module-simulations-open.png)
 
 Pour en savoir plus : [la page de Simulations](modules/simulations.md).
 
@@ -1457,7 +1457,7 @@ d'autres personnes, chacune créditée en dessous. Quand aucune ne montrait
 clairement un effet, une image créée par un ordinateur le montre, et le dit
 en dessous.
 
-![Photographie](../images/en/module-photography.png)
+![Photographie](../images/fr/module-photography.png)
 
 Pour en savoir plus : [la page de Photographie](modules/photography.md).
 
@@ -1489,7 +1489,7 @@ pour se connecter à la main. Ce bouton ouvre la fenêtre de connexion du
 site, où l'enfant tape l'adresse e-mail et le mot de passe du compte. Se
 connecter avec Google, Facebook ou Clever ne mène nulle part ici.
 
-![CodeCombat](../images/en/module-codecombat.png)
+![CodeCombat](../images/fr/module-codecombat.png)
 
 Pour en savoir plus : [la page de CodeCombat](modules/codecombat.md).
 
@@ -1508,7 +1508,7 @@ avatar, et le site lui donne une phrase secrète à noter, qui lui permet de
 revenir depuis un autre ordinateur. La vidéo par laquelle le site commence
 est sur YouTube, qui reste fermé ici.
 
-![Expedition Code](../images/en/module-expedition-code.png)
+![Expedition Code](../images/fr/module-expedition-code.png)
 
 Pour en savoir plus : [la page d'Expedition
 Code](modules/expedition-code.md).
@@ -1548,9 +1548,9 @@ Les mises à jour ne s'installent que lorsqu'aucun enfant n'a de session
 ouverte, pour que rien de ce qu'utilise un enfant ne change sous ses yeux.
 La page le signale si un enfant a une session ouverte.
 
-![Des mises à jour trouvées, dans l'espace adulte](../images/en/panel-updates-found.png)
+![Des mises à jour trouvées, dans l'espace adulte](../images/fr/panel-updates-found.png)
 
-![Les mises à jour installées](../images/en/panel-updates-done.png)
+![Les mises à jour installées](../images/fr/panel-updates-done.png)
 
 L'ordinateur ne s'éteint pas et ne redémarre pas au milieu d'une mise à
 jour. Si on le lui demande pendant qu'une mise à jour s'installe, depuis
@@ -1563,7 +1563,7 @@ ordinateur ; et une mise à jour interrompue, par ce bouton, une coupure de
 courant ou une batterie vide, est terminée par l'ordinateur lui-même au
 démarrage suivant, avant qu'aucun enfant ne puisse se connecter.
 
-![L'extinction attend une mise à jour](../images/en/power-held.png)
+![L'extinction attend une mise à jour](../images/fr/power-held.png)
 
 ## 11. En cas de problème
 

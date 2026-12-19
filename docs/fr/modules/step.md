@@ -17,7 +17,7 @@ Step propose une large palette d'objets mécaniques : particules ponctuelles, di
 
 L'élève place des corps dans le monde, indique leurs propriétés physiques (comme la masse, la vitesse initiale, le frottement ou la raideur d'un ressort) dans l'inspecteur de propriétés, et lance la simulation. Le moteur de simulation résout numériquement les équations du mouvement en temps réel, en traçant les trajectoires et des graphiques dynamiques. Le menu **Fichier > Exemples** propose un grand choix d'expériences classiques de physique prêtes à lancer.
 
-![Step](../../images/en/module-step.png)
+![Step](../../images/fr/module-step.png)
 
 ## Le guide interactif intégré
 

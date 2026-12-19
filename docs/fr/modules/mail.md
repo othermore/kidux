@@ -14,7 +14,7 @@
 
 Kidux adapte Thunderbird pour ne garder que l'essentiel de la messagerie : les enfants ont un accès clair à leur boîte de réception, à la liste des messages et à la rédaction, tandis que les fonctions superflues (comme les réseaux de tchat publics, les magasins d'extensions, la navigation web complète et les menus de configuration avancée) sont entièrement désactivées.
 
-![Messagerie](../../images/en/module-mail.png)
+![Messagerie](../../images/fr/module-mail.png)
 
 ## Les réglages pour l'adulte
 
@@ -40,4 +40,4 @@ Thunderbird garde le mot de passe de la boîte aux lettres dans le profil propre
 - **Liens et pièces jointes sûrs** : les liens dans le corps des messages sont désactivés, pour éviter toute navigation sur des sites non fiables. Les pièces jointes reçues sont enregistrées en sécurité dans le dossier **Téléchargements** de l'enfant, sans jamais être ouvertes automatiquement.
 - **Messages sur l'état de la connexion** : si le serveur de messagerie est injoignable ou que la connexion à Internet est coupée, un message discret apparaît au-dessus de la barre et dans la barre d'état de la fenêtre.
 
-![La bulle de Messagerie quand son serveur ne répond pas](../../images/en/mail-notice.png)
+![La bulle de Messagerie quand son serveur ne répond pas](../../images/fr/mail-notice.png)

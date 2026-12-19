@@ -17,7 +17,7 @@ Chaque jeu est organisé en dix niveaux progressifs. Dans les premiers niveaux, 
 
 L'enfant fait glisser et emboîte des blocs dans l'espace de travail, puis clique sur le bouton pour lancer le programme et vérifier si son personnage suit la bonne suite d'instructions jusqu'à l'objectif. Si la solution est incomplète ou rencontre un obstacle, des indices visuels aident l'enfant à trouver l'erreur et à essayer d'autres idées, sans pénalité. Toutes les consignes, étiquettes et dialogues s'affichent dans la langue choisie pour l'enfant.
 
-![Blockly Games](../../images/en/module-blockly-games.png)
+![Blockly Games](../../images/fr/module-blockly-games.png)
 
 ## Les activités
 
@@ -27,7 +27,7 @@ L'enfant fait glisser et emboîte des blocs dans l'espace de travail, puis cliqu
 - **Film** : montre le lien entre les fonctions mathématiques et le temps pour produire une courte scène animée.
 - **Musique** : apprend la composition musicale algorithmique, avec les notes, les rythmes et plusieurs pistes jouées ensemble.
 
-![Le labyrinthe, à moitié résolu](../../images/en/module-blockly-games-maze.png)
+![Le labyrinthe, à moitié résolu](../../images/fr/module-blockly-games-maze.png)
 
 ## Autres remarques
 

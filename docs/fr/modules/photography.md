@@ -16,7 +16,7 @@ Le guide est conçu pour fonctionner avec n'importe quel appareil doté d'une mo
 
 Chaque chapitre associe des principes théoriques concis à des photos d'exemple, des schémas de ce que montre l'écran de l'appareil et un exercice pratique (**Essaie**) à faire tout de suite avec l'appareil. De plus, un encadré pour l'adulte (**Pour l'adulte**) propose des activités à faire ensemble (comme préparer une pièce sombre, utiliser une lampe de poche, explorer le flash ou photographier dehors au crépuscule).
 
-![Photographie](../../images/en/module-photography.png)
+![Photographie](../../images/fr/module-photography.png)
 
 ## Les trente chapitres
 

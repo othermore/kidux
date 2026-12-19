@@ -16,7 +16,7 @@ Dans ScratchJr, les blocs de code s'emboîtent horizontalement et portent des sy
 
 Les personnages peuvent marcher, sauter, tourner, changer de taille, jouer des sons enregistrés ou réagir quand ils se touchent. L'interface visuelle sans texte permet aux jeunes enfants d'explorer seuls la narration, la pensée séquentielle et la résolution de problèmes.
 
-![ScratchJr](../../images/en/module-scratchjr.png)
+![ScratchJr](../../images/fr/module-scratchjr.png)
 
 ## Les fonctionnalités
 

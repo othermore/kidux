@@ -115,16 +115,17 @@ section 5).
   the tests to run by that name in their source; and list the picture in
   `tests/lib/doc-screenshots.txt` if the user guide should show it.
   The battery runs every session test on a machine set up in Spanish, and
-  on one set up in English (`tests/run session-en`, or `KIDUX_VM_LANGUAGE=en`
-  for the quick loop) the tests that take a picture the guide shows, those
-  that set the machine up and the one that says every screen fits, marked
-  `EVERY_LANGUAGE = True` (`tests/lib/session-vm.py`; `KIDUX_VM_EVERY_TEST=1`
-  runs them all); `tests/run session-fr`, or `KIDUX_VM_LANGUAGE=fr`, runs
-  the same tests in French. What depends on the language, a locale, a
-  word, is read from `sessionlib.SPEAKS`, never written in the test, and
-  the words a test looks for are the catalogues' and the lessons' own.
-  Kidux's languages are named in one place, `sessionlib.LANGUAGES`, which
-  `tests/run` reads. `machine.type` types on the machine's keyboard, its
+  on one set up in each other language, English and French
+  (`tests/run session-en`, `tests/run session-fr`, or
+  `KIDUX_VM_LANGUAGE=en` or `fr` for the quick loop), the tests that take a
+  picture the guide shows, those that set the machine up and the one that
+  says every screen fits, marked `EVERY_LANGUAGE = True`
+  (`tests/lib/session-vm.py`; `KIDUX_VM_EVERY_TEST=1` runs them all). What
+  depends on the language, a locale, a word, is read from
+  `sessionlib.SPEAKS`, never written in the test, and the words a test
+  looks for are the catalogues' and the lessons' own. Kidux's languages are
+  named in one place, `sessionlib.LANGUAGES`, which `tests/run` and the
+  battery read. `machine.type` types on the machine's keyboard, its
   language's: a character by the key that gives it there, as
   `sessionlib.KEYBOARD_KEYS` says for the Spanish keyboard and the French
   one, AZERTY, whose digits are shifted and whose vowels with a circumflex

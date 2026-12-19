@@ -16,9 +16,9 @@ Les simulations PhET sont une ressource éducative reconnue internationalement, 
 
 Chaque simulation s'ouvre dans son propre cadre. Une barre en haut permet de revenir à tout moment à la liste des simulations.
 
-![La liste des simulations](../../images/en/module-simulations.png)
+![La liste des simulations](../../images/fr/module-simulations.png)
 
-![Une simulation ouverte](../../images/en/module-simulations-open.png)
+![Une simulation ouverte](../../images/fr/module-simulations-open.png)
 
 ## Ce qu'il y a dedans
 
