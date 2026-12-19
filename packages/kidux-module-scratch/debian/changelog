@@ -1,3 +1,10 @@
+kidux-module-scratch (15.4.0.1) trixie; urgency=medium
+
+  * Its name and its description, on the panel's Modules page, in
+    French.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:43 +0100
+
 kidux-module-scratch (15.4.0) trixie; urgency=medium
 
   * Scratch's editor at its version 15.4.0, with the corrections and

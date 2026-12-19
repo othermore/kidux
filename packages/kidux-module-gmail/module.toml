@@ -3,7 +3,7 @@
 # is the module for a child whose Google account is managed with Family
 # Link, which Google does not let sign in to Thunderbird (Mail, D95).
 id = "gmail"
-version = "0.1.2"
+version = "0.1.3"
 name = "Gmail"
 description = "The Gmail website for a Google account, including one managed with Family Link. Requires internet; an adult signs in with the child the first time, and the session stays."
 min_age = 8

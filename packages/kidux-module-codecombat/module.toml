@@ -1,7 +1,7 @@
 # CodeCombat: a door to the CodeCombat website (D85, D86). Nothing of
 # CodeCombat is shipped: its levels are its own and live only on its site.
 id = "codecombat"
-version = "0.1.6"
+version = "0.1.7"
 name = "CodeCombat"
 description = "An adventure role-playing game where children learn real Python and JavaScript syntax. Requires internet and a CodeCombat account, and most of the site is paid for."
 min_age = 9

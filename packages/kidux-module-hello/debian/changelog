@@ -1,3 +1,9 @@
+kidux-module-hello (0.1.10) trixie; urgency=medium
+
+  * Its name, its description and its first page in French.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:43 +0100
+
 kidux-module-hello (0.1.9) trixie; urgency=medium
 
   * Kidux is free software: GPL-3.0-or-later, in LICENSE and debian/copyright.

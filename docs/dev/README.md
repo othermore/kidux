@@ -109,6 +109,10 @@ instead, in English and Spanish.
 - [scratch-turbowarp-update-plan.md](scratch-turbowarp-update-plan.md):
   Scratch taken to 15.4.0 and TurboWarp to its commit of 2026-12-07,
   both built with Node.js 24.24.0, built.
+- [french-plan.md](french-plan.md): French, a volunteer's translation,
+  made Kidux's third language (D132): its session run on an AZERTY
+  keyboard, its pictures, the image's boot menu, a trial image and the
+  website; and any keyboard chosen whatever the language (D133).
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs

@@ -1,3 +1,10 @@
+kidux-greeter (0.2.62) trixie; urgency=medium
+
+  * French among the languages of the first start and of the panel, with
+    the keyboards of France, Belgium and Canada.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:42 +0100
+
 kidux-greeter (0.2.61) trixie; urgency=medium
 
   * The adult panel has a Files page: it lists the USB sticks and cards

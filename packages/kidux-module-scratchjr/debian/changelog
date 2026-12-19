@@ -1,3 +1,10 @@
+kidux-module-scratchjr (1.3.2+git20201121.6) trixie; urgency=medium
+
+  * Its name and its description, on the panel's Modules page, in
+    French.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:43 +0100
+
 kidux-module-scratchjr (1.3.2+git20201121.5) trixie; urgency=medium
 
   * The description an adult reads on the Modules page, written at more length.

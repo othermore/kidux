@@ -1,3 +1,10 @@
+kidux-module-simulations (0+phet20260328.3) trixie; urgency=medium
+
+  * Its name, its description and the titles of its simulations in
+    French.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:43 +0100
+
 kidux-module-simulations (0+phet20260328.2) trixie; urgency=medium
 
   * The description in the panel ends with PhET's attribution; that Kidux

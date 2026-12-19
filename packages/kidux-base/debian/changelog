@@ -1,3 +1,10 @@
+kidux-base (0.2.8) trixie; urgency=medium
+
+  * Kidux speaks French: every computer has the French language ready,
+    for the panel to offer it.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:42 +0100
+
 kidux-base (0.2.7) trixie; urgency=medium
 
   * Debian's daily upgrade, which installs Kidux's stable suite as well as

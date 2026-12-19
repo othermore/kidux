@@ -1,3 +1,11 @@
+kidux-module-tuxtype (0.1.6) trixie; urgency=medium
+
+  * Its name and its description in French, and a typing course in
+    French for the French keyboard, AZERTY, with its own lessons and
+    words.
+
+ -- Antonio Morales García <info@kidux.org>  Mon, 14 Dec 2026 17:12:43 +0100
+
 kidux-module-tuxtype (0.1.5) trixie; urgency=medium
 
   * Lessons of Kidux's own, fourteen in Spanish, the last two with the

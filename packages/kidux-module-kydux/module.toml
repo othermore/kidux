@@ -4,7 +4,7 @@
 # saved games are in the browser's storage, in the module's own profile,
 # which stays in the child's home (D89).
 id = "kydux"
-version = "0.1.1"
+version = "0.1.2"
 name = "Kydux"
 description = "A game of the Kidux family for learning to program in Python: a young wizard arrives at a school of magic, and every step there is taken by writing Python code. A fun story, short lessons and levels solved with a small program, with help so as not to get stuck. Free, in English and Spanish, with no account. Requires internet."
 min_age = 8
