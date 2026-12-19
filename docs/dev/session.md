@@ -738,10 +738,13 @@ root through uinput, which the compositor takes for a real one
 be looked at.
 
 The run sets the machine up in Spanish. `tests/run session-en`
-(`KIDUX_VM_LANGUAGE=en`) sets it up in English instead, with a disk, ports
-and pictures of its own (`build/vm/session-en-NN-<screen>.png`), so the
-battery runs both at once: every screen is tested, and photographed for the
-user guide and the README, in both languages. What a test expects that
+(`KIDUX_VM_LANGUAGE=en`) sets it up in English instead, and
+`tests/run session-fr` (`KIDUX_VM_LANGUAGE=fr`) in French, typed on its
+AZERTY keyboard, each with a disk, ports and pictures of its own
+(`build/vm/session-<language>-NN-<screen>.png`), so the battery runs the
+three at once. Every test runs in Spanish; in English and in French, those
+that take a picture the user guide or the README shows, and those marked
+`EVERY_LANGUAGE = True` (`tests/README.md`). What a test expects that
 depends on the language, the locale, the keyboard, a module's words, is in
 `sessionlib.LANGUAGES`.
 

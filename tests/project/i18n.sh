@@ -3,9 +3,9 @@
 #
 #   tests/project/i18n.sh
 #
-# Kidux ships in Spanish and English from the first day, and that only stays
-# true if it is impossible to forget. This is what makes forgetting fail loudly
-# instead of shipping a Spanish child an English screen.
+# Kidux ships in Spanish, English and French, and that only stays true if it
+# is impossible to forget. This is what makes forgetting fail loudly instead of
+# shipping a French child an English screen.
 #
 # Four things are checked, for Kidux's own domain and for every learning
 # module's (ci/i18n-extract.sh):

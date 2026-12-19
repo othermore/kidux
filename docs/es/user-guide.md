@@ -1,6 +1,6 @@
 # Manual de uso de Kidux
 
-*[English version](../en/user-guide.md)* · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
+*[English version](../en/user-guide.md) · [Version française](../fr/user-guide.md)* · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
 
 Este manual es para el adulto que se ocupa de un ordenador con Kidux. Los
 niños no necesitan manual: cada pantalla a la que pueden llegar se
@@ -285,9 +285,16 @@ seis pantallas, una detrás de otra.
 
    ![Elegir el idioma](../images/es/first-start-language.png)
 
-2. **Teclado.** Elige el teclado que tiene tu ordenador. La pantalla se
-   reinicia sola para usarlo. A partir de ahora, todas las contraseñas se
-   escriben con este teclado, en todas las pantallas que piden una.
+2. **Teclado.** Elige el teclado que tiene tu ordenador. Si no está entre
+   los primeros, **Otro teclado…** muestra todos los teclados que hay, con
+   su nombre en el idioma del ordenador: escribir las primeras letras de un
+   nombre lleva a él. Un teclado que tiene varias versiones las muestra a
+   continuación. Después, una línea te deja probar el teclado: escribe unas
+   letras y, si salen como en tus teclas, pulsa **Continuar**. La pantalla
+   se reinicia sola para usarlo. A partir de ahora, todas las contraseñas
+   se escriben con este teclado, en todas las pantallas que piden una, y
+   todos los niños escriben con él también, salvo que le des otro a alguno
+   (sección 8).
 
    ![Elegir el teclado](../images/es/first-start-keyboard.png)
 
@@ -313,7 +320,7 @@ seis pantallas, una detrás de otra.
 
    - su nombre;
    - un dibujo con el que se reconozca;
-   - su idioma;
+   - su idioma, y su teclado: **El del ordenador**;
    - su propia contraseña, escrita dos veces. Para un niño pequeño puede
      ser muy sencilla;
    - cómo puede usar el ordenador (sección 6). Empieza en una hora al
@@ -710,7 +717,13 @@ Y debajo está todo lo del niño:
 
 - su nombre;
 - su dibujo;
-- su idioma;
+- su idioma y, a su lado, su **teclado**. Es **El del ordenador**: el niño
+  escribe con el teclado del ordenador, sea cual sea su idioma. Para un
+  niño que deba escribir con otro, elige **Otro teclado…** y escógelo de
+  la lista; es suyo desde la próxima vez que entra, y **El del ordenador**
+  le devuelve el del ordenador. La pantalla de inicio, la de bloqueo y este
+  panel usan siempre el teclado del ordenador, así que una contraseña se
+  escribe siempre con las mismas teclas;
 - una contraseña nueva, si quieres cambiarla;
 - cómo puede usar el ordenador (sección 6), y los **días** de la semana
   en que vale eso, de lunes a domingo;
@@ -843,7 +856,13 @@ La página **Sistema** contiene, de arriba abajo:
   (sección 11). Apúntala en un lugar seguro.
 - **Cambiar la contraseña de adulto**, escribiendo la actual y la nueva
   dos veces.
-- **El idioma y el teclado del ordenador.**
+- **El idioma y el teclado del ordenador.** Cambiar el idioma no cambia
+  ningún teclado. Para cambiar el teclado, elígelo de la lista, u **Otro
+  teclado…** para cualquier otro. Una página te deja probarlo: escribe unas
+  letras y después la contraseña de adulto con el teclado nuevo, y pulsa
+  **Guardar**. Si la contraseña no sale bien, el teclado se queda como
+  estaba, así que nunca te quedas con una contraseña que no puedes
+  escribir.
 - **El tamaño de todo lo que hay en la pantalla.** Es **Automático** hasta
   que eliges, y el tamaño que eso da aparece entre paréntesis: por
   ejemplo, **Automático (175 %\*)**. Automático quiere decir tan grande
@@ -867,7 +886,8 @@ La página **Sistema** contiene, de arriba abajo:
   números y pulsa **Fijar**. El panel toma los números nuevos al momento;
   la sesión de un niño los toma la próxima vez que el niño entra.
 
-El idioma, el teclado y el tamaño se guardan en cuanto los eliges:
+El idioma y el tamaño se guardan en cuanto los eliges, y el teclado cuando
+la contraseña de adulto se ha escrito con él:
 
 - en la pantalla de inicio, se aplican al cerrar el panel. La pantalla
   vuelve a arrancar con ellos, lo que tarda un momento;
@@ -1162,9 +1182,10 @@ propias páginas.
 Para guardar un proyecto, el niño elige **Archivo** y después **Guardar
 en tu ordenador**. Se abre una ventana con las carpetas del niño, en
 **Descargas**, para elegir dónde guardar el proyecto y con qué nombre, y
-**Guardar** lo guarda. **Archivo** y después **Cargar desde tu ordenador**
-abre la misma ventana para escoger un proyecto. Un proyecto guardado
-desde Scratch se abre también en TurboWarp, y al revés.
+**Guardar** lo guarda. **Archivo** y después **Load from your computer**
+(Scratch deja esa entrada en inglés) abre la misma ventana para escoger un
+proyecto. Un proyecto guardado desde Scratch se abre también en TurboWarp,
+y al revés.
 
 ![Scratch](../images/es/module-scratch.png)
 

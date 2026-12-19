@@ -216,9 +216,10 @@ The chapters, one idea each, in the books' order:
 each listing in it first in the editor, on the machine, until it does
 what the chapter says; give a listing that reads its `keys=`, and one
 that never ends `forever`. Draw what it needs in `drawings/`. Translate it
-to `content/es/NN-slug.md`, the same name, and run
+to `content/es/NN-slug.md` and `content/fr/NN-slug.md`, the same name, the
+French for the translator to review (D132), and run
 `tests/project/content.py --update`. The module's tests then run every
-listing of both languages.
+listing of the three languages.
 
 ## 5. Its words
 

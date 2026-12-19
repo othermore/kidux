@@ -2,7 +2,7 @@
 
 Everything about how Kidux is built and how it works inside. English only.
 What an adult or a child needs is in the [user guide](../en/user-guide.md)
-instead, in English and Spanish.
+instead, in English, Spanish and French.
 
 ## Start here
 
@@ -112,7 +112,7 @@ instead, in English and Spanish.
 - [french-plan.md](french-plan.md): French, a volunteer's translation,
   made Kidux's third language (D132): its session run on an AZERTY
   keyboard, its pictures, the image's boot menu, a trial image and the
-  website; and any keyboard chosen whatever the language (D133).
+  website; and any keyboard chosen whatever the language (D133), built.
 
 A plan describes what is to be built and is rewritten as things are built;
 a design document describes what exists. Neither keeps history: that belongs

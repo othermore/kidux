@@ -1,6 +1,6 @@
 # Expedition Code
 
-*[Versión en español](../../es/modules/expedition-code.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
+*[Versión en español](../../es/modules/expedition-code.md) · [Version française](../../fr/modules/expedition-code.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
 
 **Expedition Code** is a coding game on its own website, where children complete missions by writing JavaScript-style code, alone or with up to two other players in a room.
 

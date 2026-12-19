@@ -3,13 +3,14 @@
 ## 1. The repository
 
 ```
-README.md, README.es.md      the product, presented, in both languages
+README.md, README.es.md,     the product, presented, in each language
+  README.fr.md
 LICENSE                      GNU General Public License, version 3 (D78, D110)
 CONTRIBUTING.md              what a contributor agrees to, so the licence stays possible
 site/                        the website: its page, its words in each language, its style (website.md)
 CLAUDE.md                    the project's conventions
-docs/en/, docs/es/           the user guide, mirrored in both languages
-docs/images/en/, es/         the screenshots the user guide and the README show,
+docs/en/, docs/es/, docs/fr/ the user guide, mirrored in each language
+docs/images/en/, es/, fr/    the screenshots the user guide and the README show,
                              one folder per language
 docs/dev/                    developer documentation, English only
 branding/                    the logo, the mascot, the style guide

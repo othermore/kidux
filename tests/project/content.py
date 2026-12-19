@@ -117,7 +117,7 @@ def check_module(module_dir: Path, *, update: bool) -> list[str]:
     if not languages:
         problems.append(
             f"{module_dir}: only exists in {SOURCE_LANGUAGE}. "
-            f"Kidux ships in Spanish and English from the first day."
+            f"Kidux ships in Spanish, English and French."
         )
 
     source_files = sorted(

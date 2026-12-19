@@ -1,6 +1,6 @@
 # Scratch
 
-*[English version](../../en/modules/scratch.md)* · [Volver al manual](../user-guide.md#9-módulos-de-aprendizaje) · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
+*[English version](../../en/modules/scratch.md) · [Version française](../../fr/modules/scratch.md)* · [Volver al manual](../user-guide.md#9-módulos-de-aprendizaje) · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
 
 **Scratch** es el popular entorno de programación visual desarrollado por el MIT Media Lab y la Scratch Foundation. Permite a los estudiantes crear videojuegos interactivos, narraciones animadas y simulaciones encajando bloques de código visuales y coloridos.
 
@@ -28,6 +28,6 @@ El entorno de trabajo cuenta con todas las herramientas de creación habituales:
 
 ## Guardar y abrir proyectos
 
-Para guardar un proyecto, basta con hacer clic en **Archivo > Guardar en tu ordenador**. Se abrirá el selector de archivos del sistema para asignarle un nombre y guardarlo en la carpeta de documentos del menor. Para retomar un trabajo anterior, se selecciona **Archivo > Cargar desde tu ordenador**.
+Para guardar un proyecto, basta con hacer clic en **Archivo > Guardar en tu ordenador**. Se abrirá el selector de archivos del sistema para asignarle un nombre y guardarlo en la carpeta de documentos del menor. Para retomar un trabajo anterior, se selecciona **Archivo > Load from your computer**: Scratch deja esa entrada en inglés.
 
 Los proyectos se guardan con la extensión estándar `.sb3` y son completamente compatibles con el módulo [TurboWarp](turbowarp.md) y con cualquier instalación convencional de Scratch.

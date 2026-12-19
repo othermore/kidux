@@ -5,8 +5,8 @@
 A Debian-based operating system that anyone can install on a modest or old computer
 to make it a child's first computer. It boots into a safe, restricted kiosk mode by
 default and lets an adult enable learning modules progressively from a control panel
-protected by a password. It is bilingual (English and Spanish) from the first release
-and built so that any further language is a translation, not a development task.
+protected by a password. It ships in English, Spanish and French, and is built so
+that any further language is a translation, not a development task.
 
 ## 2. User profiles
 
@@ -160,9 +160,9 @@ and built so that any further language is a translation, not a development task.
   changing what a child may do requires the adult password, which is only ever accepted
   on a screen the child's session cannot imitate; modules run isolated from each
   other.
-- **Internationalization:** English and Spanish shipped together with full parity in
-  interface, installer, content and documentation; every user-visible string goes
-  through the i18n layer; adding a language requires only translation files.
+- **Internationalization:** English, Spanish and French shipped together with full
+  parity in interface, installer, content and documentation; every user-visible string
+  goes through the i18n layer; adding a language requires only translation files.
 - **Accessibility:** contrast, text size and input targets suitable for young
   children.
 - **Identity:** Kidux's logo is large on the screens that welcome someone,
@@ -198,7 +198,7 @@ and built so that any further language is a translation, not a development task.
 
 - Web browsing module with restrictions.
 - Linux system administration module.
-- Languages beyond English and Spanish (the architecture supports them; content and
-  translations are not planned yet).
+- Languages beyond English, Spanish and French (the architecture supports them;
+  content and translations are not planned yet).
 - Cloud sync of progress or online user accounts.
 - 32-bit (i386) hardware: Debian 13 no longer provides an installer or kernel for it.

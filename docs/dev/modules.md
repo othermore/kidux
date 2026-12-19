@@ -292,11 +292,11 @@ no such fields, is told to expect them in the package's
 new catalogue and the fields it brings; nothing of Kidux's changes. Lesson content lives in the
 package, under `packages/kidux-module-<id>/content/<lang>/`, since a source
 package holds only its own directory; English is the reference tree, and
-`tests/project/content.py` fails when the Spanish tree is missing a file or
-was translated from an older English one. A third-party program is only
-chosen as a module if it already speaks both languages; a door to a
-website in one language says so in its description, as Expedition Code's
-does (D121).
+`tests/project/content.py` fails when another language's tree, Spanish
+or French, is missing a file or was translated from an older English one.
+A third-party program is only chosen as a module if it already speaks
+Kidux's languages; a door to a website in fewer of them says so in its
+description, as Expedition Code's and Kydux's do (D121).
 
 **A guide** (`guide = true`) is such content: one lesson a file,
 `content/<lang>/NN-<slug>.md`, in the order of their numbers; the files
@@ -331,12 +331,13 @@ picture or a mission that is not there, or a path that leads out of the
 guide, is left out with a line in the log, and the rest stays.
 
 **A module's page.** Every module has a page of its own in the user
-documentation, `docs/en/modules/<id>.md` with `docs/es/modules/<id>.md`:
+documentation, `docs/en/modules/<id>.md` with `docs/es/modules/<id>.md` and
+`docs/fr/modules/<id>.md`:
 what it is, who it is for, what it needs, what is inside, what an adult
 sets, where the child's files go, and its pictures, which
 `tests/lib/doc-screenshots.txt` names. The README lists the module with a
 link to the page, and the user guide's section 9 keeps a paragraph on it
-with the same link. A new module brings its page in both languages.
+with the same link. A new module brings its page in the three languages.
 
 ## 4. Packaging
 
@@ -441,7 +442,7 @@ beside a program it serves, wwwBASIC (basic.md). Its manifest names hello in
 
 `kidux-module-hello` is the smallest module that exercises every part of
 this contract: a manifest, an icon, its own translated words, one page of
-content in two languages, a program that runs in its own directories, and a
+content in three languages, a program that runs in its own directories, and a
 launch. It exists so that the framework is tested against a module with
 nothing else in it, and so that a new module can be started by copying it:
 

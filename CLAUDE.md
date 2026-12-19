@@ -10,15 +10,16 @@ not negotiable.
   in Spanish.
 - **Two kinds of documentation and a website, and nothing in between.**
   - **User documentation**, for the adult who runs a Kidux machine: `README.md`
-    with `README.es.md`, and `docs/en/<name>.md` with `docs/es/<name>.md`, the same
-    file names, always in sync; when you change one, change the other in the same
-    commit. Their screenshots are in `docs/images/en/` and `docs/images/es/`, each
-    document showing its own language's. It is written as the
+    with `README.es.md` and `README.fr.md`, and `docs/en/<name>.md` with
+    `docs/es/<name>.md` and `docs/fr/<name>.md`, the same file names, always in
+    sync; when you change one, change the others in the same commit. Their
+    screenshots are in `docs/images/<language>/`, each document showing its own
+    language's (D132 names the one exception). It is written as the
     finished product's manual and presentation: static and definitive, never as
     something under construction. What does not exist yet gets an empty section,
     not a description of a plan.
-  - **The website**, `site/`, is the product's shop window, in the same two
-    languages: its page once, `site/page.html`, and its words in
+  - **The website**, `site/`, is the product's shop window, in English and
+    Spanish: its page once, `site/page.html`, and its words in
     `site/<language>.toml`, the same keys in each, which `tests/project/site.py`
     holds them to. It says only what is true of Kidux today, in few words, and
     never more than the licence does (`docs/dev/website.md`).
@@ -26,8 +27,10 @@ not negotiable.
     the roadmap, the architecture and its decision log, how each part works, how
     to make a module, the plans. `branding/README.md` is the style guide.
 - **Everything user-facing in the product goes through the i18n layer.** Never
-  hard-code a UI string, lesson text, icon label or error message. Ship Spanish and
-  English from day one; adding a language must never require a code change.
+  hard-code a UI string, lesson text, icon label or error message. Ship Spanish,
+  English and French: a text that changes is changed in the three in the same
+  commit, and the translator reviews the French (D132); adding a language must
+  never require a code change.
   See `docs/dev/architecture.md`, section "Internationalization".
 
 ## Documents describe the present, not the past
@@ -35,8 +38,8 @@ not negotiable.
 - **Public documents and plans say what is true now.** No "it used to be called X",
   no "this supersedes the earlier decision", no "changed after review", no
   "previously we planned Y". A reader wants the current state, not its history.
-  This covers `README`, `docs/en/`, `docs/es/`, and every document and plan in
-  `docs/dev/`.
+  This covers `README`, `docs/en/`, `docs/es/`, `docs/fr/`, and every document and
+  plan in `docs/dev/`.
 - **The single exception is the decision log in `docs/dev/architecture.md`.** A log is
   meant to hold history: it records each decision with its rationale, and an entry that
   a later one overturns stays, marked as superseded. Nowhere else does.
@@ -108,11 +111,11 @@ instead of scattering decisions across chats.
   already holds is refused (D77).
 - **The battery, `ci/test-release.sh`**: every check, every package built and
   built again identically, the packages changed in the work published as `~dev`
-  builds and installed on the VMs, and every screen photographed in Spanish and in
-  English and compared with the previous run. Look at its report
+  builds and installed on the VMs, and every screen photographed in Spanish, in
+  English and in French and compared with the previous run. Look at its report
   (`build/releases/<label>/report/index.html`). **The guide's pictures come
   from the release run alone**, `--release`, which writes them into
-  `docs/images/es/` and `docs/images/en/`: a battery run never touches them,
+  `docs/images/<language>/`: a battery run never touches them,
   since a `~dev` version shows on the screens. They are committed before the
   push. A new screen or behaviour gets its check in `tests/run session` in the
   same commit, and its picture listed in `tests/lib/doc-screenshots.txt` if the

@@ -1,6 +1,6 @@
 # TurboWarp
 
-*[Versión en español](../../es/modules/turbowarp.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
+*[Versión en español](../../es/modules/turbowarp.md) · [Version française](../../fr/modules/turbowarp.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
 
 **TurboWarp** is a high-performance alternative to Scratch featuring an optimised Just-in-Time JavaScript compiler. It shares the exact same block interface and project formats as Scratch, but runs games, scripts, and animations with substantially higher framerates.
 
@@ -28,6 +28,6 @@ In addition to superior execution speed, TurboWarp provides handy customisation 
 
 ## Saving projects and compatibility
 
-Project management is identical to Scratch: click **File > Save to your computer** to save projects in the standard `.sb3` format into the child's documents folder. To resume editing, use **File > Load from your computer**.
+Projects are saved in the standard `.sb3` format, as in Scratch: click **File > Save as…** to keep them in the child's documents folder. To resume editing, use **File > Load from your computer**.
 
 Projects are 100% interoperable: any `.sb3` file saved in Scratch opens flawlessly in TurboWarp, and vice versa. For online child safety, downloading public shared projects by ID number from the central Scratch community is disabled; all work is loaded and stored through local project files.

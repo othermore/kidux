@@ -2,8 +2,8 @@
 
 Kidux's website is its shop window: one page that tells a parent, in a
 minute, what Kidux is and why they want it, shows it, says what it costs
-whom, and asks for a donation (D79). It is in English and Spanish, like
-everything else, and published on GitHub Pages.
+whom, and asks for a donation (D79). It is in English and Spanish, and
+published on GitHub Pages.
 
 ## 1. What it is made of
 

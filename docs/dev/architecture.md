@@ -14,8 +14,8 @@ add to it, do not rewrite history.
 3. **Safe by default.** The child boots into a kiosk and cannot leave it. Changing
    what a child may do requires the adult password, which is only ever typed on a
    screen the child's session cannot forge (D6).
-4. **Bilingual from day one, multilingual by design.** English and Spanish ship
-   together; a new language is a translation job, never a code change.
+4. **Multilingual by design.** English, Spanish and French ship together; a new
+   language is a translation job, never a code change.
 5. **Light.** Runs on 64-bit hardware from about 2008 with 2 GB of RAM, 4 GB
    recommended.
 6. **Reproducible.** Every byte on the user's disk comes from this repository or from
@@ -407,26 +407,31 @@ The rule is simple: **no user-visible string outside the i18n layer**, in the la
 the panel, the installer, the modules and the lesson content.
 
 - **Software strings:** GNU gettext. Domain `kidux` for launcher and daemon, one
-  domain per module. Source in English, `po/es.po` maintained alongside; a CI check
-  fails if `es.po` has untranslated strings for the current release. Weblate-ready so
-  volunteers can add languages later.
+  domain per module. Source in English, `po/es.po` and `po/fr.po` beside it; a CI
+  check fails if a catalogue has a string untranslated or fuzzy
+  (`tests/project/i18n.sh`). The French is a volunteer's, who reviews every text
+  that changes (D132). Weblate-ready so volunteers can add languages later.
 - **Content (lessons, projects):** Markdown/YAML in each module's package, under
-  `packages/kidux-module-<id>/content/<lang>/`, English is the reference tree; a CI lint fails when the Spanish tree is missing a
-  file or is older than its English counterpart. Runtime falls back to English per
-  file, never crashes on a missing translation.
-- **Locale per child.** The child's profile stores `language` and `keyboard`; the
-  sign-in screen hands them to the child's session through greetd (D24), so the
-  compositor, the launcher and every module the launcher starts inherit them. Two
-  siblings can use different languages on one machine.
-- **Installer.** Calamares is already translated; our branding strings go through its
-  `.ts` files for `en` and `es`.
-- **Third-party apps** are chosen only if they already support both languages
-  (Scratch, MakeCode, the micro:bit Python Editor, GCompris, Thonny and tuxtype all do).
+  `packages/kidux-module-<id>/content/<lang>/`, English is the reference tree; a CI
+  lint fails when another language's tree is missing a file or is older than its
+  English counterpart. Runtime falls back to English per file, never crashes on a
+  missing translation.
+- **Locale per child.** The child's profile stores `language`, and `keyboard` when
+  the adult gave the child one of their own; the sign-in screen hands the language,
+  and the child's keyboard or the computer's, to the child's session through greetd
+  (D24, D133), so the compositor, the launcher and every module the launcher starts
+  inherit them. Two siblings can use different languages on one machine.
+- **Installer.** Calamares is already translated, French included; Kidux's branding
+  in it is pictures, with no words of its own.
+- **Third-party apps** are chosen only if they already speak Kidux's languages
+  (Scratch, MakeCode, the micro:bit Python Editor, GCompris, Thonny and tuxtype all
+  do); a door to a website in fewer of them says so in its description (D121).
 - **Fonts.** Andika, SIL's typeface for beginning readers, on every Kidux
   screen (greeter.md, section 8), with DejaVu behind it; enough for all
   Latin-script languages we expect, extend when a new script is added.
-- **Documentation.** The user guide in `docs/en` and `docs/es`, the README in both
-  languages; developer documentation in English only. See `CLAUDE.md`.
+- **Documentation.** The user guide in `docs/en`, `docs/es` and `docs/fr`, the
+  README in the three languages, each showing its own language's pictures (D132);
+  developer documentation in English only. See `CLAUDE.md`.
 
 ## 8. Technology per module
 
@@ -2308,6 +2313,17 @@ Taken while planning `phase-3-plan.md`, which explains each in its section 3.
   (`set fallback`, by the entry's number, which GRUB 2.12 follows and the
   id it does not), and *Kidux* is only ever a whole kernel; a kernel that
   loads and cannot start is left to Escape and the second line.
+
+- **D132 — French is Kidux's third language.** Decided 2026-12-14 on
+  french-plan.md, after the owner's word of 2026-12-09 that Kidux takes
+  French from its volunteer, who keeps it: a text that changes is written
+  in French in the same commit, by whoever changes it, and the translator
+  reviews it. A language Kidux ships has its catalogues complete, its
+  documents with their own pictures, a run of the session tests on its
+  own keyboard, an entry in the image's boot menu and a trial image; the
+  website follows when its words are there. The one picture a French
+  document shows in English is Debian's installer, whose five pictures
+  are taken by hand. The adult is *tu*, as the child is.
 
 - **D133 — The keyboard is the computer's, and any keyboard
   xkeyboard-config has can be chosen, whatever the language.** Decided

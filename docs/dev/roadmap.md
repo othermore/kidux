@@ -234,7 +234,7 @@ can. Each phase assumes what it builds on is reasonably stable.
 - [x] A start after a cut: dpkg mended before a child signs in, and a
       second boot entry with no password (turning-off-plan.md, D131).
 - [ ] Tests on 3+ machines with different hardware (UEFI, BIOS, low RAM).
-- [ ] The user guide complete in both languages, with final screenshots.
+- [ ] The user guide complete in every language, with final screenshots.
 - [x] Public name and visual identity (`branding/`).
 - [x] The website (`site/`, website.md).
 - [x] The website counts its visits, once the visitor says yes (D83).
@@ -253,4 +253,5 @@ can. Each phase assumes what it builds on is reasonably stable.
 - [ ] Graded web browsing module (Firefox ESR policies).
 - [ ] Linux system administration module.
 - [ ] Debian 14 "forky" upgrade path.
-- [ ] Third language, driven by a volunteer translator.
+- [x] French, the third language, translated and kept by a volunteer
+      (french-plan.md, D132).

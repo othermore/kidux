@@ -1,6 +1,6 @@
 # Kidux user guide
 
-*[Versión en español](../es/user-guide.md)* · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
+*[Versión en español](../es/user-guide.md) · [Version française](../fr/user-guide.md)* · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
 
 This guide is for the adult who looks after a Kidux computer. Children do
 not need a guide: every screen they can reach explains itself.
@@ -277,9 +277,15 @@ are six screens, one after the other.
 
    ![Choosing the language](../images/en/first-start-language.png)
 
-2. **Keyboard.** Choose the keyboard your computer has. The screen restarts
+2. **Keyboard.** Choose the keyboard your computer has. If it is not
+   among the first ones, **Another keyboard…** lists every keyboard there
+   is, by its name in the computer's language: typing the first letters of
+   a name goes to it. A keyboard that comes in several versions lists them
+   next. Then a line lets you try the keyboard: type a few letters, and if
+   they come out as on your keys, press **Continue**. The screen restarts
    by itself to use it. From now on, every password is typed on this
-   keyboard, on every screen that asks for one.
+   keyboard, on every screen that asks for one, and every child types on
+   it too, unless you give a child another (section 8).
 
    ![Choosing the keyboard](../images/en/first-start-keyboard.png)
 
@@ -304,7 +310,7 @@ are six screens, one after the other.
 
    - their name;
    - a picture they will recognise themselves by;
-   - their language;
+   - their language, and their keyboard: **The computer's**;
    - their own password, typed twice. For a young child it can be very
      simple;
    - how they may use the computer (section 6). It starts at an hour a
@@ -686,7 +692,13 @@ Below that is everything about the child:
 
 - their name;
 - their picture;
-- their language;
+- their language and, beside it, their **keyboard**. It is **The
+  computer's**: the child types on the computer's keyboard, whatever their
+  language. For a child who should type on another one, choose **Another
+  keyboard…** and pick it from the list; it is theirs from their next
+  sign-in, and **The computer's** gives them the computer's again. The
+  sign-in screen, the lock screen and this panel always use the computer's
+  keyboard, so a password is always typed on the same keys;
 - a new password, if you want to change it;
 - how they may use the computer (section 6), and the **days** of the week
   that applies to, Monday to Sunday;
@@ -814,7 +826,12 @@ The **System** page holds, from top to bottom:
   somewhere safe.
 - **Changing the adult password**, by typing the current one and the new
   one twice.
-- **The computer's language and keyboard.**
+- **The computer's language and keyboard.** Changing the language changes
+  no keyboard. To change the keyboard, choose it from the list, or
+  **Another keyboard…** for every other one. A page lets you try it: type
+  a few letters, then the adult password, on the new keyboard, and press
+  **Save**. A password that does not come out right keeps the keyboard as
+  it was, so you are never left with a password you cannot type.
 - **The size of everything on the screen.** It is **Automatic** until you
   choose, and the size that comes to is shown in brackets: **Automatic
   (175 %\*)**, for instance. Automatic means as large as the screen allows
@@ -836,8 +853,8 @@ The **System** page holds, from top to bottom:
   The panel takes the new numbers at once; a child's session takes them
   the next time the child signs in.
 
-The language, the keyboard and the size are saved as soon as you choose
-them:
+The language and the size are saved as soon as you choose them, and the
+keyboard once the adult password was typed on it:
 
 - on the sign-in screen, they apply when you close the panel. The screen
   starts again with them, which takes a moment;

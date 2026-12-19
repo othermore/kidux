@@ -1,6 +1,6 @@
 # Kydux
 
-*[Versión en español](../../es/modules/kydux.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
+*[Versión en español](../../es/modules/kydux.md) · [Version française](../../fr/modules/kydux.md)* · [Back to the user guide](../user-guide.md#9-learning-modules) · Of the Kidux family: [Kydux, learn Python with magic](https://kydux.kidux.org)
 
 **Kydux** is the Kidux family's own game for learning to program in Python, made as an [alternative to CodeCombat](https://kydux.kidux.org): a young wizard arrives at a school of magic, and every step there is taken by writing a little Python.
 

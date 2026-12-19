@@ -625,17 +625,17 @@ Then the pictures. All of the session VM's are kept in
 `tests/lib/screenshot-diff.py`: `build/releases/<label>/report/index.html` shows
 each screen before and now, with what changed in red. Whether a change is
 right is for a person to judge; the report only makes sure nothing changed
-unseen. The session tests run at the same time on two machines, one set up
-in Spanish and one in English (`tests/run session` and `session-en`): every
-test in Spanish, and in English the tests that photograph a screen the guide
-shows, set the machine up, or check that every screen fits, so that every
-screen of the guide is photographed in both languages and a longer English
-word that no longer fits is caught, without checking twice what does not
-depend on the language. When everything
-passed, the pictures the user guide and the README use, listed in
-`tests/lib/doc-screenshots.txt`, are copied to `docs/images/es/` from the Spanish
-run and to `docs/images/en/` from the English one, so each document shows its
-own language and never a screen that no longer looks like that; `git diff
+unseen. The session tests run at the same time on three machines, one set
+up in Spanish, one in English and one in French, on a French keyboard
+(`tests/run session`, `session-en` and `session-fr`): every test in Spanish,
+and in the others the tests that photograph a screen the guide shows, set
+the machine up, or check that every screen fits, so that every screen of the
+guide is photographed in each language and a longer word that no longer
+fits is caught, without checking twice what does not depend on the
+language. When everything passed, the pictures the user guide and the
+README use, listed in `tests/lib/doc-screenshots.txt`, are copied to
+`docs/images/<language>/` from each language's run, so each document shows
+its own language and never a screen that no longer looks like that; `git diff
 --stat docs/images` then says which of them changed, to be committed with the
 release.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The user documentation is the same in both languages, shows only
+# The user documentation is the same in every language, shows only
 # pictures that exist or that the release writes, and says on the modules'
 # pages what their descriptions in the panel leave out.
 #

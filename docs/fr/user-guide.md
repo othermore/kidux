@@ -292,9 +292,16 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
 
    ![Le choix de la langue](../images/fr/first-start-language.png)
 
-2. **Le clavier.** Choisis le clavier de ton ordinateur. L'écran
-   redémarre de lui-même pour l'utiliser. À partir de là, chaque mot de
-   passe se tape avec ce clavier, sur chaque écran qui en demande un.
+2. **Le clavier.** Choisis le clavier de ton ordinateur. S'il n'est pas
+   parmi les premiers, **Autre clavier…** liste tous les claviers qui
+   existent, par leur nom dans la langue de l'ordinateur : taper les
+   premières lettres d'un nom y mène. Un clavier qui existe en plusieurs
+   versions les liste ensuite. Puis une ligne permet d'essayer le clavier :
+   tape quelques lettres et, si elles sortent comme sur tes touches, appuie
+   sur **Continuer**. L'écran redémarre de lui-même pour l'utiliser. À
+   partir de là, chaque mot de passe se tape avec ce clavier, sur chaque
+   écran qui en demande un, et chaque enfant tape aussi avec lui, sauf si
+   tu lui en donnes un autre (section 8).
 
    ![Le choix du clavier](../images/fr/first-start-keyboard.png)
 
@@ -323,7 +330,7 @@ d'aucun terminal : il y a six écrans, l'un après l'autre.
 
    - son prénom ;
    - une image à laquelle il se reconnaîtra ;
-   - sa langue ;
+   - sa langue, et son clavier : **Celui de l'ordinateur** ;
    - son propre mot de passe, tapé deux fois. Pour un jeune enfant, il peut
      être très simple ;
    - la façon dont il peut utiliser l'ordinateur (section 6). Au départ,
@@ -731,7 +738,14 @@ En dessous se trouve tout ce qui concerne l'enfant :
 
 - son prénom ;
 - son image ;
-- sa langue ;
+- sa langue et, à côté, son **clavier**. C'est **Celui de
+  l'ordinateur** : l'enfant tape avec le clavier de l'ordinateur, quelle
+  que soit sa langue. Pour un enfant qui doit taper avec un autre, choisis
+  **Autre clavier…** et prends-le dans la liste ; il est le sien dès sa
+  prochaine entrée, et **Celui de l'ordinateur** lui redonne celui de
+  l'ordinateur. L'écran de connexion, l'écran de verrouillage et cet
+  espace utilisent toujours le clavier de l'ordinateur, si bien qu'un mot
+  de passe se tape toujours sur les mêmes touches ;
 - un nouveau mot de passe, si tu veux le changer ;
 - la façon dont il peut utiliser l'ordinateur (section 6), et les **jours**
   de la semaine où elle s'applique, du lundi au dimanche ;
@@ -872,7 +886,13 @@ La page **Système** contient, de haut en bas :
   (section 11). Note-le en lieu sûr.
 - **Le changement du mot de passe adulte**, en tapant l'actuel puis le
   nouveau deux fois.
-- **La langue et le clavier de l'ordinateur.**
+- **La langue et le clavier de l'ordinateur.** Changer la langue ne
+  change aucun clavier. Pour changer le clavier, choisis-le dans la liste,
+  ou **Autre clavier…** pour tous les autres. Une page permet de
+  l'essayer : tape quelques lettres, puis le mot de passe adulte, sur le
+  nouveau clavier, et appuie sur **Enregistrer**. Un mot de passe qui ne
+  sort pas juste garde le clavier tel qu'il était : tu ne te retrouves
+  jamais avec un mot de passe que tu ne peux pas taper.
 - **La taille de tout ce qui est à l'écran.** Elle est sur
   **Automatique** tant que tu ne choisis pas, et la taille qui en
   résulte est indiquée entre parenthèses : **Automatique (175 %\*)**, par
@@ -897,8 +917,8 @@ La page **Système** contient, de haut en bas :
   les nouveaux nombres aussitôt ; la session d'un enfant les prend la
   prochaine fois que l'enfant entre.
 
-La langue, le clavier et la taille sont enregistrés dès que tu les
-choisis :
+La langue et la taille sont enregistrées dès que tu les choisis, et le
+clavier une fois le mot de passe adulte tapé avec lui :
 
 - sur l'écran de connexion, ils s'appliquent quand tu fermes l'espace
   adulte. L'écran redémarre avec eux, ce qui prend un instant ;

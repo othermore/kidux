@@ -1,6 +1,6 @@
 # TurboWarp
 
-*[English version](../../en/modules/turbowarp.md)* · [Volver al manual](../user-guide.md#9-módulos-de-aprendizaje) · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
+*[English version](../../en/modules/turbowarp.md) · [Version française](../../fr/modules/turbowarp.md)* · [Volver al manual](../user-guide.md#9-módulos-de-aprendizaje) · De la familia Kidux: [Kydux, aprende Python con magia](https://kydux.kidux.org)
 
 **TurboWarp** es una versión de alto rendimiento de Scratch basada en un compilador optimizado a JavaScript. Mantiene la misma interfaz, bloques y compatibilidad de archivos que Scratch, pero ejecuta los proyectos y animaciones con una tasa de fotogramas muy superior.
 
@@ -28,6 +28,6 @@ Además de su mayor velocidad de ejecución, TurboWarp ofrece opciones avanzadas
 
 ## Guardado de proyectos y compatibilidad
 
-El flujo de guardado es idéntico al de Scratch: mediante **Archivo > Guardar en tu ordenador** se almacena el proyecto en formato estándar `.sb3` en la carpeta personal del menor. Para reanudar el trabajo, se utiliza **Archivo > Cargar desde tu ordenador**.
+Los proyectos se guardan en el formato estándar `.sb3`, como en Scratch: mediante **Archivo > Guardar como…** se almacenan en la carpeta personal del menor. Para reanudar el trabajo, se utiliza **Archivo > Cargar desde tu ordenador**.
 
 Los proyectos son bidireccionalmente compatibles: cualquier proyecto creado en Scratch puede abrirse en TurboWarp y viceversa. Por razones de seguridad, la descarga directa de proyectos públicos por número de ID desde la web comunitaria de Scratch está desactivada; los proyectos se gestionan siempre como archivos locales.
